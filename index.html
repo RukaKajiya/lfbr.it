@@ -41,6 +41,11 @@ h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);l
 .body{padding:1.2rem 1.4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .body small{color:var(--muted);display:block}
 .arrow{color:var(--acc);font-size:1.3rem}
+.gcard{margin-top:1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;text-decoration:none;background:linear-gradient(120deg,#1d2a24,#171a21 60%);border:1px solid var(--acc);border-radius:18px;padding:1.8rem;transition:transform .2s}
+.gcard:hover{transform:translateY(-4px)}
+.gcard h3{font-family:"Space Grotesk",sans-serif;font-size:1.5rem;margin:.4rem 0}
+.gcard p{color:var(--muted);max-width:36rem}
+.new{background:var(--acc);color:#07120c;font-size:.72rem;font-weight:700;border-radius:999px;padding:.15rem .6rem;text-transform:uppercase;letter-spacing:.05em}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
 .how div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem}
 .how b{font-family:"Space Grotesk",sans-serif;color:var(--acc);font-size:1.1rem}
@@ -78,7 +83,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:2.5rem 1.25
 </a>
 <a class="demo" href="parrucchiere/">
 <div class="prev" style="background:linear-gradient(135deg,#fbf8f5,#c9897a);color:#2a2422"><div class="bar"><i></i><i></i><i></i></div><strong>Studio Lume</strong></div>
-<div class="body"><div>Parrucchiere ed estetica<small>Listino, team, prenotazioni + gestionale agenda</small></div><span class="arrow">→</span></div>
+<div class="body"><div>Parrucchiere ed estetica<small>Listino, team, prenotazioni online</small></div><span class="arrow">→</span></div>
 </a>
 <a class="demo" href="bnb/">
 <div class="prev" style="background:linear-gradient(135deg,#9fb5a5,#3e5446);color:#fff"><div class="bar"><i></i><i></i><i></i></div><strong>B&B Il Glicine</strong></div>
@@ -89,6 +94,10 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:2.5rem 1.25
 <div class="body"><div>Impresa edile<small>Servizi, prima/dopo, richiesta preventivo</small></div><span class="arrow">→</span></div>
 </a>
 </div>
+<a class="gcard" href="parrucchiere/gestione/">
+<div><span class="new">Novità</span><h3>Gestionale prenotazioni</h3><p>L'agenda che usa il salone Studio Lume: appuntamenti per operatrice, vista giorno e settimana, richieste che arrivano dal sito.</p></div>
+<span class="btn">Apri la demo del gestionale →</span>
+</a>
 </div>
 </section>
 

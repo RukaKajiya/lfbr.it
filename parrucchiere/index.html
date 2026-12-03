@@ -17,6 +17,12 @@ body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--i
 a{color:inherit}
 .demo{background:var(--ink);color:#f1e7df;text-align:center;font-size:.8rem;padding:.4rem 1rem}
 .demo a{color:#f0c3b6}
+.gbtn{position:fixed;right:1.2rem;bottom:1.2rem;z-index:20;display:flex;align-items:center;gap:.6rem;background:var(--rose);color:#fff;text-decoration:none;padding:.85rem 1.2rem;border-radius:999px;font-weight:600;font-size:.9rem;box-shadow:0 12px 30px -8px rgba(140,70,55,.55);transition:transform .15s}
+.gbtn:hover{transform:translateY(-2px)}
+.gbtn small{display:block;font-weight:500;font-size:.72rem;opacity:.9}
+.gband{background:#f3e1da;border-bottom:1px solid var(--line);text-align:center;padding:.7rem 1rem;font-size:.92rem}
+.gband a{font-weight:700;color:#8c4a3c}
+@media(max-width:600px){.gbtn{left:1rem;right:1rem;justify-content:center;bottom:1rem}body{padding-bottom:5.5rem}}
 header{position:sticky;top:0;z-index:10;background:rgba(251,248,245,.94);backdrop-filter:blur(8px)}
 .nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.25rem}
 .logo{font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;letter-spacing:.06em;text-decoration:none}
@@ -80,6 +86,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 </head>
 <body>
 <div class="demo">Sito dimostrativo realizzato da <a href="/">LFBR</a> — attività e contenuti di fantasia</div>
+<div class="gband">✦ Questo sito include un <strong>gestionale prenotazioni</strong> per il salone. <a href="gestione/">Prova la demo del gestionale →</a></div>
 <header>
 <nav class="nav">
 <a href="#" class="logo">STUDIO LUME</a>
@@ -196,5 +203,6 @@ document.querySelector('.ok').style.display='block';f.reset();
 });
 document.querySelectorAll('.nav ul a').forEach(a=>a.onclick=()=>document.querySelector('.nav ul').classList.remove('open'));
 </script>
+<a class="gbtn" href="gestione/"><span style="font-size:1.3rem">🗓</span><span>Prova il gestionale<small>agenda e prenotazioni del salone</small></span></a>
 </body>
 </html>
