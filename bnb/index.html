@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B&B Il Glicine — Camere nel verde</title>
+<meta name="description" content="Bed & breakfast in campagna: tre camere con bagno privato, colazione fatta in casa, giardino. Richiedi la disponibilità.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--ink:#22302a;--green:#55705f;--lilac:#8e7bb5;--muted:#66706a;--line:#dcdccf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit}
+.demo{background:var(--ink);color:#e8ecdf;text-align:center;font-size:.8rem;padding:.4rem 1rem}
+.demo a{color:#c9bde6}
+.hero{min-height:88vh;position:relative;display:flex;flex-direction:column;color:#fff;background:
+radial-gradient(ellipse at 20% 0%,rgba(142,123,181,.55),transparent 55%),
+linear-gradient(180deg,#9fb5a5 0%,#6f8b78 45%,#3e5446 100%)}
+.hills{position:absolute;inset:auto 0 0 0;height:45%;background:
+radial-gradient(ellipse 60% 100% at 20% 100%,#2f4337 60%,transparent 61%),
+radial-gradient(ellipse 70% 90% at 80% 100%,#3a5243 60%,transparent 61%)}
+.nav{position:relative;z-index:2;max-width:1150px;width:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.25rem}
+.logo{font-family:"DM Serif Display",serif;font-size:1.5rem;text-decoration:none}
+.nav ul{display:flex;gap:1.8rem;list-style:none}
+.nav ul a{text-decoration:none;font-weight:500}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+.hero-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1150px;width:100%;margin:auto;padding:2rem 1.25rem 6rem}
+.hero h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(2.8rem,7vw,5.5rem);line-height:1;max-width:14ch}
+.hero p{font-size:1.15rem;max-width:32rem;margin:1.3rem 0 2rem;opacity:.92}
+.btn{display:inline-block;background:#fff;color:var(--ink);text-decoration:none;padding:.9rem 1.6rem;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn.dark{background:var(--ink);color:#fff}
+.perks{display:flex;gap:2rem;flex-wrap:wrap;margin-top:2.5rem;font-size:.95rem}
+section{padding:5rem 1.25rem}
+.wrap{max-width:1150px;margin:auto}
+h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin-bottom:.7rem}
+.lead{color:var(--muted);max-width:40rem;margin-bottom:3rem}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.room{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.room .ph{height:200px}
+.room .bd{padding:1.4rem}
+.room h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:1.5rem}
+.room ul{list-style:none;color:var(--muted);font-size:.9rem;margin:.6rem 0 1rem}
+.room .pr{font-weight:700}
+.room .pr small{font-weight:400;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.ph-big{aspect-ratio:4/3;border-radius:16px;background:linear-gradient(140deg,#f0d9a8,#d6a35a 50%,#9a6b33)}
+.list{list-style:none;display:grid;gap:.8rem}
+.list li{display:flex;gap:.8rem}
+.around{background:#eceadf}
+.places{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.place{background:#fff;border-radius:12px;padding:1.2rem;border:1px solid var(--line)}
+.place b{display:block;font-size:1.4rem;font-family:"DM Serif Display",serif;font-weight:400;color:var(--green)}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;background:#fff;padding:1.5rem;border-radius:16px;border:1px solid var(--line)}
+label{display:grid;gap:.35rem;font-size:.82rem;font-weight:500;color:var(--muted)}
+input,select,textarea{font:inherit;padding:.75rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.full{grid-column:1/-1}
+input,select,textarea{width:100%;min-width:0}
+form>*,.quote>*,.grid>*,.info>*{min-width:0}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+.check input{width:auto}
+.ok{display:none;margin-top:.8rem;color:var(--green);font-weight:500}
+.faq details{border-bottom:1px solid var(--line);padding:1rem 0}
+.faq summary{cursor:pointer;font-weight:500}
+.faq p{color:var(--muted);margin-top:.5rem}
+footer{background:var(--ink);color:#b8c2b9;padding:2.5rem 1.25rem;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(max-width:860px){
+.nav ul{display:none;position:absolute;top:100%;left:1.25rem;right:1.25rem;background:var(--ink);border-radius:12px;flex-direction:column;padding:1rem;gap:.8rem}
+.nav ul.open{display:flex}
+.burger{display:block}
+.rooms,.split{grid-template-columns:1fr}
+.places{grid-template-columns:1fr 1fr}
+form{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="demo">Sito dimostrativo realizzato da <a href="/">LFBR</a> — attività e contenuti di fantasia</div>
+<div class="hero">
+<div class="hills"></div>
+<nav class="nav">
+<a href="#" class="logo">Il Glicine</a>
+<button class="burger" aria-label="Apri menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">☰</button>
+<ul>
+<li><a href="#camere">Camere</a></li>
+<li><a href="#colazione">Colazione</a></li>
+<li><a href="#dintorni">Dintorni</a></li>
+<li><a href="#disponibilita">Disponibilità</a></li>
+</ul>
+</nav>
+<div class="hero-in">
+<h1>Tre camere, un giardino e il silenzio della campagna.</h1>
+<p>Un bed & breakfast di famiglia a pochi minuti dal centro storico. Colazione fatta in casa, parcheggio gratuito e tanto verde.</p>
+<div><a class="btn" href="#disponibilita">Verifica disponibilità</a></div>
+<div class="perks"><span>🌿 Giardino privato</span><span>🅿️ Parcheggio gratuito</span><span>📶 Wi-Fi veloce</span><span>🐾 Animali ammessi</span></div>
+</div>
+</div>
+
+<main>
+<section id="camere">
+<div class="wrap">
+<h2>Le camere</h2>
+<p class="lead">Tutte con bagno privato, aria condizionata e biancheria in cotone. Prenotando qui, direttamente con noi, non paghi commissioni.</p>
+<div class="rooms">
+<div class="room"><div class="ph" style="background:linear-gradient(140deg,#d9d2ea,#8e7bb5)"></div><div class="bd"><h3>Camera Glicine</h3><ul><li>Matrimoniale · 2 ospiti</li><li>Vista giardino</li></ul><div class="pr">da € 85 <small>/ notte con colazione</small></div></div></div>
+<div class="room"><div class="ph" style="background:linear-gradient(140deg,#d7e3d3,#55705f)"></div><div class="bd"><h3>Camera Ulivo</h3><ul><li>Matrimoniale + singolo · 3 ospiti</li><li>Terrazzino privato</li></ul><div class="pr">da € 100 <small>/ notte con colazione</small></div></div></div>
+<div class="room"><div class="ph" style="background:linear-gradient(140deg,#f1e4cf,#c49a62)"></div><div class="bd"><h3>Suite Fienile</h3><ul><li>Soppalco · fino a 4 ospiti</li><li>Angolo cottura</li></ul><div class="pr">da € 130 <small>/ notte con colazione</small></div></div></div>
+</div>
+</div>
+</section>
+
+<section id="colazione" style="padding-top:0">
+<div class="wrap split">
+<div class="ph-big" aria-hidden="true"></div>
+<div>
+<h2>La colazione</h2>
+<p class="lead" style="margin-bottom:1.5rem">Servita in veranda o in giardino, dalle 8 alle 10.</p>
+<ul class="list">
+<li>🥐 Torte e crostate fatte ogni mattina</li>
+<li>🍯 Marmellate e miele di produttori della zona</li>
+<li>🍳 Uova, salumi e formaggi su richiesta</li>
+<li>🌱 Opzioni senza glutine e vegane, se avvisate prima</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="around" id="dintorni">
+<div class="wrap">
+<h2>Nei dintorni</h2>
+<p class="lead">Ti diamo volentieri consigli su dove mangiare e cosa vedere.</p>
+<div class="places">
+<div class="place"><b>5 min</b>Centro storico</div>
+<div class="place"><b>15 min</b>Lago e spiaggia</div>
+<div class="place"><b>20 min</b>Sentieri e cantine</div>
+<div class="place"><b>40 min</b>Aeroporto</div>
+</div>
+</div>
+</section>
+
+<section id="disponibilita">
+<div class="wrap">
+<h2>Richiedi disponibilità</h2>
+<p class="lead">Ti rispondiamo entro 24 ore con il prezzo esatto. Nessun pagamento online.</p>
+<form onsubmit="event.preventDefault();document.querySelector('.ok').style.display='block';this.reset()">
+<label>Arrivo<input type="date" required></label>
+<label>Partenza<input type="date" required></label>
+<label>Ospiti<select><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label>Camera<select><option>Indifferente</option><option>Glicine</option><option>Ulivo</option><option>Suite Fienile</option></select></label>
+<label class="full" style="grid-column:span 2">Nome<input required autocomplete="name"></label>
+<label class="full" style="grid-column:span 2">Email<input required type="email" autocomplete="email"></label>
+<label class="check full"><input type="checkbox" required> Ho letto l'informativa privacy e acconsento al trattamento dei dati per ricevere una risposta.</label>
+<div class="full"><button class="btn dark" type="submit">Invia richiesta</button><p class="ok">Grazie! Questo è un sito dimostrativo: nella versione reale la richiesta arriva via email alla struttura.</p></div>
+</form>
+
+<div class="faq" style="margin-top:3rem">
+<h2 style="font-size:2rem">Domande frequenti</h2>
+<details><summary>A che ora sono check-in e check-out?</summary><p>Check-in dalle 15 alle 20, check-out entro le 10:30. Per arrivi in tarda serata scrivici.</p></details>
+<details><summary>Si può cancellare?</summary><p>Cancellazione gratuita fino a 7 giorni prima dell'arrivo.</p></details>
+<details><summary>C'è la tassa di soggiorno?</summary><p>Sì, secondo il regolamento del Comune, da pagare in struttura.</p></details>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 B&B Il Glicine — CIN IT000000X0000000 (di esempio) · P.IVA 00000000000 (di esempio)</span>
+<span><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a></span>
+</div>
+</footer>
+<script>
+document.querySelectorAll('.nav ul a').forEach(a=>a.onclick=()=>document.querySelector('.nav ul').classList.remove('open'));
+</script>
+</body>
+</html>

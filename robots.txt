@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /pizzeria/
+Disallow: /parrucchiere/
+Disallow: /bnb/
+Disallow: /edilizia/
+Sitemap: https://lfbr.it/sitemap.xml

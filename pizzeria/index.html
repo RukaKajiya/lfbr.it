@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzeria Brace & Basilico — Pizza napoletana a legna</title>
+<meta name="description" content="Pizzeria napoletana con forno a legna. Impasto a 48 ore, ingredienti DOP, asporto e prenotazioni su WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1410;--cream:#f7efe3;--tomato:#c8361d;--basil:#2f5d3a;--muted:#6f6158;--line:#e4d6c3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.demo{background:var(--ink);color:var(--cream);text-align:center;font-size:.8rem;padding:.4rem 1rem}
+.demo a{color:#f3b8a8}
+header{position:sticky;top:0;z-index:10;background:rgba(247,239,227,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.25rem}
+.logo{font-family:Fraunces,serif;font-weight:800;font-size:1.35rem;text-decoration:none}
+.logo span{color:var(--tomato)}
+.nav ul{display:flex;gap:1.6rem;list-style:none}
+.nav ul a{text-decoration:none;font-weight:500;font-size:.95rem}
+.nav ul a:hover{color:var(--tomato)}
+.burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
+.btn{display:inline-block;background:var(--tomato);color:#fff;text-decoration:none;padding:.8rem 1.4rem;border-radius:999px;font-weight:600;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+.hero{max-width:1100px;margin:auto;padding:4.5rem 1.25rem 3.5rem;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1{font-family:Fraunces,serif;font-size:clamp(2.4rem,5.5vw,4.2rem);line-height:1.05;margin-bottom:1.2rem}
+.hero h1 em{color:var(--tomato);font-style:normal}
+.hero p{font-size:1.1rem;color:var(--muted);max-width:34rem;margin-bottom:2rem}
+.cta{display:flex;gap:1rem;flex-wrap:wrap}
+.pizza{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#e9c27a 0 58%,#c98b3f 59% 66%,#8a5a26 67% 70%,transparent 71%);position:relative;box-shadow:0 30px 60px -20px rgba(120,60,20,.45)}
+.pizza i{position:absolute;border-radius:50%}
+.pizza .s{background:var(--tomato);width:16%;height:16%}
+.pizza .m{background:#fbf5e8;width:13%;height:11%;border-radius:45%}
+.pizza .b{background:var(--basil);width:7%;height:4%;border-radius:50% 0}
+.badges{display:flex;gap:2rem;margin-top:2.5rem;flex-wrap:wrap}
+.badges div{font-size:.85rem;color:var(--muted)}
+.badges strong{display:block;font-family:Fraunces,serif;font-size:1.6rem;color:var(--ink)}
+section{padding:4.5rem 1.25rem}
+.wrap{max-width:1100px;margin:auto}
+h2{font-family:Fraunces,serif;font-size:clamp(1.9rem,3.5vw,2.6rem);margin-bottom:.6rem}
+.lead{color:var(--muted);margin-bottom:2.5rem;max-width:40rem}
+.menu{background:#fff8ee;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;padding:.55rem 1.1rem;border-radius:999px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 3rem}
+.item{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px dashed var(--line)}
+.item h3{font-size:1.05rem;font-weight:600}
+.item p{font-size:.9rem;color:var(--muted)}
+.item .p{font-family:Fraunces,serif;font-weight:600;white-space:nowrap}
+.tag{font-size:.7rem;background:var(--basil);color:#fff;border-radius:4px;padding:.1rem .4rem;margin-left:.4rem;vertical-align:middle}
+.hidden{display:none}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.8rem}
+.card .ic{font-size:1.8rem;margin-bottom:.8rem}
+.card h3{font-family:Fraunces,serif;margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:.95rem}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.rev{background:var(--ink);color:var(--cream);border-radius:18px;padding:1.6rem}
+.rev .st{color:#f0b84a;letter-spacing:2px}
+.rev p{margin:.6rem 0;font-size:.95rem}
+.rev small{opacity:.7}
+.note{font-size:.8rem;color:var(--muted);margin-top:1rem}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.map{background:repeating-linear-gradient(45deg,#eadcc8 0 12px,#f1e5d3 12px 24px);border-radius:18px;min-height:280px;display:grid;place-items:center;color:var(--muted);text-align:center;padding:1rem}
+footer{background:var(--ink);color:#cbbfb4;padding:2.5rem 1.25rem;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.wa{position:fixed;right:1.2rem;bottom:1.2rem;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;text-decoration:none;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+@media(max-width:820px){
+.nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;padding:1rem 1.25rem;gap:1rem;border-bottom:1px solid var(--line)}
+.nav ul.open{display:flex}
+.burger{display:block}
+.hero,.info,.items{grid-template-columns:1fr}
+.hero{padding-top:2.5rem}
+.pizza{max-width:320px;margin:auto}
+.feat,.reviews{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="demo">Sito dimostrativo realizzato da <a href="/">LFBR</a> — attività e contenuti di fantasia</div>
+<header>
+<nav class="nav">
+<a href="#" class="logo">Brace <span>&</span> Basilico</a>
+<button class="burger" aria-label="Apri menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">☰</button>
+<ul>
+<li><a href="#menu">Menù</a></li>
+<li><a href="#noi">Chi siamo</a></li>
+<li><a href="#recensioni">Recensioni</a></li>
+<li><a href="#contatti">Orari e contatti</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<div class="hero">
+<div>
+<h1>Pizza napoletana, <em>forno a legna</em> e impasto a 48 ore.</h1>
+<p>Farine macinate a pietra, pomodoro San Marzano DOP e fiordilatte di Agerola. Ogni sera dalle 19, anche da asporto.</p>
+<div class="cta">
+<a class="btn" href="https://wa.me/390000000000?text=Ciao%2C%20vorrei%20prenotare%20un%20tavolo">Prenota su WhatsApp</a>
+<a class="btn ghost" href="#menu">Guarda il menù</a>
+</div>
+<div class="badges">
+<div><strong>48h</strong>lievitazione</div>
+<div><strong>450°</strong>forno a legna</div>
+<div><strong>DOP</strong>ingredienti</div>
+</div>
+</div>
+<div class="pizza" aria-hidden="true">
+<i class="s" style="top:22%;left:30%"></i><i class="s" style="top:30%;left:58%"></i><i class="s" style="top:55%;left:22%"></i><i class="s" style="top:60%;left:55%"></i>
+<i class="m" style="top:40%;left:40%"></i><i class="m" style="top:20%;left:46%"></i><i class="m" style="top:66%;left:38%"></i><i class="m" style="top:45%;left:66%"></i>
+<i class="b" style="top:36%;left:28%;transform:rotate(30deg)"></i><i class="b" style="top:52%;left:46%;transform:rotate(-20deg)"></i><i class="b" style="top:28%;left:66%;transform:rotate(60deg)"></i>
+</div>
+</div>
+
+<section class="menu" id="menu">
+<div class="wrap">
+<h2>Il menù</h2>
+<p class="lead">Disponibili impasto integrale e senza lattosio. Chiedi al personale per le allergie.</p>
+<div class="tabs" role="tablist">
+<button class="on" data-t="classiche">Classiche</button>
+<button data-t="speciali">Speciali</button>
+<button data-t="fritti">Fritti</button>
+<button data-t="dolci">Dolci e bevande</button>
+</div>
+<div class="items" data-p="classiche">
+<div class="item"><div><h3>Marinara</h3><p>Pomodoro, aglio, origano, olio EVO</p></div><span class="p">€ 6,00</span></div>
+<div class="item"><div><h3>Margherita</h3><p>Pomodoro San Marzano, fiordilatte, basilico</p></div><span class="p">€ 7,50</span></div>
+<div class="item"><div><h3>Diavola</h3><p>Pomodoro, fiordilatte, salame piccante</p></div><span class="p">€ 9,00</span></div>
+<div class="item"><div><h3>Capricciosa</h3><p>Prosciutto cotto, funghi, carciofi, olive</p></div><span class="p">€ 10,00</span></div>
+<div class="item"><div><h3>Quattro formaggi</h3><p>Fiordilatte, gorgonzola, fontina, parmigiano</p></div><span class="p">€ 10,00</span></div>
+<div class="item"><div><h3>Bufala</h3><p>Pomodoro, mozzarella di bufala DOP a crudo</p></div><span class="p">€ 10,50</span></div>
+</div>
+<div class="items hidden" data-p="speciali">
+<div class="item"><div><h3>Brace <span class="tag">Della casa</span></h3><p>Provola affumicata, salsiccia, friarielli</p></div><span class="p">€ 12,00</span></div>
+<div class="item"><div><h3>Pistacchiosa</h3><p>Crema di pistacchio, mortadella, stracciatella</p></div><span class="p">€ 13,00</span></div>
+<div class="item"><div><h3>Ortolana <span class="tag">Veg</span></h3><p>Verdure grigliate di stagione, fiordilatte</p></div><span class="p">€ 10,50</span></div>
+<div class="item"><div><h3>Montanara</h3><p>Pizza fritta e ripassata al forno, pomodoro, parmigiano</p></div><span class="p">€ 9,50</span></div>
+</div>
+<div class="items hidden" data-p="fritti">
+<div class="item"><div><h3>Frittatina di pasta</h3><p>Bucatini, besciamella, piselli</p></div><span class="p">€ 4,00</span></div>
+<div class="item"><div><h3>Crocchè</h3><p>Patate e provola, tre pezzi</p></div><span class="p">€ 4,50</span></div>
+<div class="item"><div><h3>Montanarine</h3><p>Pomodoro e basilico, cinque pezzi</p></div><span class="p">€ 5,00</span></div>
+</div>
+<div class="items hidden" data-p="dolci">
+<div class="item"><div><h3>Tiramisù della casa</h3><p>Preparato ogni mattina</p></div><span class="p">€ 5,00</span></div>
+<div class="item"><div><h3>Babà al rum</h3><p>Con crema chantilly</p></div><span class="p">€ 5,00</span></div>
+<div class="item"><div><h3>Birra artigianale</h3><p>Bionda o rossa, 33 cl</p></div><span class="p">€ 5,50</span></div>
+<div class="item"><div><h3>Acqua e bibite</h3><p>Naturale, frizzante, lattina</p></div><span class="p">da € 2,00</span></div>
+</div>
+</div>
+</section>
+
+<section id="noi">
+<div class="wrap">
+<h2>Perché sceglierci</h2>
+<p class="lead">Una pizzeria di quartiere con regole semplici: pochi ingredienti, scelti bene, e tempo per l'impasto.</p>
+<div class="feat">
+<div class="card"><div class="ic">🔥</div><h3>Forno a legna</h3><p>Cottura in 90 secondi per un cornicione alto e morbido.</p></div>
+<div class="card"><div class="ic">🌾</div><h3>Impasto lento</h3><p>48 ore di lievitazione: più leggero e digeribile.</p></div>
+<div class="card"><div class="ic">🛵</div><h3>Asporto</h3><p>Ordina su WhatsApp e ritira all'orario che preferisci.</p></div>
+</div>
+</div>
+</section>
+
+<section id="recensioni" style="padding-top:0">
+<div class="wrap">
+<h2>Dicono di noi</h2>
+<div class="reviews">
+<div class="rev"><div class="st">★★★★★</div><p>Esempio di recensione: qui andranno le recensioni reali dei clienti, prese da Google.</p><small>— Cliente</small></div>
+<div class="rev"><div class="st">★★★★★</div><p>Esempio di recensione: un commento sulla qualità dell'impasto e sul servizio.</p><small>— Cliente</small></div>
+<div class="rev"><div class="st">★★★★★</div><p>Esempio di recensione: un commento sull'asporto e sulla puntualità.</p><small>— Cliente</small></div>
+</div>
+<p class="note">Recensioni segnaposto: nel sito del cliente vanno inserite solo recensioni reali.</p>
+</div>
+</section>
+
+<section id="contatti" style="background:#fff8ee;border-top:1px solid var(--line)">
+<div class="wrap info">
+<div>
+<h2>Orari e contatti</h2>
+<ul class="hours">
+<li><span>Lunedì</span><span>Chiuso</span></li>
+<li><span>Martedì – Giovedì</span><span>19:00 – 23:00</span></li>
+<li><span>Venerdì – Sabato</span><span>19:00 – 00:00</span></li>
+<li><span>Domenica</span><span>12:00 – 14:30 · 19:00 – 23:00</span></li>
+</ul>
+<p style="margin-top:1.5rem">📍 Via Esempio 12, Città<br>📞 <a href="tel:+390000000000">000 000 0000</a></p>
+<div class="cta" style="margin-top:1.5rem"><a class="btn" href="https://wa.me/390000000000">Scrivici su WhatsApp</a></div>
+</div>
+<div class="map">Qui va la mappa di Google Maps<br>con la posizione del locale</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 Brace & Basilico — P.IVA 00000000000 (di esempio)</span>
+<span><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a></span>
+</div>
+</footer>
+<a class="wa" href="https://wa.me/390000000000" aria-label="WhatsApp">💬</a>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+document.querySelectorAll('[data-p]').forEach(p=>p.classList.toggle('hidden',p.dataset.p!==b.dataset.t));
+});
+document.querySelectorAll('.nav ul a').forEach(a=>a.onclick=()=>document.querySelector('.nav ul').classList.remove('open'));
+</script>
+</body>
+</html>

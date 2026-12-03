@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LFBR — Siti web per piccole attività</title>
+<meta name="description" content="Siti web veloci e curati per ristoranti, saloni, B&B e imprese locali. Pronti in pochi giorni, con assistenza inclusa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#f2f3f5;--muted:#9aa0ab;--acc:#7cf2b4;--line:#262a33}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.nav{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.25rem}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.4rem;text-decoration:none}
+.logo span{color:var(--acc)}
+.nav a.c{text-decoration:none;border:1px solid var(--line);padding:.55rem 1.1rem;border-radius:999px;font-size:.9rem}
+.nav a.c:hover{border-color:var(--acc)}
+.hero{max-width:1150px;margin:auto;padding:4.5rem 1.25rem 4rem}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;font-size:.82rem;color:var(--muted);margin-bottom:1.5rem}
+.pill b{color:var(--acc)}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(2.6rem,6.5vw,5rem);line-height:1.02;letter-spacing:-.03em;max-width:16ch}
+h1 span{color:var(--acc)}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:36rem;margin:1.5rem 0 2.2rem}
+.btn{display:inline-block;background:var(--acc);color:#07120c;text-decoration:none;font-weight:600;padding:.9rem 1.5rem;border-radius:999px}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:.6rem}
+section{padding:4rem 1.25rem}
+.wrap{max-width:1150px;margin:auto}
+h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);letter-spacing:-.02em;margin-bottom:.6rem}
+.lead{color:var(--muted);max-width:38rem;margin-bottom:2.5rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.demo{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,border-color .2s}
+.demo:hover{transform:translateY(-4px);border-color:var(--acc)}
+.prev{height:220px;position:relative;padding:1.2rem;display:flex;flex-direction:column;justify-content:flex-end}
+.prev .bar{position:absolute;top:0;left:0;right:0;height:26px;background:rgba(0,0,0,.25);display:flex;gap:6px;align-items:center;padding:0 10px}
+.prev .bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5)}
+.prev strong{font-size:1.7rem;line-height:1.1}
+.body{padding:1.2rem 1.4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.body small{color:var(--muted);display:block}
+.arrow{color:var(--acc);font-size:1.3rem}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem}
+.how b{font-family:"Space Grotesk",sans-serif;color:var(--acc);font-size:1.1rem}
+.how h3{margin:.4rem 0;font-family:"Space Grotesk",sans-serif}
+.how p{color:var(--muted);font-size:.95rem}
+.incl{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem 2rem;list-style:none}
+.incl li::before{content:"✓ ";color:var(--acc);font-weight:700}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:3rem;text-align:center}
+.contact p{color:var(--muted);margin:.6rem auto 2rem;max-width:32rem}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:2.5rem 1.25rem}
+@media(max-width:820px){.grid,.how,.incl{grid-template-columns:1fr}.btn.g{margin:.8rem 0 0}.contact{padding:2rem 1.25rem}}
+</style>
+</head>
+<body>
+<nav class="nav">
+<a class="logo" href="/">LFBR<span>.</span></a>
+<a class="c" href="#contatti">Contattami</a>
+</nav>
+
+<header class="hero">
+<span class="pill"><b>●</b> Disponibile per nuovi progetti</span>
+<h1>Siti web per <span>attività locali</span>, pronti in pochi giorni.</h1>
+<p>Ristoranti, saloni, B&B e imprese: un sito veloce, bello su smartphone e facile da trovare su Google. Ci penso io dalla A alla Z, anche dopo la consegna.</p>
+<a class="btn" href="#esempi">Guarda gli esempi</a><a class="btn g" href="#contatti">Chiedi un preventivo</a>
+</header>
+
+<section id="esempi">
+<div class="wrap">
+<h2>Siti di esempio</h2>
+<p class="lead">Quattro progetti dimostrativi, con attività inventate, per farti vedere cosa posso realizzare per la tua. Aprili anche dal telefono.</p>
+<div class="grid">
+<a class="demo" href="pizzeria/">
+<div class="prev" style="background:linear-gradient(135deg,#f7efe3,#e9c27a);color:#1d1410"><div class="bar"><i></i><i></i><i></i></div><strong>Brace & Basilico</strong></div>
+<div class="body"><div>Pizzeria<small>Menù a schede, orari, prenotazione WhatsApp</small></div><span class="arrow">→</span></div>
+</a>
+<a class="demo" href="parrucchiere/">
+<div class="prev" style="background:linear-gradient(135deg,#fbf8f5,#c9897a);color:#2a2422"><div class="bar"><i></i><i></i><i></i></div><strong>Studio Lume</strong></div>
+<div class="body"><div>Parrucchiere ed estetica<small>Listino, team, richiesta appuntamento</small></div><span class="arrow">→</span></div>
+</a>
+<a class="demo" href="bnb/">
+<div class="prev" style="background:linear-gradient(135deg,#9fb5a5,#3e5446);color:#fff"><div class="bar"><i></i><i></i><i></i></div><strong>B&B Il Glicine</strong></div>
+<div class="body"><div>Bed & breakfast<small>Camere, colazione, richiesta disponibilità</small></div><span class="arrow">→</span></div>
+</a>
+<a class="demo" href="edilizia/">
+<div class="prev" style="background:linear-gradient(135deg,#2b3138,#16191d);color:#fff"><div class="bar"><i></i><i></i><i></i></div><strong>Solida <span style="color:#f08a24">Costruzioni</span></strong></div>
+<div class="body"><div>Impresa edile<small>Servizi, prima/dopo, richiesta preventivo</small></div><span class="arrow">→</span></div>
+</a>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>Come funziona</h2>
+<p class="lead">Semplice e senza sorprese.</p>
+<div class="how">
+<div><b>01</b><h3>Ci sentiamo</h3><p>Mi racconti la tua attività e cosa ti serve. Ti mando un preventivo chiaro.</p></div>
+<div><b>02</b><h3>Ti mostro una bozza</h3><p>Vedi il sito prima di pagare il saldo e chiedi le modifiche.</p></div>
+<div><b>03</b><h3>Va online</h3><p>Dominio, pubblicazione e scheda Google: me ne occupo io.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>Cosa è incluso</h2>
+<p class="lead">In ogni sito.</p>
+<ul class="incl">
+<li>Design su misura, perfetto su smartphone</li>
+<li>Testi e struttura pensati per Google</li>
+<li>Pulsanti per chiamata, WhatsApp e mappa</li>
+<li>Privacy e cookie policy</li>
+<li>Modulo contatti collegato alla tua email</li>
+<li>Assistenza e piccole modifiche dopo la consegna</li>
+</ul>
+</div>
+</section>
+
+<section id="contatti">
+<div class="wrap contact">
+<h2>Parliamo del tuo sito</h2>
+<p>Scrivimi due righe sulla tua attività: ti rispondo entro un giorno con un'idea e un preventivo.</p>
+<a class="btn" href="mailto:info@lfbr.it?subject=Richiesta%20sito%20web">Scrivimi una email</a>
+</div>
+</section>
+
+<footer>© 2026 LFBR · Le attività nei siti di esempio sono di fantasia.</footer>
+</body>
+</html>

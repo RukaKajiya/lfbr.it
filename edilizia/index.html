@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solida Costruzioni — Ristrutturazioni chiavi in mano</title>
+<meta name="description" content="Ristrutturazioni di case e bagni, cappotto termico, tetti. Sopralluogo e preventivo gratuiti.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16191d;--steel:#2b3138;--orange:#f08a24;--bg:#f4f4f2;--muted:#5f666e;--line:#dfe0dc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.demo{background:#000;color:#ddd;text-align:center;font-size:.8rem;padding:.4rem 1rem}
+.demo a{color:var(--orange)}
+header{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;gap:1rem}
+.logo{font-family:Archivo,sans-serif;font-weight:800;font-size:1.3rem;text-decoration:none;letter-spacing:-.01em}
+.logo span{background:var(--orange);color:var(--ink);padding:0 .35rem;margin-right:.35rem}
+.nav ul{display:flex;gap:1.6rem;list-style:none}
+.nav ul a{text-decoration:none;font-weight:500;font-size:.95rem}
+.nav ul a:hover{color:var(--orange)}
+.tel{font-weight:600;text-decoration:none;color:var(--orange)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+.btn{display:inline-block;background:var(--orange);color:var(--ink);text-decoration:none;padding:.95rem 1.5rem;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:1rem;border-radius:4px}
+.btn.line{background:transparent;color:#fff;border:2px solid #fff}
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-5%;top:0;bottom:0;width:45%;background:
+repeating-linear-gradient(0deg,transparent 0 46px,rgba(255,255,255,.06) 46px 48px),
+repeating-linear-gradient(90deg,transparent 0 96px,rgba(255,255,255,.06) 96px 98px),
+linear-gradient(120deg,var(--steel),#3a424b);clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.hero-in{position:relative;z-index:2;max-width:1200px;margin:auto;padding:5rem 1.25rem 5.5rem}
+.hero h1{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(2.5rem,6vw,4.6rem);line-height:1;max-width:15ch;letter-spacing:-.02em}
+.hero h1 span{color:var(--orange)}
+.hero p{color:#c3c8ce;font-size:1.15rem;max-width:34rem;margin:1.4rem 0 2.2rem}
+.cta{display:flex;gap:1rem;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);max-width:1200px;margin:-2.5rem auto 0;position:relative;z-index:3;background:#fff;border:1px solid var(--line);border-radius:6px}
+.stats div{padding:1.4rem;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{display:block;font-family:Archivo,sans-serif;font-size:2rem;font-weight:800}
+.stats span{color:var(--muted);font-size:.9rem}
+section{padding:5rem 1.25rem}
+.wrap{max-width:1200px;margin:auto}
+.kicker{color:var(--orange);font-weight:700;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase}
+h2{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(2rem,4vw,2.9rem);line-height:1.1;margin:.4rem 0 .8rem;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:40rem;margin-bottom:3rem}
+.serv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.sv{background:#fff;padding:2rem}
+.sv .n{font-family:Archivo,sans-serif;color:var(--orange);font-weight:800}
+.sv h3{font-family:Archivo,sans-serif;font-size:1.3rem;margin:.4rem 0}
+.sv p{color:var(--muted);font-size:.95rem}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.work .ba{display:grid;grid-template-columns:1fr 1fr;height:220px;border-radius:6px;overflow:hidden}
+.work .ba div{display:flex;align-items:flex-end;padding:.6rem;font-size:.75rem;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.1em}
+.work h3{font-family:Archivo,sans-serif;margin-top:.9rem}
+.work p{color:var(--muted);font-size:.9rem}
+.steps{background:var(--ink);color:#fff}
+.steps .lead{color:#aab0b7}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;counter-reset:s}
+.st div{border-top:3px solid var(--orange);padding-top:1rem}
+.st div::before{counter-increment:s;content:"0" counter(s);font-family:Archivo,sans-serif;font-weight:800;font-size:1.8rem;color:var(--orange)}
+.st h3{font-family:Archivo,sans-serif;margin:.4rem 0}
+.st p{color:#aab0b7;font-size:.92rem}
+.quote{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:grid;gap:.35rem;font-size:.85rem;font-weight:600}
+input,select,textarea{font:inherit;padding:.8rem;border:1px solid var(--line);border-radius:4px;background:#fff}
+.full{grid-column:1/-1}
+input,select,textarea{width:100%;min-width:0}
+form>*,.quote>*,.grid>*,.info>*{min-width:0}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;color:var(--muted)}
+.check input{width:auto}
+.ok{display:none;margin-top:.8rem;font-weight:600;color:#1f7a3f}
+.contact-list{list-style:none;display:grid;gap:1rem;margin-top:1.5rem}
+.contact-list li{background:#fff;border:1px solid var(--line);padding:1rem;border-radius:4px}
+.contact-list b{display:block}
+footer{background:#000;color:#9aa1a8;padding:2.5rem 1.25rem;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(max-width:900px){
+.nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ink);flex-direction:column;padding:1rem 1.25rem;gap:1rem}
+.nav ul.open{display:flex}
+.burger{display:block}
+.tel{display:none}
+.hero::after{display:none}
+.stats{grid-template-columns:1fr 1fr;margin:-2rem 1.25rem 0}
+.stats div:nth-child(2){border-right:0}
+.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.serv,.works,.quote{grid-template-columns:1fr}
+.st{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="demo">Sito dimostrativo realizzato da <a href="/">LFBR</a> — attività e contenuti di fantasia</div>
+<header>
+<nav class="nav">
+<a href="#" class="logo"><span>S</span>Solida Costruzioni</a>
+<button class="burger" aria-label="Apri menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">☰</button>
+<ul>
+<li><a href="#servizi">Servizi</a></li>
+<li><a href="#lavori">Lavori</a></li>
+<li><a href="#metodo">Come lavoriamo</a></li>
+<li><a href="#preventivo">Preventivo</a></li>
+</ul>
+<a class="tel" href="tel:+390000000000">📞 000 000 0000</a>
+</nav>
+</header>
+
+<main>
+<div class="hero">
+<div class="hero-in">
+<h1>Ristrutturazioni <span>chiavi in mano</span>, senza sorprese.</h1>
+<p>Un unico referente dal sopralluogo alla consegna. Preventivo dettagliato voce per voce, tempi scritti nel contratto e cantiere pulito ogni sera.</p>
+<div class="cta">
+<a class="btn" href="#preventivo">Richiedi un sopralluogo gratuito</a>
+<a class="btn line" href="#lavori">Vedi i lavori</a>
+</div>
+</div>
+</div>
+<div class="stats">
+<div><b>25+</b><span>anni di esperienza</span></div>
+<div><b>400+</b><span>cantieri completati</span></div>
+<div><b>10 anni</b><span>garanzia sulle opere</span></div>
+<div><b>48 h</b><span>per il sopralluogo</span></div>
+</div>
+
+<section id="servizi">
+<div class="wrap">
+<p class="kicker">Servizi</p>
+<h2>Cosa facciamo</h2>
+<p class="lead">Squadre interne di muratori, idraulici ed elettricisti: niente subappalti a catena.</p>
+<div class="serv">
+<div class="sv"><div class="n">01</div><h3>Ristrutturazione completa</h3><p>Appartamenti e case: demolizioni, impianti, pavimenti, finiture.</p></div>
+<div class="sv"><div class="n">02</div><h3>Rifacimento bagni</h3><p>Bagno nuovo in circa 10 giorni lavorativi, con progetto 3D.</p></div>
+<div class="sv"><div class="n">03</div><h3>Cappotto termico</h3><p>Isolamento esterno per ridurre consumi e muffa.</p></div>
+<div class="sv"><div class="n">04</div><h3>Tetti e coperture</h3><p>Rifacimento, impermeabilizzazione, lattoneria.</p></div>
+<div class="sv"><div class="n">05</div><h3>Facciate</h3><p>Ripristino intonaci, tinteggiature, balconi.</p></div>
+<div class="sv"><div class="n">06</div><h3>Pratiche e bonus</h3><p>Supporto con tecnici per permessi e detrazioni fiscali vigenti.</p></div>
+</div>
+</div>
+</section>
+
+<section id="lavori" style="padding-top:0">
+<div class="wrap">
+<p class="kicker">Portfolio</p>
+<h2>Prima e dopo</h2>
+<p class="lead">Qui vanno le foto reali dei cantieri, prima e dopo l'intervento.</p>
+<div class="works">
+<div class="work"><div class="ba"><div style="background:linear-gradient(160deg,#8b8a83,#5c5b55)">Prima</div><div style="background:linear-gradient(160deg,#e9e4da,#b9ab95);color:var(--ink)">Dopo</div></div><h3>Appartamento 90 m²</h3><p>Ristrutturazione completa · 2 mesi</p></div>
+<div class="work"><div class="ba"><div style="background:linear-gradient(160deg,#7d8587,#4c5254)">Prima</div><div style="background:linear-gradient(160deg,#eef1f2,#9fb3b9);color:var(--ink)">Dopo</div></div><h3>Bagno padronale</h3><p>Doccia a filo pavimento · 10 giorni</p></div>
+<div class="work"><div class="ba"><div style="background:linear-gradient(160deg,#94897c,#5e554b)">Prima</div><div style="background:linear-gradient(160deg,#f3ece0,#d7b98f);color:var(--ink)">Dopo</div></div><h3>Villetta bifamiliare</h3><p>Cappotto e facciata · 5 settimane</p></div>
+</div>
+</div>
+</section>
+
+<section class="steps" id="metodo">
+<div class="wrap">
+<p class="kicker">Metodo</p>
+<h2>Come lavoriamo</h2>
+<p class="lead">Quattro passaggi chiari, sempre con lo stesso referente.</p>
+<div class="st">
+<div><h3>Sopralluogo</h3><p>Veniamo da te entro 48 ore, senza impegno.</p></div>
+<div><h3>Preventivo</h3><p>Dettagliato voce per voce, con materiali e tempi.</p></div>
+<div><h3>Cantiere</h3><p>Aggiornamenti settimanali con foto su WhatsApp.</p></div>
+<div><h3>Consegna</h3><p>Pulizia finale, certificazioni e garanzia scritta.</p></div>
+</div>
+</div>
+</section>
+
+<section id="preventivo">
+<div class="wrap quote">
+<div>
+<p class="kicker">Contatti</p>
+<h2>Richiedi un preventivo</h2>
+<p class="lead" style="margin-bottom:0">Descrivi il lavoro: ti richiamiamo per fissare il sopralluogo.</p>
+<ul class="contact-list">
+<li><b>Telefono</b><a href="tel:+390000000000">000 000 0000</a></li>
+<li><b>Email</b>info@esempio.it</li>
+<li><b>Sede</b>Via Esempio 45, Città · lun – ven 8:00 – 18:00</li>
+</ul>
+</div>
+<form onsubmit="event.preventDefault();document.querySelector('.ok').style.display='block';this.reset()">
+<label>Nome e cognome<input required autocomplete="name"></label>
+<label>Telefono<input required type="tel" autocomplete="tel"></label>
+<label>Tipo di lavoro<select><option>Ristrutturazione completa</option><option>Bagno</option><option>Cappotto termico</option><option>Tetto</option><option>Facciata</option><option>Altro</option></select></label>
+<label>Comune<input></label>
+<label class="full">Descrizione<textarea rows="4" placeholder="Es. bagno di 6 m², vorrei sostituire la vasca con una doccia"></textarea></label>
+<label class="check full"><input type="checkbox" required> Ho letto l'informativa privacy e acconsento al trattamento dei dati per essere ricontattato.</label>
+<div class="full"><button class="btn" type="submit">Invia richiesta</button><p class="ok">Grazie! Questo è un sito dimostrativo: nella versione reale la richiesta arriva via email all'impresa.</p></div>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 Solida Costruzioni — P.IVA 00000000000 (di esempio)</span>
+<span><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a></span>
+</div>
+</footer>
+<script>
+document.querySelectorAll('.nav ul a').forEach(a=>a.onclick=()=>document.querySelector('.nav ul').classList.remove('open'));
+</script>
+</body>
+</html>

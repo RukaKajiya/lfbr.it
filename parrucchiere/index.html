@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Lume — Parrucchiere ed estetica</title>
+<meta name="description" content="Taglio, colore, trattamenti viso e corpo. Prenota online il tuo appuntamento da Studio Lume.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf8f5;--ink:#2a2422;--rose:#c9897a;--sand:#efe5dc;--muted:#7d726c;--line:#e8ddd3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit}
+.demo{background:var(--ink);color:#f1e7df;text-align:center;font-size:.8rem;padding:.4rem 1rem}
+.demo a{color:#f0c3b6}
+header{position:sticky;top:0;z-index:10;background:rgba(251,248,245,.94);backdrop-filter:blur(8px)}
+.nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.25rem}
+.logo{font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;letter-spacing:.06em;text-decoration:none}
+.nav ul{display:flex;gap:2rem;list-style:none}
+.nav ul a{text-decoration:none;font-size:.88rem;letter-spacing:.08em;text-transform:uppercase}
+.nav ul a:hover{color:var(--rose)}
+.burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:.9rem 1.6rem;border-radius:2px;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--rose)}
+.hero{max-width:1150px;margin:auto;padding:3rem 1.25rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.eyebrow{font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--rose);margin-bottom:1rem}
+.hero h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2.8rem,6vw,4.8rem);line-height:1}
+.hero h1 i{color:var(--rose)}
+.hero p{color:var(--muted);margin:1.5rem 0 2rem;max-width:30rem;font-size:1.05rem}
+.art{position:relative;aspect-ratio:4/5;border-radius:200px 200px 8px 8px;background:linear-gradient(160deg,#e9cfc4,#c9897a 55%,#8c5a4e);overflow:hidden}
+.art::before{content:"";position:absolute;inset:12% 18% 0;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#f6e7de,#e0bfb2)}
+.art::after{content:"";position:absolute;left:30%;top:18%;width:40%;height:34%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#5a3a30,#3b241e)}
+.art span{position:absolute;bottom:1.2rem;left:1.2rem;background:rgba(255,255,255,.85);padding:.5rem .9rem;font-size:.8rem;border-radius:2px;z-index:2}
+section{padding:5rem 1.25rem}
+.wrap{max-width:1150px;margin:auto}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.1;margin-bottom:.8rem}
+.lead{color:var(--muted);max-width:38rem;margin-bottom:3rem}
+.services{background:var(--sand)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3rem}
+.cat h3{font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:500;border-bottom:1px solid var(--ink);padding-bottom:.5rem;margin-bottom:1rem}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.row small{display:block;color:var(--muted)}
+.row b{font-weight:600;white-space:nowrap}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.mem .ph{aspect-ratio:3/4;border-radius:4px;margin-bottom:1rem}
+.mem h3{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:500}
+.mem p{color:var(--muted);font-size:.9rem}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.gallery div{aspect-ratio:1;border-radius:4px}
+.book{background:var(--ink);color:#f1e7df}
+.book .lead{color:#bfb2aa}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:760px}
+label{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;display:grid;gap:.4rem}
+input,select,textarea{font:inherit;padding:.8rem;border:1px solid #5a504b;background:#342d2a;color:#fff;border-radius:2px}
+.full{grid-column:1/-1}
+input,select,textarea{width:100%;min-width:0}
+form>*,.quote>*,.grid>*,.info>*{min-width:0}
+.check{display:flex;gap:.6rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:.85rem;color:#bfb2aa}
+.check input{margin-top:.25rem;width:auto}
+.book .btn{background:var(--rose)}
+.ok{display:none;margin-top:1rem;color:#f0c3b6}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.info h3{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rose);margin-bottom:.6rem}
+footer{border-top:1px solid var(--line);padding:2rem 1.25rem;font-size:.82rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(max-width:820px){
+.nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:1rem 1.25rem;gap:1rem}
+.nav ul.open{display:flex}
+.burger{display:block}
+.hero,.grid,form,.info{grid-template-columns:1fr}
+.art{max-width:340px;margin:auto;width:100%}
+.team{grid-template-columns:1fr 1fr}
+.gallery{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="demo">Sito dimostrativo realizzato da <a href="/">LFBR</a> — attività e contenuti di fantasia</div>
+<header>
+<nav class="nav">
+<a href="#" class="logo">STUDIO LUME</a>
+<button class="burger" aria-label="Apri menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">☰</button>
+<ul>
+<li><a href="#servizi">Servizi</a></li>
+<li><a href="#team">Team</a></li>
+<li><a href="#lavori">Lavori</a></li>
+<li><a href="#prenota">Prenota</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<div class="hero">
+<div>
+<p class="eyebrow">Hair & Beauty</p>
+<h1>Il tuo momento di <i>luce</i>, ogni volta.</h1>
+<p>Taglio, colore e trattamenti viso in un salone tranquillo, con prodotti professionali e consulenza su misura prima di ogni servizio.</p>
+<a class="btn" href="#prenota">Prenota un appuntamento</a>
+</div>
+<div class="art" aria-hidden="true"><span>✦ Consulenza colore gratuita</span></div>
+</div>
+
+<section class="services" id="servizi">
+<div class="wrap">
+<h2>Servizi e listino</h2>
+<p class="lead">Prezzi indicativi: il preventivo esatto lo facciamo insieme in salone, in base a lunghezza e tipo di capello.</p>
+<div class="grid">
+<div class="cat">
+<h3>Capelli</h3>
+<div class="row"><span>Piega<small>shampoo e piega</small></span><b>€ 20</b></div>
+<div class="row"><span>Taglio donna<small>con shampoo e piega</small></span><b>€ 38</b></div>
+<div class="row"><span>Taglio uomo</span><b>€ 20</b></div>
+<div class="row"><span>Colore<small>ricrescita o colore pieno</small></span><b>da € 40</b></div>
+<div class="row"><span>Balayage / schiariture</span><b>da € 80</b></div>
+<div class="row"><span>Trattamento ricostruttivo</span><b>€ 25</b></div>
+</div>
+<div class="cat">
+<h3>Estetica</h3>
+<div class="row"><span>Pulizia viso<small>60 minuti</small></span><b>€ 50</b></div>
+<div class="row"><span>Manicure semipermanente</span><b>€ 30</b></div>
+<div class="row"><span>Pedicure estetico</span><b>€ 35</b></div>
+<div class="row"><span>Laminazione ciglia</span><b>€ 45</b></div>
+<div class="row"><span>Epilazione<small>zone singole o complete</small></span><b>da € 10</b></div>
+<div class="row"><span>Trucco evento</span><b>€ 45</b></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="team">
+<div class="wrap">
+<h2>Il team</h2>
+<p class="lead">Tre professioniste, ognuna con la sua specialità.</p>
+<div class="team">
+<div class="mem"><div class="ph" style="background:linear-gradient(160deg,#e8d3c8,#b98476)"></div><h3>Giulia</h3><p>Titolare · colore e balayage</p></div>
+<div class="mem"><div class="ph" style="background:linear-gradient(160deg,#eadfd6,#a99486)"></div><h3>Marta</h3><p>Taglio donna e uomo</p></div>
+<div class="mem"><div class="ph" style="background:linear-gradient(160deg,#f0e2d8,#c59f8f)"></div><h3>Elena</h3><p>Estetista · viso e mani</p></div>
+</div>
+</div>
+</section>
+
+<section id="lavori" style="padding-top:0">
+<div class="wrap">
+<h2>Lavori recenti</h2>
+<p class="lead">Qui vanno le foto reali dei lavori del salone (con il consenso delle clienti).</p>
+<div class="gallery">
+<div style="background:linear-gradient(135deg,#d8b4a6,#8c5a4e)"></div>
+<div style="background:linear-gradient(135deg,#efd9c3,#b8875c)"></div>
+<div style="background:linear-gradient(135deg,#cfc0b6,#6e5a52)"></div>
+<div style="background:linear-gradient(135deg,#f1d6cd,#c9897a)"></div>
+</div>
+</div>
+</section>
+
+<section class="book" id="prenota">
+<div class="wrap">
+<h2>Prenota il tuo appuntamento</h2>
+<p class="lead">Lasciaci una richiesta: ti richiamiamo entro poche ore per confermare l'orario.</p>
+<form onsubmit="event.preventDefault();document.querySelector('.ok').style.display='block';this.reset()">
+<label>Nome<input required name="nome" autocomplete="name"></label>
+<label>Telefono<input required name="tel" type="tel" autocomplete="tel"></label>
+<label>Servizio<select name="servizio"><option>Taglio</option><option>Colore</option><option>Piega</option><option>Estetica viso</option><option>Mani e piedi</option><option>Altro</option></select></label>
+<label>Giorno preferito<input name="giorno" type="date"></label>
+<label class="full">Note<textarea name="note" rows="3" placeholder="Es. preferisco il mattino"></textarea></label>
+<label class="check full"><input type="checkbox" required> Ho letto l'informativa privacy e acconsento al trattamento dei dati per essere ricontattata.</label>
+<div class="full"><button class="btn" type="submit">Invia richiesta</button><p class="ok">Grazie! Questo è un sito dimostrativo: nella versione reale la richiesta arriva via email al salone.</p></div>
+</form>
+</div>
+</section>
+
+<section>
+<div class="wrap info">
+<div><h3>Dove siamo</h3><p>Via Esempio 8<br>Città</p></div>
+<div><h3>Orari</h3><p>Mar – Ven 9:00 – 19:00<br>Sabato 8:30 – 18:00<br>Domenica e lunedì chiuso</p></div>
+<div><h3>Contatti</h3><p><a href="tel:+390000000000">000 000 0000</a><br>Instagram @studiolume (esempio)</p></div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 Studio Lume — P.IVA 00000000000 (di esempio)</span>
+<span><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a></span>
+</div>
+</footer>
+<script>
+document.querySelectorAll('.nav ul a').forEach(a=>a.onclick=()=>document.querySelector('.nav ul').classList.remove('open'));
+</script>
+</body>
+</html>
