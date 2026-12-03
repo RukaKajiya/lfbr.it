@@ -160,14 +160,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <div class="wrap">
 <h2>Prenota il tuo appuntamento</h2>
 <p class="lead">Lasciaci una richiesta: ti richiamiamo entro poche ore per confermare l'orario.</p>
-<form onsubmit="event.preventDefault();document.querySelector('.ok').style.display='block';this.reset()">
+<form id="bookForm">
 <label>Nome<input required name="nome" autocomplete="name"></label>
 <label>Telefono<input required name="tel" type="tel" autocomplete="tel"></label>
 <label>Servizio<select name="servizio"><option>Taglio</option><option>Colore</option><option>Piega</option><option>Estetica viso</option><option>Mani e piedi</option><option>Altro</option></select></label>
 <label>Giorno preferito<input name="giorno" type="date"></label>
 <label class="full">Note<textarea name="note" rows="3" placeholder="Es. preferisco il mattino"></textarea></label>
 <label class="check full"><input type="checkbox" required> Ho letto l'informativa privacy e acconsento al trattamento dei dati per essere ricontattata.</label>
-<div class="full"><button class="btn" type="submit">Invia richiesta</button><p class="ok">Grazie! Questo è un sito dimostrativo: nella versione reale la richiesta arriva via email al salone.</p></div>
+<div class="full"><button class="btn" type="submit">Invia richiesta</button><p class="ok">Grazie, richiesta inviata! Questo è un sito dimostrativo: <a href="gestione/#richieste">apri il gestionale del salone</a> per vederla arrivare e confermarla.</p></div>
 </form>
 </div>
 </section>
@@ -184,10 +184,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <footer>
 <div class="wrap">
 <span>© 2026 Studio Lume — P.IVA 00000000000 (di esempio)</span>
-<span><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a></span>
+<span><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a> · <a href="gestione/">Area riservata</a></span>
 </div>
 </footer>
 <script>
+document.getElementById('bookForm').addEventListener('submit',function(e){
+e.preventDefault();
+var f=this,r={id:Math.random().toString(36).slice(2,10),name:f.nome.value.trim(),tel:f.tel.value.trim(),servizio:f.servizio.value,giorno:f.giorno.value,note:f.note.value.trim(),ricevuta:new Date().toISOString()};
+try{var l=JSON.parse(localStorage.getItem('lume_richieste')||'[]');l.push(r);localStorage.setItem('lume_richieste',JSON.stringify(l))}catch(err){}
+document.querySelector('.ok').style.display='block';f.reset();
+});
 document.querySelectorAll('.nav ul a').forEach(a=>a.onclick=()=>document.querySelector('.nav ul').classList.remove('open'));
 </script>
 </body>

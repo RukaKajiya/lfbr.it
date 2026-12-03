@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda — Studio Lume (gestionale demo)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2ee;--panel:#fff;--ink:#2a2422;--muted:#7d726c;--line:#ebe2da;--rose:#c9897a;--warn:#d9822b;--ok:#4f8a5b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.demo{background:var(--ink);color:#f1e7df;text-align:center;font-size:.78rem;padding:.35rem 1rem}
+.demo a{color:#f0c3b6}
+/* login */
+#login{min-height:calc(100vh - 28px);display:grid;place-items:center;padding:1rem}
+.lbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:2.2rem;max-width:380px;width:100%;text-align:center}
+.lbox h1{font-family:"Cormorant Garamond",serif;font-size:2rem;letter-spacing:.05em}
+.lbox p{color:var(--muted);margin:.4rem 0 1.4rem}
+.lbox input{width:100%;padding:.75rem;border:1px solid var(--line);border-radius:10px;margin-bottom:.7rem;background:#faf7f4}
+.primary{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:.75rem 1.1rem;font-weight:600}
+.primary:hover{background:var(--rose)}
+.lbox .primary{width:100%}
+.lbox small{display:block;margin-top:1rem;color:var(--muted)}
+/* app */
+#app{display:none;min-height:calc(100vh - 28px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1.2rem;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-family:"Cormorant Garamond",serif;font-size:1.4rem;letter-spacing:.06em}
+.brand small{font-family:Manrope;font-size:.75rem;color:var(--muted);letter-spacing:0;margin-left:.5rem}
+.tabs{display:flex;background:#f3ede8;border-radius:10px;padding:3px}
+.tabs button{border:0;background:none;padding:.45rem .9rem;border-radius:8px;font-weight:600;color:var(--muted);position:relative}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.badge{background:var(--warn);color:#fff;border-radius:999px;font-size:.7rem;padding:0 .4rem;margin-left:.3rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;padding:1rem 1.2rem 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+.stat b{display:block;font-size:1.4rem}
+.stat span{color:var(--muted);font-size:.8rem}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:1rem 1.2rem;flex-wrap:wrap}
+.nav{display:flex;align-items:center;gap:.4rem}
+.nav button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.4rem .7rem}
+.nav h2{font-size:1rem;margin-left:.5rem;min-width:13rem}
+.legend{display:flex;gap:.9rem;flex-wrap:wrap;color:var(--muted);font-size:.8rem}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
+.filter{display:flex;gap:.3rem}
+.filter button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:.3rem .7rem;font-size:.8rem}
+.filter button.off{opacity:.4;text-decoration:line-through}
+/* calendar */
+.calwrap{padding:0 1.2rem 1.5rem;overflow-x:auto}
+.cal{display:grid;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:640px;overflow:hidden}
+.colh{padding:.6rem;text-align:center;border-bottom:1px solid var(--line);border-left:1px solid var(--line);font-weight:600;background:#fcfaf8;cursor:default}
+.colh small{display:block;color:var(--muted);font-weight:500}
+.colh.today{color:var(--rose)}
+.colh.click{cursor:pointer}
+.colh.click:hover{background:#f6efe9}
+.times{position:relative;border-right:0}
+.times div{position:absolute;right:.4rem;font-size:.72rem;color:var(--muted);transform:translateY(-50%)}
+.col{position:relative;border-left:1px solid var(--line);cursor:copy}
+.col.closed{background:repeating-linear-gradient(45deg,#f7f3ef 0 8px,#fff 8px 16px);cursor:not-allowed}
+.hl{position:absolute;left:0;right:0;border-top:1px solid #f3ece6;pointer-events:none}
+.hl.h{border-top-color:#e9dfd6}
+.off-h{position:absolute;left:0;right:0;background:rgba(240,233,226,.7);pointer-events:none}
+.now{position:absolute;left:0;right:0;border-top:2px solid #d64545;z-index:3;pointer-events:none}
+.now::before{content:"";position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:#d64545}
+.ev{position:absolute;left:3px;right:3px;border-radius:7px;padding:.25rem .4rem;font-size:.74rem;overflow:hidden;cursor:pointer;z-index:2;border-left:4px solid;line-height:1.25;transition:box-shadow .15s}
+.ev:hover{box-shadow:0 4px 14px rgba(0,0,0,.15);z-index:4}
+.ev b{display:block;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.ev.pend{background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.55) 6px 12px)}
+.ev.half{right:auto;width:calc(50% - 4px)}
+.ev.half2{left:calc(50% + 1px)}
+/* requests */
+.reqs{padding:0 1.2rem 1.5rem;display:grid;gap:.8rem;max-width:900px}
+.req{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:12px;padding:1rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+.req h3{font-size:1rem}
+.req p{color:var(--muted);font-size:.85rem}
+.req .acts{display:flex;gap:.5rem}
+.ghost{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:.6rem 1rem;font-weight:600}
+.ghost.danger{color:#b23b3b}
+.empty{color:var(--muted);padding:2rem;text-align:center;background:var(--panel);border:1px dashed var(--line);border-radius:12px}
+/* list */
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--line);font-size:.85rem}
+th{background:#fcfaf8;color:var(--muted);font-weight:600}
+tr.clk{cursor:pointer}
+tr.clk:hover td{background:#fbf7f3}
+.pill{display:inline-block;border-radius:999px;padding:.1rem .5rem;font-size:.72rem;font-weight:600}
+.pill.c{background:#e5f1e7;color:var(--ok)}
+.pill.p{background:#fbeedf;color:var(--warn)}
+.search{padding:.5rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-width:220px}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(30,22,20,.45);display:none;align-items:center;justify-content:center;padding:1rem;z-index:50}
+.ov.show{display:flex}
+.modal{background:var(--panel);border-radius:16px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:1.5rem}
+.modal h3{font-size:1.15rem;margin-bottom:1rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.modal label{display:grid;gap:.3rem;font-size:.78rem;font-weight:600;color:var(--muted)}
+.modal input,.modal select,.modal textarea{padding:.6rem;border:1px solid var(--line);border-radius:9px;background:#faf7f4;width:100%;min-width:0;font-weight:500;color:var(--ink)}
+.full{grid-column:1/-1}
+.msg{margin-top:.8rem;padding:.6rem .8rem;border-radius:9px;font-size:.85rem;display:none}
+.msg.err{display:block;background:#fbe9e7;color:#a33}
+.msg.warn{display:block;background:#fdf1e2;color:#99581a}
+.mact{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap}
+.mact div{display:flex;gap:.5rem}
+.toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(200%);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:10px;transition:transform .25s;z-index:60;font-size:.88rem}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.foot{padding:0 1.2rem 2rem;color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.foot button{background:none;border:0;color:var(--muted);text-decoration:underline}
+@media(max-width:760px){
+.stats{grid-template-columns:1fr 1fr}
+.nav h2{min-width:0;font-size:.9rem}
+.grid2{grid-template-columns:1fr}
+.top{padding:.7rem .9rem}
+.bar,.calwrap,.stats,.reqs,.foot{padding-left:.9rem;padding-right:.9rem}
+}
+</style>
+</head>
+<body>
+<div class="demo">Gestionale dimostrativo realizzato da <a href="/">LFBR</a> · i dati restano solo in questo browser</div>
+
+<section id="login">
+<div class="lbox">
+<h1>STUDIO LUME</h1>
+<p>Area riservata · agenda appuntamenti</p>
+<input type="email" value="giulia@studiolume.demo" aria-label="Email" readonly>
+<input type="password" value="demodemo" aria-label="Password" readonly>
+<button class="primary" id="enter">Entra nella demo</button>
+<small>Nella versione reale l'accesso è protetto da password personale.</small>
+</div>
+</section>
+
+<div id="app">
+<div class="top">
+<div class="brand">STUDIO LUME<small>Agenda</small></div>
+<div class="tabs">
+<button data-v="giorno" class="on">Giorno</button>
+<button data-v="settimana">Settimana</button>
+<button data-v="richieste">Richieste<span class="badge" id="nreq"></span></button>
+<button data-v="clienti">Elenco</button>
+</div>
+<button class="primary" id="newBtn">+ Nuovo appuntamento</button>
+</div>
+
+<div class="stats">
+<div class="stat"><b id="sToday">0</b><span>appuntamenti oggi</span></div>
+<div class="stat"><b id="sWeek">0</b><span>questa settimana</span></div>
+<div class="stat"><b id="sPend">0</b><span>richieste da confermare</span></div>
+<div class="stat"><b id="sMoney">€ 0</b><span>incasso previsto settimana</span></div>
+</div>
+
+<div id="calView">
+<div class="bar">
+<div class="nav">
+<button id="prev" aria-label="Indietro">‹</button>
+<button id="todayBtn">Oggi</button>
+<button id="next" aria-label="Avanti">›</button>
+<h2 id="title"></h2>
+</div>
+<div class="filter" id="filter"></div>
+</div>
+<div class="calwrap"><div class="cal" id="cal"></div></div>
+</div>
+
+<div id="reqView" style="display:none">
+<div class="bar"><div><h2 style="font-size:1rem">Richieste arrivate dal sito</h2><p style="color:var(--muted);font-size:.85rem">Assegna data, ora e operatrice per confermarle. Prova a inviarne una dal <a href="../#prenota">modulo del sito</a>.</p></div></div>
+<div class="reqs" id="reqs"></div>
+</div>
+
+<div id="listView" style="display:none">
+<div class="bar"><h2 style="font-size:1rem">Prossimi appuntamenti</h2><input class="search" id="q" placeholder="Cerca cliente o servizio…"></div>
+<div class="calwrap"><table><thead><tr><th>Data</th><th>Ora</th><th>Cliente</th><th>Servizio</th><th>Operatrice</th><th>Stato</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+
+<div class="foot"><span>Clicca su uno spazio libero dell'agenda per creare un appuntamento, o su un appuntamento per modificarlo.</span><button id="reset">Ripristina dati di esempio</button></div>
+</div>
+
+<div class="ov" id="ov">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+<h3 id="mTitle">Nuovo appuntamento</h3>
+<form id="f" class="grid2">
+<label class="full">Cliente<input name="name" required placeholder="Nome e cognome"></label>
+<label>Telefono<input name="tel" type="tel" placeholder="333 000 0000"></label>
+<label>Servizio<select name="service" id="fService"></select></label>
+<label>Operatrice<select name="op" id="fOp"></select></label>
+<label>Stato<select name="status"><option value="confermato">Confermato</option><option value="da confermare">Da confermare</option></select></label>
+<label>Data<input name="date" type="date" required></label>
+<label>Ora<select name="start" id="fStart"></select></label>
+<label class="full">Note<textarea name="note" rows="2" placeholder="Es. allergia all'ammoniaca"></textarea></label>
+</form>
+<div class="msg" id="mMsg"></div>
+<div class="mact">
+<button class="ghost danger" id="del" type="button">Elimina</button>
+<div><button class="ghost" id="cancel" type="button">Annulla</button><button class="primary" id="save" type="button">Salva</button></div>
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const OPS=[{id:'giulia',name:'Giulia',role:'Colore',color:'#c9897a',bg:'#f6e3dd'},{id:'marta',name:'Marta',role:'Taglio',color:'#6f8f73',bg:'#e3eee3'},{id:'elena',name:'Elena',role:'Estetica',color:'#8e7bb5',bg:'#ebe5f4'}];
+const SERV={'Piega':{d:45,p:20,op:'marta'},'Taglio donna':{d:60,p:38,op:'marta'},'Taglio uomo':{d:30,p:20,op:'marta'},'Colore':{d:90,p:45,op:'giulia'},'Balayage':{d:150,p:95,op:'giulia'},'Trattamento ricostruttivo':{d:30,p:25,op:'giulia'},'Pulizia viso':{d:60,p:50,op:'elena'},'Manicure semipermanente':{d:45,p:30,op:'elena'},'Pedicure estetico':{d:60,p:35,op:'elena'},'Laminazione ciglia':{d:60,p:45,op:'elena'},'Epilazione':{d:30,p:15,op:'elena'},'Trucco evento':{d:45,p:45,op:'elena'}};
+const MAP_REQ={'Taglio':'Taglio donna','Colore':'Colore','Piega':'Piega','Estetica viso':'Pulizia viso','Mani e piedi':'Manicure semipermanente','Altro':'Piega'};
+const OPEN={2:[540,1140],3:[540,1140],4:[540,1140],5:[540,1140],6:[510,1080]};
+const START=480,END=1170,PX=1.15,KEY='lume_agenda_v1',REQKEY='lume_richieste';
+const DAYS=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+const MONTHS=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const monday=d=>addD(d,-((d.getDay()+6)%7));
+const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const opOf=id=>OPS.find(o=>o.id===id)||OPS[0];
+const isOpen=d=>!!OPEN[d.getDay()];
+
+/* storage with fallback */
+let mem={};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
+
+function seed(){
+  const names=['Chiara Bianchi','Sara Colombo','Luca Ferrari','Francesca Russo','Anna Ricci','Marco Galli','Valentina Conti','Giorgia Marino','Paola De Luca','Elisa Fontana','Martina Greco','Laura Costa','Silvia Moretti','Davide Lombardi','Alessia Rinaldi','Federica Barbieri','Roberta Gatti','Ilaria Testa','Beatrice Villa','Noemi Caruso'];
+  const plan=[['giulia',[[540,'Colore'],[660,'Trattamento ricostruttivo'],[720,'Balayage'],[930,'Colore']]],['marta',[[540,'Taglio donna'],[615,'Piega'],[690,'Taglio uomo'],[870,'Taglio donna'],[960,'Piega'],[1020,'Taglio uomo']]],['elena',[[570,'Pulizia viso'],[660,'Manicure semipermanente'],[840,'Laminazione ciglia'],[930,'Pedicure estetico'],[1020,'Epilazione']]]];
+  const out=[];let k=0;const mon=monday(today0());
+  for(let w=-1;w<=1;w++)for(let dd=1;dd<=5;dd++){
+    const day=addD(mon,w*7+dd);
+    plan.forEach(([op,list],pi)=>list.forEach(([st,sv],i)=>{
+      if((dd*3+i+pi+w)%4===0)return;
+      const s=dd===5?Math.max(st-30,510):st;
+      out.push({id:uid(),name:names[k++%names.length],tel:'333 '+pad((k*37)%100)+pad((k*13)%100)+'0'+(k%10),service:sv,op,date:iso(day),start:s,status:(w>=0&&i===list.length-1&&dd%2===0)?'da confermare':'confermato',note:i===0&&dd===2?'Cliente abituale':''});
+    }));
+  }
+  return out;
+}
+let data=[];let reqs=[];
+function load(){
+  try{data=JSON.parse(store.get(KEY))||null}catch(e){data=null}
+  if(!data){data=seed();save()}
+  try{reqs=JSON.parse(store.get(REQKEY))||[]}catch(e){reqs=[]}
+  if(!store.get(REQKEY+'_seeded')){
+    reqs.push({id:uid(),name:'Camilla Neri',tel:'347 112 2334',servizio:'Colore',giorno:iso(addD(today0(),3)),note:'Preferisco il pomeriggio',ricevuta:new Date().toISOString()});
+    reqs.push({id:uid(),name:'Tommaso Serra',tel:'320 555 8899',servizio:'Taglio',giorno:'',note:'Anche sabato va bene',ricevuta:new Date().toISOString()});
+    store.set(REQKEY,JSON.stringify(reqs));store.set(REQKEY+'_seeded','1');
+  }
+}
+function save(){store.set(KEY,JSON.stringify(data))}
+function saveReqs(){store.set(REQKEY,JSON.stringify(reqs))}
+
+/* state */
+let view='giorno',cur=today0(),hidden=new Set(),editing=null,fromReq=null;
+if(window.innerWidth<760)view='giorno';
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2400)}
+function dur(a){return (SERV[a.service]||{d:60}).d}
+function overlaps(a,b){return a.date===b.date&&a.op===b.op&&a.start<b.start+dur(b)&&b.start<a.start+dur(a)}
+
+function stats(){
+  const t=iso(today0()),mon=monday(today0()),wk=new Set([...Array(7)].map((_,i)=>iso(addD(mon,i))));
+  $('#sToday').textContent=data.filter(a=>a.date===t).length;
+  const w=data.filter(a=>wk.has(a.date));
+  $('#sWeek').textContent=w.length;
+  const pend=data.filter(a=>a.status==='da confermare').length+reqs.length;
+  $('#sPend').textContent=pend;
+  $('#sMoney').textContent='€ '+w.reduce((s,a)=>s+(SERV[a.service]?.p||0),0).toLocaleString('it-IT');
+  $('#nreq').textContent=reqs.length||'';$('#nreq').style.display=reqs.length?'':'none';
+}
+
+function filterBar(){
+  $('#filter').innerHTML=OPS.map(o=>`<button data-op="${o.id}" class="${hidden.has(o.id)?'off':''}"><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:${o.color};margin-right:.3rem"></i>${o.name}</button>`).join('');
+  $('#filter').querySelectorAll('button').forEach(b=>b.onclick=()=>{hidden.has(b.dataset.op)?hidden.delete(b.dataset.op):hidden.add(b.dataset.op);render()});
+  $('#filter').style.display=view==='settimana'?'flex':'flex';
+}
+
+function evHTML(a,cls=''){
+  const o=opOf(a.op),top=(a.start-START)*PX,h=Math.max(dur(a)*PX-2,18);
+  return `<div class="ev ${a.status==='da confermare'?'pend':''} ${cls}" data-id="${a.id}" style="top:${top}px;height:${h}px;background:${o.bg};border-color:${o.color}" title="${esc(a.name)} · ${esc(a.service)} · ${hm(a.start)}–${hm(a.start+dur(a))}${a.status==='da confermare'?' · da confermare':''}"><b>${hm(a.start)} ${esc(a.name)}</b><span>${esc(a.service)}</span>${h>50?`<span>${a.status==='da confermare'?'⏳ da confermare':'✓ '+o.name}</span>`:''}</div>`;
+}
+function gridLines(){let s='';for(let m=START;m<=END;m+=30)s+=`<div class="hl ${m%60===0?'h':''}" style="top:${(m-START)*PX}px"></div>`;return s}
+function offHours(d){const o=OPEN[d.getDay()];if(!o)return'';return `<div class="off-h" style="top:0;height:${(o[0]-START)*PX}px"></div><div class="off-h" style="top:${(o[1]-START)*PX}px;height:${(END-o[1])*PX}px"></div>`}
+function nowLine(d){if(iso(d)!==iso(today0()))return'';const n=new Date(),m=n.getHours()*60+n.getMinutes();if(m<START||m>END)return'';return `<div class="now" style="top:${(m-START)*PX}px"></div>`}
+function timesCol(){let s='';for(let m=START;m<=END;m+=60)s+=`<div style="top:${(m-START)*PX}px">${hm(m)}</div>`;return `<div class="times" style="height:${(END-START)*PX}px">${s}</div>`}
+
+function render(){
+  stats();filterBar();
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  $('#calView').style.display=(view==='giorno'||view==='settimana')?'':'none';
+  $('#reqView').style.display=view==='richieste'?'':'none';
+  $('#listView').style.display=view==='clienti'?'':'none';
+  if(view==='giorno')renderDay();
+  if(view==='settimana')renderWeek();
+  if(view==='richieste')renderReqs();
+  if(view==='clienti')renderList();
+}
+function renderDay(){
+  const d=cur,ds=iso(d),open=isOpen(d);
+  $('#title').textContent=`${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${open?'':' · chiuso'}`;
+  const ops=OPS.filter(o=>!hidden.has(o.id));
+  const cal=$('#cal');cal.style.gridTemplateColumns=`56px repeat(${ops.length||1},1fr)`;cal.style.minWidth=Math.max(320,56+ops.length*150)+'px';
+  let h='<div class="colh" style="border-left:0"></div>'+ops.map(o=>`<div class="colh"><span style="color:${o.color}">●</span> ${o.name}<small>${o.role}</small></div>`).join('');
+  h+=timesCol();
+  h+=ops.map(o=>`<div class="col ${open?'':'closed'}" data-date="${ds}" data-op="${o.id}" style="height:${(END-START)*PX}px">${gridLines()}${offHours(d)}${nowLine(d)}${data.filter(a=>a.date===ds&&a.op===o.id).map(a=>evHTML(a)).join('')}</div>`).join('');
+  cal.innerHTML=h;bindCal();
+}
+function renderWeek(){
+  const mon=monday(cur),days=[...Array(5)].map((_,i)=>addD(mon,i+1));
+  const sat=days[4];
+  $('#title').textContent=`${days[0].getDate()} ${days[0].getMonth()!==sat.getMonth()?MONTHS[days[0].getMonth()]+' ':''}– ${sat.getDate()} ${MONTHS[sat.getMonth()]} ${sat.getFullYear()}`;
+  const cal=$('#cal');cal.style.gridTemplateColumns=`56px repeat(${days.length},1fr)`;cal.style.minWidth='760px';
+  let h='<div class="colh" style="border-left:0"></div>'+days.map(d=>`<div class="colh click ${iso(d)===iso(today0())?'today':''}" data-goto="${iso(d)}">${DAYS[d.getDay()].slice(0,3)} ${d.getDate()}<small>${isOpen(d)?data.filter(a=>a.date===iso(d)).length+' app.':'chiuso'}</small></div>`).join('');
+  h+=timesCol();
+  h+=days.map(d=>{const ds=iso(d);
+    const list=data.filter(a=>a.date===ds&&!hidden.has(a.op)).sort((a,b)=>a.start-b.start);
+    // lay out overlapping events side by side (max 2 lanes, then stack)
+    const lanes=[];const cls={};
+    list.forEach(a=>{let l=lanes.findIndex(end=>end<=a.start);if(l<0){l=lanes.length;lanes.push(0)}lanes[l]=a.start+dur(a);cls[a.id]=l});
+    const multi=lanes.length>1;
+    return `<div class="col ${isOpen(d)?'':'closed'}" data-date="${ds}" style="height:${(END-START)*PX}px">${gridLines()}${offHours(d)}${nowLine(d)}${list.map(a=>{
+      const l=cls[a.id];if(!multi)return evHTML(a);
+      const n=lanes.length,o=opOf(a.op),top=(a.start-START)*PX,hh=Math.max(dur(a)*PX-2,18);
+      return evHTML(a).replace('style="top:',`style="left:calc(${l*100/n}% + 2px);right:auto;width:calc(${100/n}% - 4px);top:`);
+    }).join('')}</div>`}).join('');
+  cal.innerHTML=h;bindCal();
+  cal.querySelectorAll('[data-goto]').forEach(c=>c.onclick=()=>{cur=parse(c.dataset.goto);view='giorno';render()});
+}
+function bindCal(){
+  const cal=$('#cal');
+  cal.querySelectorAll('.ev').forEach(e=>e.onclick=ev=>{ev.stopPropagation();openModal(data.find(a=>a.id===e.dataset.id))});
+  cal.querySelectorAll('.col').forEach(c=>c.onclick=ev=>{
+    if(c.classList.contains('closed'))return toast('Il salone è chiuso in questo giorno');
+    const r=c.getBoundingClientRect();let m=START+Math.floor((ev.clientY-r.top)/PX/15)*15;
+    const o=OPEN[parse(c.dataset.date).getDay()];m=Math.max(o[0],Math.min(m,o[1]-30));
+    openModal(null,{date:c.dataset.date,start:m,op:c.dataset.op||OPS.find(x=>!hidden.has(x.id))?.id||'marta'});
+  });
+}
+function renderReqs(){
+  const box=$('#reqs');
+  if(!reqs.length){box.innerHTML='<div class="empty">Nessuna richiesta in attesa. Quando una cliente compila il modulo sul sito, la trovi qui.</div>';return}
+  box.innerHTML=reqs.map(r=>`<div class="req"><div><h3>${esc(r.name)} · ${esc(r.servizio)}</h3><p>📞 ${esc(r.tel)} · ${r.giorno?'preferisce '+esc(parse(r.giorno).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})):'nessun giorno indicato'}${r.note?' · “'+esc(r.note)+'”':''}</p><p>Ricevuta ${new Date(r.ricevuta).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p></div><div class="acts"><button class="ghost danger" data-rej="${r.id}">Rifiuta</button><button class="primary" data-acc="${r.id}">Assegna orario</button></div></div>`).join('');
+  box.querySelectorAll('[data-rej]').forEach(b=>b.onclick=()=>{reqs=reqs.filter(r=>r.id!==b.dataset.rej);saveReqs();render();toast('Richiesta rimossa')});
+  box.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{
+    const r=reqs.find(x=>x.id===b.dataset.acc);const sv=MAP_REQ[r.servizio]||'Piega';
+    let d=r.giorno&&parse(r.giorno)>today0()?parse(r.giorno):addD(today0(),1);let tries=0;while(!isOpen(d)&&tries++<7)d=addD(d,1);
+    const slot=findSlot(iso(d),SERV[sv].op,SERV[sv].d);
+    fromReq=r.id;openModal(null,{name:r.name,tel:r.tel,service:sv,op:SERV[sv].op,date:iso(d),start:slot,note:r.note,status:'confermato'});
+  });
+}
+function findSlot(ds,op,d){const o=OPEN[parse(ds).getDay()]||[540,1140];for(let m=o[0];m+d<=o[1];m+=15){const t={date:ds,op,start:m,service:Object.keys(SERV).find(k=>SERV[k].d===d)||'Piega'};if(!data.some(a=>overlaps(a,{...t,start:m})))return m}return o[0]}
+function renderList(){
+  const q=($('#q').value||'').toLowerCase(),t=iso(today0());
+  const list=data.filter(a=>a.date>=t&&(!q||(a.name+' '+a.service+' '+opOf(a.op).name).toLowerCase().includes(q))).sort((a,b)=>a.date.localeCompare(b.date)||a.start-b.start);
+  $('#rows').innerHTML=list.length?list.map(a=>`<tr class="clk" data-id="${a.id}"><td>${parse(a.date).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})}</td><td>${hm(a.start)}</td><td>${esc(a.name)}<br><small style="color:var(--muted)">${esc(a.tel)}</small></td><td>${esc(a.service)}</td><td><span style="color:${opOf(a.op).color}">●</span> ${opOf(a.op).name}</td><td><span class="pill ${a.status==='confermato'?'c':'p'}">${a.status}</span></td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:2rem">Nessun appuntamento trovato</td></tr>';
+  $('#rows').querySelectorAll('tr.clk').forEach(r=>r.onclick=()=>openModal(data.find(a=>a.id===r.dataset.id)));
+}
+
+/* modal */
+function fillSelects(){
+  $('#fService').innerHTML=Object.entries(SERV).map(([k,v])=>`<option value="${k}">${k} · ${v.d} min · € ${v.p}</option>`).join('');
+  $('#fOp').innerHTML=OPS.map(o=>`<option value="${o.id}">${o.name} (${o.role})</option>`).join('');
+  let s='';for(let m=480;m<=1110;m+=15)s+=`<option value="${m}">${hm(m)}</option>`;$('#fStart').innerHTML=s;
+}
+function openModal(a,pre={}){
+  editing=a||null;const f=$('#f');f.reset();
+  const v=a||{name:'',tel:'',service:'Taglio donna',op:'marta',date:iso(cur),start:600,status:'confermato',note:'',...pre};
+  f.name.value=v.name;f.tel.value=v.tel;f.service.value=v.service;f.op.value=v.op;f.date.value=v.date;f.start.value=v.start;f.status.value=v.status;f.note.value=v.note||'';
+  $('#mTitle').textContent=a?'Modifica appuntamento':(fromReq?'Conferma richiesta dal sito':'Nuovo appuntamento');
+  $('#del').style.visibility=a?'visible':'hidden';
+  $('#mMsg').className='msg';$('#ov').classList.add('show');check();setTimeout(()=>f.name.focus(),50);
+}
+function closeModal(){$('#ov').classList.remove('show');editing=null;fromReq=null}
+function formVal(){const f=$('#f');return{name:f.name.value.trim(),tel:f.tel.value.trim(),service:f.service.value,op:f.op.value,date:f.date.value,start:+f.start.value,status:f.status.value,note:f.note.value.trim()}}
+function check(){
+  const v=formVal(),m=$('#mMsg');m.className='msg';
+  if(!v.date)return true;
+  const d=parse(v.date),o=OPEN[d.getDay()];
+  if(!o){m.className='msg err';m.textContent='Il salone è chiuso di '+DAYS[d.getDay()]+'.';return false}
+  if(v.start<o[0]||v.start+dur(v)>o[1]){m.className='msg err';m.textContent=`Fuori orario: quel giorno il salone è aperto ${hm(o[0])}–${hm(o[1])}.`;return false}
+  const clash=data.find(a=>a!==editing&&overlaps(a,v));
+  if(clash){m.className='msg warn';m.textContent=`Attenzione: ${opOf(v.op).name} ha già ${clash.name} (${clash.service}) alle ${hm(clash.start)}. Puoi salvare comunque.`}
+  return true;
+}
+$('#f').addEventListener('input',check);$('#f').addEventListener('change',e=>{if(e.target.name==='service'&&!editing){const s=SERV[e.target.value];if(s)$('#f').op.value=s.op}check()});
+$('#save').onclick=()=>{
+  const v=formVal();if(!v.name){$('#mMsg').className='msg err';$('#mMsg').textContent='Inserisci il nome della cliente.';return}
+  if(!check())return;
+  if(editing){Object.assign(editing,v);toast('Appuntamento aggiornato')}
+  else{data.push({id:uid(),...v});toast(fromReq?'Richiesta confermata e inserita in agenda':'Appuntamento creato')}
+  if(fromReq){reqs=reqs.filter(r=>r.id!==fromReq);saveReqs()}
+  save();cur=parse(v.date);if(view==='richieste'||view==='clienti'){}else{} closeModal();render();
+};
+$('#del').onclick=()=>{
+  if($('#del').dataset.sure!=='1'){$('#del').dataset.sure='1';$('#del').textContent='Conferma eliminazione';setTimeout(()=>{$('#del').dataset.sure='';$('#del').textContent='Elimina'},3000);return}
+  data=data.filter(a=>a!==editing);save();$('#del').dataset.sure='';$('#del').textContent='Elimina';closeModal();render();toast('Appuntamento eliminato');
+};
+$('#cancel').onclick=closeModal;
+$('#ov').onclick=e=>{if(e.target.id==='ov')closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* nav */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+$('#prev').onclick=()=>{cur=addD(cur,view==='settimana'?-7:-1);render()};
+$('#next').onclick=()=>{cur=addD(cur,view==='settimana'?7:1);render()};
+$('#todayBtn').onclick=()=>{cur=today0();render()};
+$('#newBtn').onclick=()=>{fromReq=null;let d=cur;let n=0;while(!isOpen(d)&&n++<7)d=addD(d,1);openModal(null,{date:iso(d),start:findSlot(iso(d),'marta',60)})};
+$('#q').oninput=renderList;
+$('#reset').onclick=()=>{data=seed();save();store.set(REQKEY,'[]');store.set(REQKEY+'_seeded','');load();render();toast('Dati di esempio ripristinati')};
+$('#enter').onclick=()=>{$('#login').style.display='none';$('#app').style.display='block';try{sessionStorage.setItem('lume_in','1')}catch(e){};render()};
+
+fillSelects();load();
+try{if(sessionStorage.getItem('lume_in')){$('#login').style.display='none';$('#app').style.display='block'}}catch(e){}
+if(location.hash==='#richieste')view='richieste';
+render();
+</script>
+</body>
+</html>
