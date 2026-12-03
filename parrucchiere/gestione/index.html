@@ -91,6 +91,68 @@ tr.clk:hover td{background:#fbf7f3}
 .pill.c{background:#e5f1e7;color:var(--ok)}
 .pill.p{background:#fbeedf;color:var(--warn)}
 .search{padding:.5rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-width:220px}
+/* dashboard */
+.dash{padding:1rem 1.2rem 1.5rem;display:grid;gap:1rem}
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.dhead h2{font-size:1.1rem}
+.dhead p{color:var(--muted);font-size:.85rem}
+.seg{display:flex;background:#f3ede8;border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:.4rem .8rem;border-radius:8px;font-weight:600;color:var(--muted);font-size:.82rem}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+.kpi span{color:var(--muted);font-size:.78rem;display:block}
+.kpi b{display:block;font-size:1.55rem;margin:.15rem 0;letter-spacing:-.01em}
+.kpi small{font-size:.75rem;font-weight:600}
+.up{color:var(--ok)}.down{color:#b23b3b}.flat{color:var(--muted)}
+.cards{display:grid;grid-template-columns:1.4fr 1fr;gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.card h3{font-size:.95rem;margin-bottom:.15rem}
+.card .sub{color:var(--muted);font-size:.78rem;margin-bottom:.9rem}
+.vbars{display:flex;align-items:flex-end;gap:6px;height:300px;padding:0 0 0 2.6rem;position:relative;border-bottom:1px solid var(--line)}
+.vbars .gl{position:absolute;left:2.6rem;right:0;border-top:1px dashed #efe7e0;pointer-events:none}
+.vbars .gl span{position:absolute;left:-2.6rem;top:-.55rem;font-size:.68rem;color:var(--muted);width:2.3rem;text-align:right}
+.vb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;cursor:default;position:relative}
+.vb i{display:block;background:var(--ink);border-radius:4px 4px 0 0;min-height:2px;transition:opacity .15s}
+.vb.cur i{background:repeating-linear-gradient(135deg,var(--ink) 0 4px,#5b514d 4px 8px)}
+.vbars:hover .vb i{opacity:.45}.vbars .vb:hover i{opacity:1}
+.xl{display:flex;gap:6px;padding-left:2.6rem;margin-top:.35rem}
+.xl span{flex:1;text-align:center;font-size:.68rem;color:var(--muted)}
+.hbars{display:grid;gap:.55rem}
+.hb{display:grid;grid-template-columns:9.5rem 1fr 3.8rem;gap:.6rem;align-items:center;font-size:.82rem}
+.hb .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .tr{height:14px;background:#f6f1ec;border-radius:4px;overflow:hidden}
+.hb .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ink)}
+.hb .v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.heat{display:grid;grid-template-columns:2.6rem repeat(5,1fr);gap:3px;font-size:.7rem}
+.heat .h{color:var(--muted);display:flex;align-items:center;justify-content:flex-end;padding-right:.3rem}
+.heat .d{color:var(--muted);text-align:center;padding-bottom:.2rem}
+.heat .c{height:22px;border-radius:4px;cursor:default}
+.scale{display:flex;align-items:center;gap:.4rem;margin-top:.7rem;font-size:.72rem;color:var(--muted)}
+.scale i{width:22px;height:10px;border-radius:3px;display:inline-block}
+.mini{list-style:none;display:grid;gap:.5rem}
+.mini li{display:flex;justify-content:space-between;gap:.8rem;font-size:.84rem;padding:.45rem 0;border-bottom:1px solid var(--line);cursor:pointer}
+.mini li:last-child{border:0}
+.mini small{color:var(--muted)}
+.tip{position:fixed;z-index:70;pointer-events:none;background:var(--ink);color:#fff;font-size:.78rem;padding:.45rem .6rem;border-radius:8px;opacity:0;transition:opacity .1s;max-width:240px;line-height:1.35}
+.tip.show{opacity:1}
+.ttoggle{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:.78rem;margin-top:.6rem}
+.ttable{margin-top:.6rem;font-size:.8rem}
+/* clients */
+.cbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.cbar select{padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.avatar{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#efe5dd;font-weight:700;font-size:.75rem;margin-right:.55rem;vertical-align:middle}
+.tag2{display:inline-block;font-size:.68rem;font-weight:700;border-radius:999px;padding:.05rem .45rem;margin-left:.35rem;vertical-align:1px}
+.tag2.vip{background:#fbeedf;color:#99581a}.tag2.new{background:#e3f0ff;color:#2a5b8f}.tag2.lost{background:#f1eeee;color:#7d726c}
+.cstats{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:.3rem 0 1rem}
+.cstats div{background:#faf7f4;border-radius:10px;padding:.6rem .7rem}
+.cstats b{display:block;font-size:1.1rem}
+.cstats span{font-size:.72rem;color:var(--muted)}
+.hist{list-style:none;max-height:260px;overflow:auto;border-top:1px solid var(--line)}
+.hist li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.84rem}
+.hist small{color:var(--muted)}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr}}
+@media(max-width:760px){#cliView th:nth-child(4),#cliView td:nth-child(4),#cliView th:nth-child(5),#cliView td:nth-child(5){display:none}#cliView small{margin-left:0!important}.kpis{grid-template-columns:1fr 1fr}.dash{padding:1rem .9rem}.hb{grid-template-columns:7rem 1fr 3.2rem}.cstats{grid-template-columns:1fr 1fr}.tabs{overflow-x:auto;max-width:100%}.tabs button{white-space:nowrap}}
 /* modal */
 .ov{position:fixed;inset:0;background:rgba(30,22,20,.45);display:none;align-items:center;justify-content:center;padding:1rem;z-index:50}
 .ov.show{display:flex}
@@ -136,19 +198,47 @@ tr.clk:hover td{background:#fbf7f3}
 <div class="top">
 <div class="brand">STUDIO LUME<small>Agenda</small></div>
 <div class="tabs">
-<button data-v="giorno" class="on">Giorno</button>
+<button data-v="dashboard" class="on">Dashboard</button>
+<button data-v="giorno">Agenda</button>
 <button data-v="settimana">Settimana</button>
 <button data-v="richieste">Richieste<span class="badge" id="nreq"></span></button>
-<button data-v="clienti">Elenco</button>
+<button data-v="clientiv">Clienti</button>
+<button data-v="clienti">Appuntamenti</button>
 </div>
 <button class="primary" id="newBtn">+ Nuovo appuntamento</button>
 </div>
 
-<div class="stats">
+<div class="stats" id="topStats">
 <div class="stat"><b id="sToday">0</b><span>appuntamenti oggi</span></div>
 <div class="stat"><b id="sWeek">0</b><span>questa settimana</span></div>
 <div class="stat"><b id="sPend">0</b><span>richieste da confermare</span></div>
 <div class="stat"><b id="sMoney">€ 0</b><span>incasso previsto settimana</span></div>
+</div>
+
+<div id="dashView" style="display:none">
+<div class="dash">
+<div class="dhead"><div><h2>Andamento del salone</h2><p id="dRange"></p></div>
+<div class="seg" id="dPer"><button data-d="7">7 giorni</button><button data-d="30" class="on">30 giorni</button><button data-d="90">3 mesi</button></div></div>
+<div class="kpis" id="kpis"></div>
+<div class="cards">
+<div class="card"><h3>Incasso per settimana</h3><p class="sub">Ultime 9 settimane · la barra a righe è la settimana in corso (parziale)</p><div id="cRev"></div></div>
+<div class="card"><h3>Oggi</h3><p class="sub" id="todaySub"></p><ul class="mini" id="todayList"></ul></div>
+</div>
+<div class="cards">
+<div class="card"><h3>Servizi più richiesti</h3><p class="sub">Numero di appuntamenti nel periodo · incasso a destra</p><div class="hbars" id="cServ"></div></div>
+<div class="card"><h3>Lavoro per operatrice</h3><p class="sub">Ore di appuntamenti nel periodo</p><div class="hbars" id="cOps"></div></div>
+</div>
+<div class="cards">
+<div class="card"><h3>Orari più richiesti</h3><p class="sub">Quanto è piena l'agenda per giorno e fascia oraria, ultime 8 settimane</p><div id="cHeat"></div></div>
+<div class="card"><h3>Migliori clienti</h3><p class="sub">Per spesa nel periodo</p><ul class="mini" id="topCli"></ul></div>
+</div>
+</div>
+</div>
+
+<div id="cliView" style="display:none">
+<div class="bar"><div><h2 style="font-size:1rem">Clienti</h2><p style="color:var(--muted);font-size:.85rem" id="cliSub"></p></div>
+<div class="cbar"><input class="search" id="cq" placeholder="Cerca nome o telefono…"><select id="csort"><option value="spent">Più spesa</option><option value="visits">Più visite</option><option value="last">Visita più recente</option><option value="name">Nome A–Z</option><option value="lost">Da richiamare</option></select></div></div>
+<div class="calwrap"><table><thead><tr><th>Cliente</th><th>Visite</th><th>Ultima visita</th><th>Prossimo appuntamento</th><th>Servizio preferito</th><th>Speso</th></tr></thead><tbody id="crows"></tbody></table></div>
 </div>
 
 <div id="calView">
@@ -197,14 +287,25 @@ tr.clk:hover td{background:#fbf7f3}
 </div>
 </div>
 </div>
+<div class="ov" id="ov2">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+<h3 id="cTitle"></h3>
+<p id="cMeta" style="color:var(--muted);font-size:.85rem;margin:-.6rem 0 .8rem"></p>
+<div class="cstats" id="cStats"></div>
+<h4 style="font-size:.85rem;margin-bottom:.4rem">Storico appuntamenti</h4>
+<ul class="hist" id="cHist"></ul>
+<div class="mact"><a class="ghost" id="cCall" href="#" style="text-decoration:none;color:var(--ink)">📞 Chiama</a><div><button class="ghost" id="cClose" type="button">Chiudi</button><button class="primary" id="cNew" type="button">+ Prenota</button></div></div>
+</div>
+</div>
+<div class="tip" id="tip"></div>
 <div class="toast" id="toast"></div>
 
 <script>
-const OPS=[{id:'giulia',name:'Giulia',role:'Colore',color:'#c9897a',bg:'#f6e3dd'},{id:'marta',name:'Marta',role:'Taglio',color:'#6f8f73',bg:'#e3eee3'},{id:'elena',name:'Elena',role:'Estetica',color:'#8e7bb5',bg:'#ebe5f4'}];
+const OPS=[{id:'giulia',name:'Giulia',role:'Colore',color:'#c8553d',bg:'#f9e4de'},{id:'marta',name:'Marta',role:'Taglio',color:'#1f8a70',bg:'#dcf0e9'},{id:'elena',name:'Elena',role:'Estetica',color:'#6a4fb3',bg:'#e9e3f6'}];
 const SERV={'Piega':{d:45,p:20,op:'marta'},'Taglio donna':{d:60,p:38,op:'marta'},'Taglio uomo':{d:30,p:20,op:'marta'},'Colore':{d:90,p:45,op:'giulia'},'Balayage':{d:150,p:95,op:'giulia'},'Trattamento ricostruttivo':{d:30,p:25,op:'giulia'},'Pulizia viso':{d:60,p:50,op:'elena'},'Manicure semipermanente':{d:45,p:30,op:'elena'},'Pedicure estetico':{d:60,p:35,op:'elena'},'Laminazione ciglia':{d:60,p:45,op:'elena'},'Epilazione':{d:30,p:15,op:'elena'},'Trucco evento':{d:45,p:45,op:'elena'}};
 const MAP_REQ={'Taglio':'Taglio donna','Colore':'Colore','Piega':'Piega','Estetica viso':'Pulizia viso','Mani e piedi':'Manicure semipermanente','Altro':'Piega'};
 const OPEN={2:[540,1140],3:[540,1140],4:[540,1140],5:[540,1140],6:[510,1080]};
-const START=480,END=1170,PX=1.15,KEY='lume_agenda_v1',REQKEY='lume_richieste';
+const START=480,END=1170,PX=1.15,KEY='lume_agenda_v6',REQKEY='lume_richieste';
 const DAYS=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 const MONTHS=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 const $=s=>document.querySelector(s);
@@ -225,16 +326,32 @@ let mem={};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
 
 function seed(){
-  const names=['Chiara Bianchi','Sara Colombo','Luca Ferrari','Francesca Russo','Anna Ricci','Marco Galli','Valentina Conti','Giorgia Marino','Paola De Luca','Elisa Fontana','Martina Greco','Laura Costa','Silvia Moretti','Davide Lombardi','Alessia Rinaldi','Federica Barbieri','Roberta Gatti','Ilaria Testa','Beatrice Villa','Noemi Caruso'];
-  const plan=[['giulia',[[540,'Colore'],[660,'Trattamento ricostruttivo'],[720,'Balayage'],[930,'Colore']]],['marta',[[540,'Taglio donna'],[615,'Piega'],[690,'Taglio uomo'],[870,'Taglio donna'],[960,'Piega'],[1020,'Taglio uomo']]],['elena',[[570,'Pulizia viso'],[660,'Manicure semipermanente'],[840,'Laminazione ciglia'],[930,'Pedicure estetico'],[1020,'Epilazione']]]];
-  const out=[];let k=0;const mon=monday(today0());
-  for(let w=-1;w<=1;w++)for(let dd=1;dd<=5;dd++){
-    const day=addD(mon,w*7+dd);
-    plan.forEach(([op,list],pi)=>list.forEach(([st,sv],i)=>{
-      if((dd*3+i+pi+w)%4===0)return;
-      const s=dd===5?Math.max(st-30,510):st;
-      out.push({id:uid(),name:names[k++%names.length],tel:'333 '+pad((k*37)%100)+pad((k*13)%100)+'0'+(k%10),service:sv,op,date:iso(day),start:s,status:(w>=0&&i===list.length-1&&dd%2===0)?'da confermare':'confermato',note:i===0&&dd===2?'Cliente abituale':''});
-    }));
+  let sd=20261204;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const FN=['Chiara','Sara','Francesca','Anna','Valentina','Giorgia','Paola','Elisa','Martina','Laura','Silvia','Alessia','Federica','Roberta','Ilaria','Beatrice','Noemi','Giulia','Camilla','Serena','Irene','Aurora','Simona','Elena','Sofia','Marta','Lucia','Emma','Greta','Alice','Luca','Marco','Davide','Matteo','Andrea','Stefano'];
+  const LN=['Bianchi','Colombo','Ferrari','Russo','Ricci','Galli','Conti','Marino','De Luca','Fontana','Greco','Costa','Moretti','Lombardi','Rinaldi','Barbieri','Gatti','Testa','Villa','Caruso','Ferri','Longo','Riva','Mancini','Pellegrini','Leone','Marchi','Bruno','Cattaneo','Sala','Serra','Neri','Monti','Vitale','Gallo','Rossi'];
+  const CL=[];const seen=new Set();
+  while(CL.length<480){const fi=Math.floor(rnd()*FN.length);const n=FN[fi]+' '+LN[Math.floor(rnd()*LN.length)];if(seen.has(n))continue;seen.add(n);
+    const r=rnd();const since=r<0.65?-20:Math.floor(-19+rnd()*20);const until=rnd()<0.15?Math.floor(-20+rnd()*14):99;
+    CL.push({m:fi>=30,name:n,tel:'3'+(20+Math.floor(rnd()*29))+' '+(100+Math.floor(rnd()*900))+' '+(1000+Math.floor(rnd()*9000)),since,until,wt:0.5+Math.pow(rnd(),3)*0.9})}
+  const pick=(w,male)=>{const act=CL.filter(c=>c.since<=w&&c.until>=w&&c.m===male);const tot=act.reduce((s,c)=>s+c.wt,0);let x=rnd()*tot;for(const c of act){x-=c.wt;if(x<=0)return c}return act[0]};
+  const svByOp={giulia:['Colore','Colore','Colore','Trattamento ricostruttivo','Balayage'],marta:['Taglio donna','Taglio donna','Piega','Piega','Taglio uomo'],elena:['Pulizia viso','Manicure semipermanente','Manicure semipermanente','Pedicure estetico','Laminazione ciglia','Epilazione','Trucco evento']};
+  const out=[];const mon=monday(today0());const t=today0();
+  for(let w=-20;w<=1;w++)for(let dd=1;dd<=5;dd++){
+    const day=addD(mon,w*7+dd);const o=OPEN[day.getDay()];const future=day>t;
+    const gap=0.44-(w+20)*0.011+(dd===5?-0.12:0)+(dd===1?0.08:0);
+    OPS.forEach(op=>{
+      let m=o[0];
+      while(true){
+        if(rnd()<gap){m+=rnd()<0.5?30:60;}
+        const list=svByOp[op.id];const sv=list[Math.floor(rnd()*list.length)];const d=SERV[sv].d;
+        if(m+d>o[1])break;
+        if(m>=780&&m<840&&rnd()<0.6){m=840;continue}
+        if(future&&rnd()<(w===1?0.6:0.35)){m+=d;continue}
+        const c=pick(w,sv==='Taglio uomo');
+        out.push({id:uid(),name:c.name,tel:c.tel,service:sv,op:op.id,date:iso(day),start:m,status:future&&rnd()<0.18?'da confermare':'confermato',note:''});
+        m+=d+(rnd()<0.6?0:15);
+      }
+    });
   }
   return out;
 }
@@ -253,8 +370,8 @@ function save(){store.set(KEY,JSON.stringify(data))}
 function saveReqs(){store.set(REQKEY,JSON.stringify(reqs))}
 
 /* state */
-let view='giorno',cur=today0(),hidden=new Set(),editing=null,fromReq=null;
-if(window.innerWidth<760)view='giorno';
+let view='dashboard',dper=30,cur=today0(),hidden=new Set(),editing=null,fromReq=null;
+
 
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2400)}
 function dur(a){return (SERV[a.service]||{d:60}).d}
@@ -290,12 +407,17 @@ function render(){
   stats();filterBar();
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
   $('#calView').style.display=(view==='giorno'||view==='settimana')?'':'none';
+  $('#dashView').style.display=view==='dashboard'?'':'none';
+  $('#cliView').style.display=view==='clientiv'?'':'none';
+  $('#topStats').style.display=view==='dashboard'?'none':'';
   $('#reqView').style.display=view==='richieste'?'':'none';
   $('#listView').style.display=view==='clienti'?'':'none';
   if(view==='giorno')renderDay();
   if(view==='settimana')renderWeek();
   if(view==='richieste')renderReqs();
   if(view==='clienti')renderList();
+  if(view==='dashboard')renderDash();
+  if(view==='clientiv')renderClients();
 }
 function renderDay(){
   const d=cur,ds=iso(d),open=isOpen(d);
@@ -358,6 +480,123 @@ function renderList(){
   $('#rows').querySelectorAll('tr.clk').forEach(r=>r.onclick=()=>openModal(data.find(a=>a.id===r.dataset.id)));
 }
 
+/* ---------- helpers for stats ---------- */
+const price=a=>SERV[a.service]?.p||0;
+const eur=n=>'€ '+Math.round(n).toLocaleString('it-IT');
+const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+function isDone(a){const t=iso(today0());return a.status==='confermato'&&(a.date<t||(a.date===t&&a.start+dur(a)<=nowMin()))}
+function dataStart(){let m=null;data.forEach(a=>{if(!m||a.date<m)m=a.date});return m?parse(m):today0()}
+function inRange(a,from,to){return a.date>=iso(from)&&a.date<=iso(to)}
+function openMinutes(from,to){let m=0;for(let d=new Date(from);d<=to;d=addD(d,1)){const o=OPEN[d.getDay()];if(o)m+=(o[1]-o[0])*OPS.length}return m}
+function delta(cur,prev){if(!prev)return'<small class="flat">—</small>';const p=Math.round((cur-prev)/prev*100);return `<small class="${p>0?'up':p<0?'down':'flat'}">${p>0?'▲ +':p<0?'▼ ':''}${p}% vs periodo prec.</small>`}
+function clientKey(a){return (a.name||'').trim().toLowerCase()+'|'+(a.tel||'').replace(/\s/g,'')}
+function clientList(){
+  const map={};data.forEach(a=>{const k=clientKey(a);(map[k]=map[k]||{key:k,name:a.name,tel:a.tel,apps:[]}).apps.push(a)});
+  const t=iso(today0());
+  return Object.values(map).map(c=>{
+    c.apps.sort((x,y)=>x.date.localeCompare(y.date)||x.start-y.start);
+    const done=c.apps.filter(isDone),next=c.apps.find(a=>a.date>t||(a.date===t&&!isDone(a)));
+    const cnt={};done.forEach(a=>cnt[a.service]=(cnt[a.service]||0)+1);
+    const ocnt={};done.forEach(a=>ocnt[a.op]=(ocnt[a.op]||0)+1);
+    c.visits=done.length;c.spent=done.reduce((s,a)=>s+price(a),0);c.last=done.length?done[done.length-1]:null;c.first=c.apps[0];c.next=next;
+    c.fav=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]?.[0]||'—';c.favOp=Object.entries(ocnt).sort((a,b)=>b[1]-a[1])[0]?.[0];
+    c.daysSince=c.last?Math.round((today0()-parse(c.last.date))/864e5):null;
+    c.isNew=!!c.first&&(today0()-parse(c.first.date))/864e5<=30;c.lost=!c.next&&c.daysSince!==null&&c.daysSince>45;
+    return c});
+}
+const tip=$('#tip');
+function bindTips(root){root.querySelectorAll('[data-tip]').forEach(el=>{el.onmousemove=e=>{tip.innerHTML=el.dataset.tip;tip.classList.add('show');const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY-tip.offsetHeight-10)+'px'};el.onmouseleave=()=>tip.classList.remove('show')})}
+
+/* ---------- dashboard ---------- */
+function renderDash(){
+  const t=today0(),from=addD(t,-(dper-1)),pFrom=addD(from,-dper),pTo=addD(from,-1);
+  $('#dRange').textContent=`Dal ${from.toLocaleDateString('it-IT',{day:'numeric',month:'long'})} a oggi · confronto con i ${dper} giorni precedenti`;
+  document.querySelectorAll('#dPer button').forEach(b=>b.classList.toggle('on',+b.dataset.d===dper));
+  const cur=data.filter(a=>isDone(a)&&inRange(a,from,t)),prev=data.filter(a=>isDone(a)&&inRange(a,pFrom,pTo));
+  const rev=cur.reduce((s,a)=>s+price(a),0),prevRev=prev.reduce((s,a)=>s+price(a),0);
+  const uniq=new Set(cur.map(clientKey)).size,pUniq=new Set(prev.map(clientKey)).size;
+  const cl=clientList(),newC=cl.filter(c=>c.first&&inRange(c.first,from,t)).length,pNew=cl.filter(c=>c.first&&inRange(c.first,pFrom,pTo)).length;
+  const fill=cur.reduce((s,a)=>s+dur(a),0)/openMinutes(from,t)*100,pFill=prev.reduce((s,a)=>s+dur(a),0)/openMinutes(pFrom,pTo)*100;
+  const avg=cur.length?rev/cur.length:0,pAvg=prev.length?prevRev/prev.length:0;
+  $('#kpis').innerHTML=[
+    ['Incasso',eur(rev),delta(rev,prevRev)],['Appuntamenti svolti',cur.length,delta(cur.length,prev.length)],['Clienti serviti',uniq,delta(uniq,pUniq)],
+    ['Nuovi clienti',newC,(pFrom<addD(dataStart(),42))?'<small class="flat">primo periodo registrato</small>':delta(newC,pNew)],['Scontrino medio',eur(avg),delta(avg,pAvg)],['Agenda occupata',Math.round(fill)+'%',delta(fill,pFill)]
+  ].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b>${k[2]}</div>`).join('');
+
+  // weekly revenue (always 9 weeks)
+  const mon=monday(t),weeks=[];for(let i=8;i>=0;i--){const ws=addD(mon,-7*i),we=addD(ws,6);const v=data.filter(a=>isDone(a)&&inRange(a,ws,we)).reduce((s,a)=>s+price(a),0);weeks.push({ws,v,cur:i===0})}
+  const mx=Math.max(...weeks.map(w=>w.v))*1.1||1,step=Math.ceil(mx/3/100)*100;
+  let h='<div class="vbars">';for(let g=step;g<mx;g+=step)h+=`<div class="gl" style="bottom:${g/mx*100}%"><span>${g>=1000?(g/1000).toLocaleString('it-IT')+'k':g}</span></div>`;
+  h+=weeks.map(w=>`<div class="vb ${w.cur?'cur':''}" data-tip="<b>Settimana dal ${w.ws.toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</b><br>${eur(w.v)}${w.cur?' (in corso)':''}"><i style="height:${w.v/mx*100}%"></i></div>`).join('')+'</div>';
+  h+='<div class="xl">'+weeks.map(w=>`<span>${w.ws.getDate()}/${w.ws.getMonth()+1}</span>`).join('')+'</div>';
+  h+=`<button class="ttoggle" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">Mostra come tabella</button><table class="ttable" hidden><thead><tr><th>Settimana dal</th><th>Incasso</th></tr></thead><tbody>${weeks.map(w=>`<tr><td>${w.ws.toLocaleDateString('it-IT')}</td><td>${eur(w.v)}</td></tr>`).join('')}</tbody></table>`;
+  $('#cRev').innerHTML=h;
+
+  // services
+  const sv={};cur.forEach(a=>{sv[a.service]=sv[a.service]||{n:0,r:0};sv[a.service].n++;sv[a.service].r+=price(a)});
+  const sl=Object.entries(sv).sort((a,b)=>b[1].n-a[1].n).slice(0,7),smx=sl[0]?.[1].n||1;
+  $('#cServ').innerHTML=sl.map(([k,v])=>`<div class="hb" data-tip="<b>${k}</b><br>${v.n} appuntamenti · ${eur(v.r)}"><span class="lb">${k} <small style="color:var(--muted)">${v.n}</small></span><span class="tr"><i style="width:${v.n/smx*100}%"></i></span><span class="v">${eur(v.r)}</span></div>`).join('')||'<p class="sub">Nessun dato</p>';
+
+  // operators (identity colour + name label)
+  const om=OPS.map(o=>({o,m:cur.filter(a=>a.op===o.id).reduce((s,a)=>s+dur(a),0),r:cur.filter(a=>a.op===o.id).reduce((s,a)=>s+price(a),0)})),omx=Math.max(...om.map(x=>x.m))||1;
+  $('#cOps').innerHTML=om.map(x=>`<div class="hb" data-tip="<b>${x.o.name}</b> · ${x.o.role}<br>${(x.m/60).toLocaleString('it-IT',{maximumFractionDigits:1})} ore · ${eur(x.r)}"><span class="lb"><span style="display:inline-block;width:9px;height:9px;border-radius:3px;background:${x.o.color};margin-right:.4rem"></span>${x.o.name}</span><span class="tr"><i style="width:${x.m/omx*100}%;background:${x.o.color}"></i></span><span class="v">${Math.round(x.m/60)} h</span></div>`).join('');
+
+  // heatmap last 8 weeks
+  const hf=addD(t,-55),days=[2,3,4,5,6],hours=[];for(let hh=8;hh<19;hh++)hours.push(hh);
+  const occ={},nd={};for(let d=new Date(hf);d<=t;d=addD(d,1)){const w=d.getDay();if(OPEN[w])nd[w]=(nd[w]||0)+1}
+  data.filter(a=>isDone(a)&&inRange(a,hf,t)).forEach(a=>{const w=parse(a.date).getDay();for(let m=a.start;m<a.start+dur(a);m+=15){const hh=Math.floor(m/60);occ[w+'_'+hh]=(occ[w+'_'+hh]||0)+15}});
+  const vals=[];hours.forEach(hh=>days.forEach(w=>{const o=OPEN[w];if(hh*60>=o[0]-30&&hh*60<o[1])vals.push((occ[w+'_'+hh]||0)/(60*OPS.length*(nd[w]||1)))}));const vmax=Math.max(...vals),vmin=Math.min(...vals);
+  const ramp=['#f6f1ec','#f3d3c9','#e8a796','#d97a62','#c8553d','#8f3524'];
+  let hm='<div class="heat"><span></span>'+days.map(w=>`<span class="d">${DAYS[w].slice(0,3)}</span>`).join('');
+  hours.forEach(hh=>{hm+=`<span class="h">${hh}:00</span>`;days.forEach(w=>{const o=OPEN[w];const open=hh*60>=o[0]-30&&hh*60<o[1];const v=open?(occ[w+'_'+hh]||0)/(60*OPS.length*(nd[w]||1)):null;const i=v===null?0:Math.max(1,Math.min(5,1+Math.floor((v-vmin)/((vmax-vmin)||1)*4.999)));hm+=`<span class="c" style="background:${v===null?'transparent':ramp[i]};${v===null?'border:1px dashed var(--line)':''}" data-tip="${v===null?'Chiuso':`<b>${DAYS[w]} ${hh}:00–${hh+1}:00</b><br>occupato al ${Math.round(v*100)}%`}"></span>`})});
+  hm+=`</div><div class="scale">${Math.round(vmin*100)}% <i style="background:${ramp[1]}"></i>`+'<i style="background:'+ramp[2]+'"></i><i style="background:'+ramp[3]+'"></i><i style="background:'+ramp[4]+'"></i><i style="background:'+ramp[5]+'"></i> '+Math.round(vmax*100)+'% occupato</div>';
+  $('#cHeat').innerHTML=hm;
+
+  // today
+  const td=data.filter(a=>a.date===iso(t)).sort((a,b)=>a.start-b.start);
+  $('#todaySub').textContent=isOpen(t)?`${td.length} appuntamenti · incasso previsto ${eur(td.reduce((s,a)=>s+price(a),0))}`:'Oggi il salone è chiuso';
+  $('#todayList').innerHTML=td.slice(0,7).map(a=>`<li data-id="${a.id}"><span><b>${hm2(a.start)}</b> ${esc(a.name)}<br><small>${esc(a.service)}</small></span><span style="font-size:.8rem;white-space:nowrap"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${opOf(a.op).color};margin-right:.3rem"></i>${opOf(a.op).name}</span></li>`).join('')+(td.length>7?`<li onclick="view='giorno';cur=today0();render()"><small>+ altri ${td.length-7} · apri l'agenda</small></li>`:'')||'<li><small>Nessun appuntamento</small></li>';
+  $('#todayList').querySelectorAll('li[data-id]').forEach(l=>l.onclick=()=>openModal(data.find(a=>a.id===l.dataset.id)));
+
+  // top clients in period
+  const byC={};cur.forEach(a=>{const k=clientKey(a);byC[k]=byC[k]||{name:a.name,k,r:0,n:0};byC[k].r+=price(a);byC[k].n++});
+  $('#topCli').innerHTML=Object.values(byC).sort((a,b)=>b.r-a.r).slice(0,6).map(c=>`<li data-k="${esc(c.k)}"><span><span class="avatar">${initials(c.name)}</span>${esc(c.name)} <small>· ${c.n} visite</small></span><b>${eur(c.r)}</b></li>`).join('');
+  $('#topCli').querySelectorAll('li').forEach(l=>l.onclick=()=>openClient(l.dataset.k));
+  bindTips($('#dashView'));
+}
+const hm2=hm;
+const initials=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
+$('#dPer').querySelectorAll('button').forEach(b=>b.onclick=()=>{dper=+b.dataset.d;renderDash()});
+
+/* ---------- clients ---------- */
+function renderClients(){
+  const q=($('#cq').value||'').toLowerCase().replace(/\s/g,''),sort=$('#csort').value;
+  let list=clientList();
+  $('#cliSub').textContent=`${list.length} clienti in archivio · ${list.filter(c=>c.isNew).length} nuovi negli ultimi 30 giorni · ${list.filter(c=>c.lost).length} da richiamare (nessuna visita da oltre 45 giorni)`;
+  if(q)list=list.filter(c=>(c.name+c.tel).toLowerCase().replace(/\s/g,'').includes(q));
+  if(sort==='lost')list=list.filter(c=>c.lost);
+  const f={spent:(a,b)=>b.spent-a.spent,visits:(a,b)=>b.visits-a.visits,last:(a,b)=>(a.daysSince??1e9)-(b.daysSince??1e9),name:(a,b)=>a.name.localeCompare(b.name),lost:(a,b)=>b.daysSince-a.daysSince}[sort];
+  list.sort(f);
+  const top=[...clientList()].sort((a,b)=>b.spent-a.spent).slice(0,5).map(c=>c.key);
+  $('#crows').innerHTML=list.map(c=>`<tr class="clk" data-k="${esc(c.key)}"><td><span class="avatar">${initials(c.name)}</span>${esc(c.name)}${top.includes(c.key)?'<span class="tag2 vip">VIP</span>':''}${c.isNew?'<span class="tag2 new">Nuovo</span>':''}${c.lost?'<span class="tag2 lost">Da richiamare</span>':''}<br><small style="color:var(--muted);margin-left:2.4rem">${esc(c.tel)}</small></td><td>${c.visits}</td><td>${c.last?parse(c.last.date).toLocaleDateString('it-IT',{day:'numeric',month:'short'})+`<br><small style="color:var(--muted)">${c.daysSince===0?'oggi':c.daysSince+' giorni fa'}</small>`:'—'}</td><td>${c.next?parse(c.next.date).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})+' · '+hm(c.next.start):'<small style="color:var(--muted)">nessuno</small>'}</td><td>${esc(c.fav)}</td><td><b>${eur(c.spent)}</b></td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:2rem">Nessun cliente trovato</td></tr>';
+  $('#crows').querySelectorAll('tr.clk').forEach(r=>r.onclick=()=>openClient(r.dataset.k));
+}
+let curClient=null;
+function openClient(k){
+  const c=clientList().find(x=>x.key===k);if(!c)return;curClient=c;
+  $('#cTitle').innerHTML=`<span class="avatar">${initials(c.name)}</span>${esc(c.name)}`;
+  $('#cMeta').textContent=`📞 ${c.tel||'—'} · cliente dal ${c.first?parse(c.first.date).toLocaleDateString('it-IT',{month:'long',year:'numeric'}):'—'}${c.favOp?' · di solito con '+opOf(c.favOp).name:''}`;
+  const avgGap=c.visits>1?Math.round((parse(c.last.date)-parse(c.apps.filter(isDone)[0].date))/864e5/(c.visits-1)):null;
+  $('#cStats').innerHTML=`<div><b>${c.visits}</b><span>visite</span></div><div><b>${eur(c.spent)}</b><span>speso in totale</span></div><div><b>${c.visits?eur(c.spent/c.visits):'—'}</b><span>spesa media</span></div><div><b>${avgGap?'ogni '+avgGap+' gg':'—'}</b><span>frequenza</span></div>`;
+  $('#cHist').innerHTML=[...c.apps].reverse().map(a=>`<li><span>${parse(a.date).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})} · ${hm(a.start)}<br><small>${esc(a.service)} con ${opOf(a.op).name}</small></span><span>${isDone(a)?eur(price(a)):`<span class="pill ${a.status==='confermato'?'c':'p'}">${a.date>=iso(today0())?'in programma':a.status}</span>`}</span></li>`).join('');
+  $('#cCall').href='tel:'+(c.tel||'').replace(/\s/g,'');
+  $('#ov2').classList.add('show');
+}
+$('#cClose').onclick=()=>$('#ov2').classList.remove('show');
+$('#ov2').onclick=e=>{if(e.target.id==='ov2')$('#ov2').classList.remove('show')};
+$('#cNew').onclick=()=>{const c=curClient;$('#ov2').classList.remove('show');fromReq=null;const sv=c.fav!=='—'?c.fav:'Piega';let d=addD(today0(),1),n=0;while(!isOpen(d)&&n++<7)d=addD(d,1);openModal(null,{name:c.name,tel:c.tel,service:sv,op:SERV[sv].op,date:iso(d),start:findSlot(iso(d),SERV[sv].op,SERV[sv].d)})};
+$('#cq').oninput=renderClients;$('#csort').onchange=renderClients;
+
 /* modal */
 function fillSelects(){
   $('#fService').innerHTML=Object.entries(SERV).map(([k,v])=>`<option value="${k}">${k} · ${v.d} min · € ${v.p}</option>`).join('');
@@ -399,7 +638,7 @@ $('#del').onclick=()=>{
 };
 $('#cancel').onclick=closeModal;
 $('#ov').onclick=e=>{if(e.target.id==='ov')closeModal()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('#ov2').classList.remove('show')}});
 
 /* nav */
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
