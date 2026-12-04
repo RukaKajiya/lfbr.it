@@ -114,7 +114,7 @@ T['en']={'index':[
 ('<h2>I tuoi diritti</h2>','<h2>Your rights</h2>'),
 ('<p>Puoi chiedere in qualsiasi momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento, opporti o revocare il consenso, scrivendo a <a href="mailto:info@lfbr.it">info@lfbr.it</a>. Hai anche il diritto di proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>','<p>At any time you can ask to access, correct or delete your data, restrict its processing, object, or withdraw your consent, by writing to <a href="mailto:info@lfbr.it">info@lfbr.it</a>. You also have the right to lodge a complaint with the Italian Data Protection Authority (garanteprivacy.it).</p>'),
 ('<h2>Cookie</h2>','<h2>Cookies</h2>'),
-("<p>Questo sito non usa cookie di profilazione né strumenti di statistica. Vengono caricati i caratteri tipografici da Google Fonts, che può registrare l'indirizzo IP del visitatore per fornire il servizio.</p>","<p>This website does not use profiling cookies or analytics tools. Fonts are loaded from Google Fonts, which may log the visitor's IP address in order to provide the service. The language you choose is remembered in your browser's local storage, with no tracking cookies.</p>"),
+("<p>Questo sito non usa cookie di profilazione né strumenti di statistica. Non vengono caricate risorse da servizi esterni: anche i caratteri tipografici sono ospitati direttamente su lfbr.it.</p>","<p>This website does not use profiling cookies or analytics tools. No resources are loaded from external services: even the fonts are hosted directly on lfbr.it. The language you choose is remembered in your browser's local storage, with no tracking cookies.</p>"),
 ]}
 T['es']={'index':[
 ('<title>LFBR — Siti web per attività locali · Provincia di Ravenna</title>','<title>LFBR — Sitios web para negocios locales · Rávena, Italia</title>'),
@@ -194,13 +194,13 @@ T['es']={'index':[
 ('<h2>I tuoi diritti</h2>','<h2>Tus derechos</h2>'),
 ('<p>Puoi chiedere in qualsiasi momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento, opporti o revocare il consenso, scrivendo a <a href="mailto:info@lfbr.it">info@lfbr.it</a>. Hai anche il diritto di proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>','<p>Puedes pedir en cualquier momento acceder a tus datos, rectificarlos, suprimirlos, limitar su tratamiento, oponerte o retirar el consentimiento, escribiendo a <a href="mailto:info@lfbr.it">info@lfbr.it</a>. También tienes derecho a presentar una reclamación ante la autoridad italiana de protección de datos (garanteprivacy.it).</p>'),
 ('<h2>Cookie</h2>','<h2>Cookies</h2>'),
-("<p>Questo sito non usa cookie di profilazione né strumenti di statistica. Vengono caricati i caratteri tipografici da Google Fonts, che può registrare l'indirizzo IP del visitatore per fornire il servizio.</p>","<p>Este sitio no usa cookies de perfilado ni herramientas de estadística. Las fuentes tipográficas se cargan desde Google Fonts, que puede registrar la dirección IP del visitante para prestar el servicio. El idioma que eliges se recuerda en el almacenamiento local de tu navegador, sin cookies de seguimiento.</p>"),
+("<p>Questo sito non usa cookie di profilazione né strumenti di statistica. Non vengono caricate risorse da servizi esterni: anche i caratteri tipografici sono ospitati direttamente su lfbr.it.</p>","<p>Este sitio no usa cookies de perfilado ni herramientas de estadística. No se cargan recursos de servicios externos: incluso las fuentes tipográficas se alojan directamente en lfbr.it. El idioma que eliges se recuerda en el almacenamiento local de tu navegador, sin cookies de seguimiento.</p>"),
 ]}
 # extra line in Italian privacy about language storage (idempotent)
 it_priv=rd('privacy.html')
-old="per fornire il servizio.</p>"
+old="ospitati direttamente su lfbr.it.</p>"
 if "La lingua che scegli" not in it_priv:
-    it_priv=rep(it_priv,old,"per fornire il servizio. La lingua che scegli viene ricordata nella memoria locale del tuo browser, senza cookie di tracciamento.</p>");wr('privacy.html',it_priv)
+    it_priv=rep(it_priv,old,"ospitati direttamente su lfbr.it. La lingua che scegli viene ricordata nella memoria locale del tuo browser, senza cookie di tracciamento.</p>");wr('privacy.html',it_priv)
 it_priv_for_tr=it_priv.replace(" La lingua che scegli viene ricordata nella memoria locale del tuo browser, senza cookie di tracciamento.","")
 for lang in ['en','es']:
     s=localize(rd('index.html'),lang,'',T[lang]['index']);s=demo_links(s);wr(f'{lang}/index.html',s)
