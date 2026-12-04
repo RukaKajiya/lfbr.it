@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LFBR — Siti web per piccole attività</title>
-<meta name="description" content="Siti web veloci e curati per ristoranti, saloni, B&B e imprese locali. Pronti in pochi giorni, con assistenza inclusa.">
+<title>LFBR — Siti web per attività locali · Provincia di Ravenna</title>
+<meta name="description" content="Siti web veloci e curati per ristoranti, saloni, palestre, negozi e attività locali in provincia di Ravenna. Pronti in pochi giorni, con assistenza inclusa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -49,6 +49,20 @@ h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);l
 .duo-btns a{text-decoration:none;font-size:.88rem;font-weight:600;padding:.55rem 1rem;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
 .duo-btns a:hover{border-color:var(--acc)}
 .duo-btns a.alt{background:var(--acc);color:#07120c;border-color:var(--acc)}
+.navr{display:flex;align-items:center;gap:1.3rem}
+.nl{text-decoration:none;font-size:.9rem;color:var(--muted)}
+.nl:hover{color:var(--ink)}
+.about{display:grid;grid-template-columns:260px 1fr;gap:3.5rem;align-items:start}
+.me{aspect-ratio:1;border-radius:28px;background:linear-gradient(140deg,#1f2a24,#171a21 55%);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+.me::after{content:"";position:absolute;inset:auto -30% -45% auto;width:90%;height:90%;border-radius:50%;background:radial-gradient(circle,rgba(124,242,180,.28),transparent 65%)}
+.me span{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:5rem;letter-spacing:-.04em;color:var(--acc);position:relative;z-index:1}
+.about .kick{color:var(--acc);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:.4rem}
+.about p{color:var(--muted);max-width:42rem;margin-bottom:1rem}
+.about p strong{color:var(--ink)}
+.pts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.8rem}
+.pts li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem}
+.pts b{display:block;font-family:"Space Grotesk",sans-serif;color:var(--ink)}
+.pts span{color:var(--muted);font-size:.88rem}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
 .how div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem}
 .how b{font-family:"Space Grotesk",sans-serif;color:var(--acc);font-size:1.1rem}
@@ -74,13 +88,13 @@ h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);l
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 footer a{color:var(--muted)}
 footer{color:var(--muted);font-size:.85rem;text-align:center;padding:2.5rem 1.25rem}
-@media(max-width:820px){.grid,.how,.incl{grid-template-columns:1fr}.btn.g{margin:.8rem 0 0}.contact{padding:2rem 1.25rem;grid-template-columns:1fr;gap:2rem}.cform{grid-template-columns:1fr}}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:2rem}.me{max-width:180px}.pts{grid-template-columns:1fr}.nl{display:none}.grid,.how,.incl{grid-template-columns:1fr}.btn.g{margin:.8rem 0 0}.contact{padding:2rem 1.25rem;grid-template-columns:1fr;gap:2rem}.cform{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <nav class="nav">
 <a class="logo" href="/">LFBR<span>.</span></a>
-<a class="c" href="#contatti">Contattami</a>
+<div class="navr"><a class="nl" href="#esempi">Esempi</a><a class="nl" href="#chi-sono">Chi sono</a><a class="c" href="#contatti">Contattami</a></div>
 </nav>
 
 <header class="hero">
@@ -159,6 +173,24 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:2.5rem 1.25
 <li>Assistenza e piccole modifiche dopo la consegna</li>
 </ul>
 
+</div>
+</section>
+
+<section id="chi-sono">
+<div class="wrap about">
+<div class="me" aria-hidden="true"><span>LF</span></div>
+<div>
+<p class="kick">Chi sono</p>
+<h2>Ciao, sono Luca.</h2>
+<p>Creo siti web per attività locali: ristoranti, saloni, palestre, negozi, studi. Lavoro dalla <strong>provincia di Ravenna</strong>, ma posso seguirti ovunque tu sia.</p>
+<p>Mi piace costruire cose che funzionano davvero nella vita di tutti i giorni. Per questo, oltre ai siti, sviluppo anche piccoli gestionali su misura: prenotazioni, clienti, abbonamenti. Uso gli strumenti più moderni, compresa l'intelligenza artificiale, per lavorare più velocemente e tenere i prezzi accessibili, ma ogni sito lo controllo e lo seguo io, dall'inizio alla fine.</p>
+<p>Con me parli sempre con la stessa persona: niente call center, niente ticket. Mi scrivi e ti rispondo.</p>
+<ul class="pts">
+<li><b>Una sola persona</b><span>di riferimento, dall'idea alla messa online</span></li>
+<li><b>Risposta entro 24 ore</b><span>anche dopo la consegna</span></li>
+<li><b>Pensati per il telefono</b><span>siti veloci, che si leggono bene ovunque</span></li>
+</ul>
+</div>
 </div>
 </section>
 
