@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LFBR — Websites for local businesses · Ravenna, Italy</title>
+<meta name="description" content="Fast, well-crafted websites for restaurants, salons, gyms, shops and local businesses. Ready in a few days, with support included. Based near Ravenna, Italy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#f2f3f5;--muted:#9aa0ab;--acc:#7cf2b4;--line:#262a33}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.nav{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.25rem}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.4rem;text-decoration:none}
+.logo span{color:var(--acc)}
+.nav a.c{text-decoration:none;border:1px solid var(--line);padding:.55rem 1.1rem;border-radius:999px;font-size:.9rem}
+.nav a.c:hover{border-color:var(--acc)}
+.hero{max-width:1150px;margin:auto;padding:4.5rem 1.25rem 4rem}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;font-size:.82rem;color:var(--muted);margin-bottom:1.5rem}
+.pill b{color:var(--acc)}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(2.6rem,6.5vw,5rem);line-height:1.02;letter-spacing:-.03em;max-width:16ch}
+h1 span{color:var(--acc)}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:36rem;margin:1.5rem 0 2.2rem}
+.btn{display:inline-block;background:var(--acc);color:#07120c;text-decoration:none;font-weight:600;padding:.9rem 1.5rem;border-radius:999px}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:.6rem}
+section{padding:4rem 1.25rem}
+.wrap{max-width:1150px;margin:auto}
+h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);letter-spacing:-.02em;margin-bottom:.6rem}
+.lead{color:var(--muted);max-width:38rem;margin-bottom:2.5rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.demo{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,border-color .2s}
+.demo:hover{transform:translateY(-4px);border-color:var(--acc)}
+.prev{height:220px;position:relative;padding:1.2rem;display:flex;flex-direction:column;justify-content:flex-end}
+.prev .bar{position:absolute;top:0;left:0;right:0;height:26px;background:rgba(0,0,0,.25);display:flex;gap:6px;align-items:center;padding:0 10px}
+.prev .bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5)}
+.prev strong{font-size:1.7rem;line-height:1.1}
+.body{padding:1.2rem 1.4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.body small{color:var(--muted);display:block}
+.arrow{color:var(--acc);font-size:1.3rem}
+.duo{display:flex;flex-direction:column}
+.duo:hover{transform:none}
+.prevlink{display:block;text-decoration:none;color:inherit}
+.tag{position:absolute;top:38px;right:12px;background:var(--acc);color:#07120c;font-size:.72rem;font-weight:700;border-radius:999px;padding:.2rem .65rem}
+.duo-btns{display:flex;gap:.6rem;padding:0 1.4rem 1.3rem;flex-wrap:wrap}
+.duo-btns a{text-decoration:none;font-size:.88rem;font-weight:600;padding:.55rem 1rem;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.duo-btns a:hover{border-color:var(--acc)}
+.duo-btns a.alt{background:var(--acc);color:#07120c;border-color:var(--acc)}
+.navr{display:flex;align-items:center;gap:1.3rem}
+.nl{text-decoration:none;font-size:.9rem;color:var(--muted)}
+.nl:hover{color:var(--ink)}
+.about{display:grid;grid-template-columns:260px 1fr;gap:3.5rem;align-items:start}
+.me{aspect-ratio:1;border-radius:28px;background:linear-gradient(140deg,#1f2a24,#171a21 55%);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+.me::after{content:"";position:absolute;inset:auto -30% -45% auto;width:90%;height:90%;border-radius:50%;background:radial-gradient(circle,rgba(124,242,180,.28),transparent 65%)}
+.me span{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:5rem;letter-spacing:-.04em;color:var(--acc);position:relative;z-index:1}
+.about .kick{color:var(--acc);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:.4rem}
+.about p{color:var(--muted);max-width:42rem;margin-bottom:1rem}
+.about p strong{color:var(--ink)}
+.pts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.8rem}
+.pts li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem}
+.pts b{display:block;font-family:"Space Grotesk",sans-serif;color:var(--ink)}
+.pts span{color:var(--muted);font-size:.88rem}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem}
+.how b{font-family:"Space Grotesk",sans-serif;color:var(--acc);font-size:1.1rem}
+.how h3{margin:.4rem 0;font-family:"Space Grotesk",sans-serif}
+.how p{color:var(--muted);font-size:.95rem}
+.incl{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem 2rem;list-style:none}
+.incl li::before{content:"✓ ";color:var(--acc);font-weight:700}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:3rem;display:grid;grid-template-columns:1fr 1.3fr;gap:3rem}
+.contact p{color:var(--muted);margin:.6rem 0 1.5rem;max-width:32rem}
+.cl{list-style:none;display:grid;gap:.7rem}
+.cl li{display:flex;gap:.7rem;align-items:center}
+.cl a{color:var(--acc)}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cform label{display:grid;gap:.35rem;font-size:.85rem;color:var(--muted);font-weight:500}
+.cform small{opacity:.7}
+.cform input,.cform select,.cform textarea{font:inherit;width:100%;min-width:0;padding:.75rem .9rem;background:#0f1115;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--acc)}
+.cform .full{grid-column:1/-1}
+.cform .chk{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+.cform .chk input{width:auto;margin-top:.2rem}
+.cform .chk a{color:var(--acc)}
+.cform button{border:0;cursor:pointer;font:inherit;font-weight:600;justify-self:start}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+footer a{color:var(--muted)}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:2.5rem 1.25rem}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:2rem}.me{max-width:180px}.pts{grid-template-columns:1fr}.nl{display:none}.grid,.how,.incl{grid-template-columns:1fr}.btn.g{margin:.8rem 0 0}.contact{padding:2rem 1.25rem;grid-template-columns:1fr;gap:2rem}.cform{grid-template-columns:1fr}}
+</style>
+<link rel="alternate" hreflang="it" href="https://lfbr.it/"><link rel="alternate" hreflang="en" href="https://lfbr.it/en/"><link rel="alternate" hreflang="es" href="https://lfbr.it/es/"><link rel="alternate" hreflang="x-default" href="https://lfbr.it/"><style>.langs{display:flex;gap:.35rem;align-items:center}.langs a{display:block;width:26px;height:18px;border-radius:4px;overflow:hidden;opacity:.55;outline:1px solid rgba(255,255,255,.15);transition:opacity .15s,transform .15s}.langs a:hover{opacity:1;transform:translateY(-1px)}.langs a[aria-current]{opacity:1;outline:2px solid var(--acc,#7cf2b4)}.langs svg{width:100%;height:100%;display:block}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style></head>
+<body>
+<nav class="nav">
+<a class="logo" href="/en/">LFBR<span>.</span></a>
+<div class="navr"><a class="nl" href="#esempi">Examples</a><a class="nl" href="#chi-sono">About me</a><div class="langs" role="navigation" aria-label="Lingua / Language / Idioma"><a href="/" hreflang="it" lang="it" data-l="it" title="Italiano"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg><span class="sr">Italiano</span></a><a href="/en/" hreflang="en" lang="en" data-l="en" title="English" aria-current="true"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg><span class="sr">English</span></a><a href="/es/" hreflang="es" lang="es" data-l="es" title="Español"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg><span class="sr">Español</span></a></div><a class="c" href="#contatti">Contact me</a></div>
+</nav>
+
+<header class="hero">
+<span class="pill"><b>●</b> Available for new projects</span>
+<h1>Websites for <span>local businesses</span>, ready in a few days.</h1>
+<p>Restaurants, salons, B&Bs and small companies: a fast website that looks great on phones and is easy to find on Google. I take care of everything, from A to Z, even after launch.</p>
+<a class="btn" href="#esempi">See the examples</a><a class="btn g" href="#contatti">Let's talk</a>
+</header>
+
+<section id="esempi">
+<div class="wrap">
+<h2>Example websites</h2>
+<p class="lead">Eight demo projects for made-up businesses, to show you what I can build for yours. Try them on your phone too. The demo sites are in Italian.</p>
+<div class="grid">
+<a class="demo" href="../pizzeria/">
+<div class="prev" style="background:linear-gradient(135deg,#f7efe3,#e9c27a);color:#1d1410"><div class="bar"><i></i><i></i><i></i></div><strong>Brace & Basilico</strong></div>
+<div class="body"><div>Pizzeria<small>Tabbed menu, opening hours, WhatsApp booking</small></div><span class="arrow">→</span></div>
+</a>
+<div class="demo duo">
+<a class="prevlink" href="../parrucchiere/"><div class="prev" style="background:linear-gradient(135deg,#fbf8f5,#c9897a);color:#2a2422"><div class="bar"><i></i><i></i><i></i></div><span class="tag">Includes admin panel</span><strong>Studio Lume</strong></div></a>
+<div class="body"><div>Hair & beauty salon<small>Website with bookings + salon admin panel: calendar, clients, statistics</small></div></div>
+<div class="duo-btns"><a href="../parrucchiere/">See the website →</a><a class="alt" href="../parrucchiere/gestione/">Open the admin panel →</a></div>
+</div>
+<a class="demo" href="../bnb/">
+<div class="prev" style="background:linear-gradient(135deg,#9fb5a5,#3e5446);color:#fff"><div class="bar"><i></i><i></i><i></i></div><strong>B&B Il Glicine</strong></div>
+<div class="body"><div>Bed & breakfast<small>Rooms, breakfast, availability requests</small></div><span class="arrow">→</span></div>
+</a>
+<a class="demo" href="../edilizia/">
+<div class="prev" style="background:linear-gradient(135deg,#2b3138,#16191d);color:#fff"><div class="bar"><i></i><i></i><i></i></div><strong>Solida <span style="color:#f08a24">Costruzioni</span></strong></div>
+<div class="body"><div>Construction company<small>Services, before/after, quote requests</small></div><span class="arrow">→</span></div>
+</a>
+<div class="demo duo">
+<a class="prevlink" href="../palestra/"><div class="prev" style="background:linear-gradient(135deg,#16161a,#0d0d0f);color:#f4f4f5"><div class="bar"><i></i><i></i><i></i></div><span class="tag">Includes admin panel</span><strong>KINETIC<span style="color:#d4ff3a">LAB</span></strong></div></a>
+<div class="body"><div>Gym & personal training<small>Classes, timetable, memberships + admin panel: members, check-ins, class bookings</small></div></div>
+<div class="duo-btns"><a href="../palestra/">See the website →</a><a class="alt" href="../palestra/gestione/">Open the admin panel →</a></div>
+</div>
+<a class="demo" href="../dentista/">
+<div class="prev" style="background:linear-gradient(135deg,#ffffff,#bfe6df);color:#0f2a3a"><div class="bar"><i></i><i></i><i></i></div><strong>Studio Arco</strong></div>
+<div class="body"><div>Dental clinic<small>Services, team, FAQ, appointment requests</small></div><span class="arrow">→</span></div>
+</a>
+<a class="demo" href="../officina/">
+<div class="prev" style="background:linear-gradient(135deg,#1d2024,#2b2f35);color:#fff"><div class="bar"><i></i><i></i><i></i></div><strong>GARAGE <span style="color:#ffc400">VENTURA</span></strong></div>
+<div class="body"><div>Car repair & tyres<small>Services with prices, tyre-change calculator, booking</small></div><span class="arrow">→</span></div>
+</a>
+<a class="demo" href="../negozio/">
+<div class="prev" style="background:linear-gradient(135deg,#faf6ee,#e6cfa6);color:#2b2118"><div class="bar"><i></i><i></i><i></i></div><strong>Bottega Alba</strong></div>
+<div class="body"><div>Local food shop<small>Catalogue with filters, basket, order via WhatsApp</small></div><span class="arrow">→</span></div>
+</a>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>How it works</h2>
+<p class="lead">Simple, with no surprises.</p>
+<div class="how">
+<div><b>01</b><h3>We talk</h3><p>You tell me about your business and what you need. I suggest an idea and tell you what it would cost, with no obligation.</p></div>
+<div><b>02</b><h3>I show you a draft</h3><p>You see the website before paying the balance, and ask for any changes.</p></div>
+<div><b>03</b><h3>It goes live</h3><p>Domain, publishing and your Google business profile: I handle it all.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>What's included</h2>
+<p class="lead">In every website.</p>
+<ul class="incl">
+<li>Custom design, perfect on smartphones</li>
+<li>Copy and structure designed for Google</li>
+<li>Buttons for calls, WhatsApp and maps</li>
+<li>Privacy and cookie policy</li>
+<li>Contact form linked to your email</li>
+<li>Support and small changes after launch</li>
+</ul>
+
+</div>
+</section>
+
+<section id="chi-sono">
+<div class="wrap about">
+<div class="me" aria-hidden="true"><span>LF</span></div>
+<div>
+<p class="kick">About me</p>
+<h2>Hi, I'm Luca.</h2>
+<p>I build websites for local businesses: restaurants, salons, gyms, shops, clinics. I work from the <strong>province of Ravenna, Italy</strong>, but I can work with you wherever you are.</p>
+<p>I like building things that genuinely work in everyday life. That's why, besides websites, I also develop small custom admin tools: bookings, clients, memberships. I use the latest tools, including artificial intelligence, to work faster and keep prices affordable, but I personally check and look after every website, from start to finish.</p>
+<p>You always deal with the same person: no call centres, no tickets. You write to me and I reply.</p>
+<ul class="pts">
+<li><b>One single contact</b><span>from the first idea to going live</span></li>
+<li><b>Reply within 24 hours</b><span>even after launch</span></li>
+<li><b>Built for phones</b><span>fast websites that read well everywhere</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="contatti">
+<div class="wrap contact">
+<div class="cinfo">
+<h2>Let's talk about your website</h2>
+<p>Drop me a couple of lines about your business: I'll reply within a day with some ideas for your website. No obligation.</p>
+<ul class="cl">
+<li><span>✉️</span><a href="mailto:info@lfbr.it">info@lfbr.it</a></li>
+<li><span>⏱️</span>Reply within 24 hours</li>
+<li><span>💬</span>First chat is free</li>
+</ul>
+</div>
+<form class="cform" action="https://formsubmit.co/info@lfbr.it" method="POST">
+<input type="hidden" name="_subject" value="Nuova richiesta dal sito lfbr.it (inglese)">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://lfbr.it/en/grazie.html">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Full name<input name="Nome" required autocomplete="name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label><span>Phone <small>(optional)</small></span><input name="Telefono" type="tel" autocomplete="tel"></label>
+<label>Type of business<select name="Attività"><option>Restaurant / bar</option><option>Hair / beauty salon</option><option>B&amp;B / accommodation</option><option>Company / tradesperson</option><option>Shop</option><option>Other</option></select></label>
+<label class="full">What do you need?<select name="Richiesta"><option>New website</option><option>Redo my current website</option><option>Website + booking admin panel</option><option>Just information</option></select></label>
+<label class="full">Message<textarea name="Messaggio" rows="4" required placeholder="E.g. I run a pizzeria in … and would like a website with a menu and bookings"></textarea></label>
+<label class="chk full"><input type="checkbox" name="Consenso privacy" value="Sì" required><span>I have read the <a href="privacy.html">privacy notice</a> and agree to be contacted.</span></label>
+<button class="btn full" type="submit">Send request</button>
+</form>
+</div>
+</section>
+
+<footer>© 2026 LFBR · <a href="mailto:info@lfbr.it">info@lfbr.it</a> · <a href="privacy.html">Privacy</a> · The businesses in the example websites are fictional.</footer>
+<script>document.querySelectorAll(".langs a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("lfbr_lang",a.dataset.l)}catch(e){}})});</script></body>
+</html>
