@@ -198,7 +198,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 document.getElementById('bookForm').addEventListener('submit',function(e){
 e.preventDefault();
 var f=this,r={id:Math.random().toString(36).slice(2,10),name:f.nome.value.trim(),tel:f.tel.value.trim(),servizio:f.servizio.value,giorno:f.giorno.value,note:f.note.value.trim(),ricevuta:new Date().toISOString()};
-try{var l=JSON.parse(localStorage.getItem('lume_richieste')||'[]');l.push(r);localStorage.setItem('lume_richieste',JSON.stringify(l))}catch(err){}
+try{var l=JSON.parse(localStorage.getItem('lume_richieste_v2')||'[]');l.push(r);localStorage.setItem('lume_richieste_v2',JSON.stringify(l))}catch(err){}
 document.querySelector('.ok').style.display='block';f.reset();
 });
 document.querySelectorAll('.nav ul a').forEach(a=>a.onclick=()=>document.querySelector('.nav ul').classList.remove('open'));

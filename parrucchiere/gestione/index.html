@@ -272,7 +272,7 @@ tr.clk:hover td{background:#fbf7f3}
 <h3 id="mTitle">Nuovo appuntamento</h3>
 <form id="f" class="grid2">
 <label class="full">Cliente<input name="name" required placeholder="Nome e cognome"></label>
-<label>Telefono<input name="tel" type="tel" placeholder="333 000 0000"></label>
+<label>Telefono<input name="tel" type="tel" placeholder="Numero della cliente"></label>
 <label>Servizio<select name="service" id="fService"></select></label>
 <label>Operatrice<select name="op" id="fOp"></select></label>
 <label>Stato<select name="status"><option value="confermato">Confermato</option><option value="da confermare">Da confermare</option></select></label>
@@ -305,7 +305,7 @@ const OPS=[{id:'giulia',name:'Giulia',role:'Colore',color:'#c8553d',bg:'#f9e4de'
 const SERV={'Piega':{d:45,p:20,op:'marta'},'Taglio donna':{d:60,p:38,op:'marta'},'Taglio uomo':{d:30,p:20,op:'marta'},'Colore':{d:90,p:45,op:'giulia'},'Balayage':{d:150,p:95,op:'giulia'},'Trattamento ricostruttivo':{d:30,p:25,op:'giulia'},'Pulizia viso':{d:60,p:50,op:'elena'},'Manicure semipermanente':{d:45,p:30,op:'elena'},'Pedicure estetico':{d:60,p:35,op:'elena'},'Laminazione ciglia':{d:60,p:45,op:'elena'},'Epilazione':{d:30,p:15,op:'elena'},'Trucco evento':{d:45,p:45,op:'elena'}};
 const MAP_REQ={'Taglio':'Taglio donna','Colore':'Colore','Piega':'Piega','Estetica viso':'Pulizia viso','Mani e piedi':'Manicure semipermanente','Altro':'Piega'};
 const OPEN={2:[540,1140],3:[540,1140],4:[540,1140],5:[540,1140],6:[510,1080]};
-const START=480,END=1170,PX=1.15,KEY='lume_agenda_v6',REQKEY='lume_richieste';
+const START=480,END=1170,PX=1.15,KEY='lume_agenda_v7',REQKEY='lume_richieste_v2';
 const DAYS=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 const MONTHS=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 const $=s=>document.querySelector(s);
@@ -332,7 +332,7 @@ function seed(){
   const CL=[];const seen=new Set();
   while(CL.length<480){const fi=Math.floor(rnd()*FN.length);const n=FN[fi]+' '+LN[Math.floor(rnd()*LN.length)];if(seen.has(n))continue;seen.add(n);
     const r=rnd();const since=r<0.65?-20:Math.floor(-19+rnd()*20);const until=rnd()<0.15?Math.floor(-20+rnd()*14):99;
-    CL.push({m:fi>=30,name:n,tel:'3'+(20+Math.floor(rnd()*29))+' '+(100+Math.floor(rnd()*900))+' '+(1000+Math.floor(rnd()*9000)),since,until,wt:0.5+Math.pow(rnd(),3)*0.9})}
+    CL.push({m:fi>=30,name:n,tel:'',since,until,wt:0.5+Math.pow(rnd(),3)*0.9})}
   const pick=(w,male)=>{const act=CL.filter(c=>c.since<=w&&c.until>=w&&c.m===male);const tot=act.reduce((s,c)=>s+c.wt,0);let x=rnd()*tot;for(const c of act){x-=c.wt;if(x<=0)return c}return act[0]};
   const svByOp={giulia:['Colore','Colore','Colore','Trattamento ricostruttivo','Balayage'],marta:['Taglio donna','Taglio donna','Piega','Piega','Taglio uomo'],elena:['Pulizia viso','Manicure semipermanente','Manicure semipermanente','Pedicure estetico','Laminazione ciglia','Epilazione','Trucco evento']};
   const out=[];const mon=monday(today0());const t=today0();
@@ -357,12 +357,13 @@ function seed(){
 }
 let data=[];let reqs=[];
 function load(){
+  try{['lume_agenda_v1','lume_agenda_v2','lume_agenda_v3','lume_agenda_v4','lume_agenda_v5','lume_agenda_v6','lume_richieste','lume_richieste_seeded'].forEach(k=>localStorage.removeItem(k))}catch(e){}
   try{data=JSON.parse(store.get(KEY))||null}catch(e){data=null}
   if(!data){data=seed();save()}
   try{reqs=JSON.parse(store.get(REQKEY))||[]}catch(e){reqs=[]}
   if(!store.get(REQKEY+'_seeded')){
-    reqs.push({id:uid(),name:'Camilla Neri',tel:'347 112 2334',servizio:'Colore',giorno:iso(addD(today0(),3)),note:'Preferisco il pomeriggio',ricevuta:new Date().toISOString()});
-    reqs.push({id:uid(),name:'Tommaso Serra',tel:'320 555 8899',servizio:'Taglio',giorno:'',note:'Anche sabato va bene',ricevuta:new Date().toISOString()});
+    reqs.push({id:uid(),name:'Camilla Neri',tel:'',servizio:'Colore',giorno:iso(addD(today0(),3)),note:'Preferisco il pomeriggio',ricevuta:new Date().toISOString()});
+    reqs.push({id:uid(),name:'Tommaso Serra',tel:'',servizio:'Taglio',giorno:'',note:'Anche sabato va bene',ricevuta:new Date().toISOString()});
     store.set(REQKEY,JSON.stringify(reqs));store.set(REQKEY+'_seeded','1');
   }
 }
@@ -463,7 +464,7 @@ function bindCal(){
 function renderReqs(){
   const box=$('#reqs');
   if(!reqs.length){box.innerHTML='<div class="empty">Nessuna richiesta in attesa. Quando una cliente compila il modulo sul sito, la trovi qui.</div>';return}
-  box.innerHTML=reqs.map(r=>`<div class="req"><div><h3>${esc(r.name)} · ${esc(r.servizio)}</h3><p>📞 ${esc(r.tel)} · ${r.giorno?'preferisce '+esc(parse(r.giorno).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})):'nessun giorno indicato'}${r.note?' · “'+esc(r.note)+'”':''}</p><p>Ricevuta ${new Date(r.ricevuta).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p></div><div class="acts"><button class="ghost danger" data-rej="${r.id}">Rifiuta</button><button class="primary" data-acc="${r.id}">Assegna orario</button></div></div>`).join('');
+  box.innerHTML=reqs.map(r=>`<div class="req"><div><h3>${esc(r.name)} · ${esc(r.servizio)}</h3><p>${r.tel?'📞 '+esc(r.tel)+' · ':''}${r.giorno?'preferisce '+esc(parse(r.giorno).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})):'nessun giorno indicato'}${r.note?' · “'+esc(r.note)+'”':''}</p><p>Ricevuta ${new Date(r.ricevuta).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p></div><div class="acts"><button class="ghost danger" data-rej="${r.id}">Rifiuta</button><button class="primary" data-acc="${r.id}">Assegna orario</button></div></div>`).join('');
   box.querySelectorAll('[data-rej]').forEach(b=>b.onclick=()=>{reqs=reqs.filter(r=>r.id!==b.dataset.rej);saveReqs();render();toast('Richiesta rimossa')});
   box.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{
     const r=reqs.find(x=>x.id===b.dataset.acc);const sv=MAP_REQ[r.servizio]||'Piega';
@@ -476,7 +477,7 @@ function findSlot(ds,op,d){const o=OPEN[parse(ds).getDay()]||[540,1140];for(let 
 function renderList(){
   const q=($('#q').value||'').toLowerCase(),t=iso(today0());
   const list=data.filter(a=>a.date>=t&&(!q||(a.name+' '+a.service+' '+opOf(a.op).name).toLowerCase().includes(q))).sort((a,b)=>a.date.localeCompare(b.date)||a.start-b.start);
-  $('#rows').innerHTML=list.length?list.map(a=>`<tr class="clk" data-id="${a.id}"><td>${parse(a.date).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})}</td><td>${hm(a.start)}</td><td>${esc(a.name)}<br><small style="color:var(--muted)">${esc(a.tel)}</small></td><td>${esc(a.service)}</td><td><span style="color:${opOf(a.op).color}">●</span> ${opOf(a.op).name}</td><td><span class="pill ${a.status==='confermato'?'c':'p'}">${a.status}</span></td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:2rem">Nessun appuntamento trovato</td></tr>';
+  $('#rows').innerHTML=list.length?list.map(a=>`<tr class="clk" data-id="${a.id}"><td>${parse(a.date).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})}</td><td>${hm(a.start)}</td><td>${esc(a.name)}${a.tel?`<br><small style="color:var(--muted)">${esc(a.tel)}</small>`:''}</td><td>${esc(a.service)}</td><td><span style="color:${opOf(a.op).color}">●</span> ${opOf(a.op).name}</td><td><span class="pill ${a.status==='confermato'?'c':'p'}">${a.status}</span></td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:2rem">Nessun appuntamento trovato</td></tr>';
   $('#rows').querySelectorAll('tr.clk').forEach(r=>r.onclick=()=>openModal(data.find(a=>a.id===r.dataset.id)));
 }
 
@@ -578,18 +579,18 @@ function renderClients(){
   const f={spent:(a,b)=>b.spent-a.spent,visits:(a,b)=>b.visits-a.visits,last:(a,b)=>(a.daysSince??1e9)-(b.daysSince??1e9),name:(a,b)=>a.name.localeCompare(b.name),lost:(a,b)=>b.daysSince-a.daysSince}[sort];
   list.sort(f);
   const top=[...clientList()].sort((a,b)=>b.spent-a.spent).slice(0,5).map(c=>c.key);
-  $('#crows').innerHTML=list.map(c=>`<tr class="clk" data-k="${esc(c.key)}"><td><span class="avatar">${initials(c.name)}</span>${esc(c.name)}${top.includes(c.key)?'<span class="tag2 vip">VIP</span>':''}${c.isNew?'<span class="tag2 new">Nuovo</span>':''}${c.lost?'<span class="tag2 lost">Da richiamare</span>':''}<br><small style="color:var(--muted);margin-left:2.4rem">${esc(c.tel)}</small></td><td>${c.visits}</td><td>${c.last?parse(c.last.date).toLocaleDateString('it-IT',{day:'numeric',month:'short'})+`<br><small style="color:var(--muted)">${c.daysSince===0?'oggi':c.daysSince+' giorni fa'}</small>`:'—'}</td><td>${c.next?parse(c.next.date).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})+' · '+hm(c.next.start):'<small style="color:var(--muted)">nessuno</small>'}</td><td>${esc(c.fav)}</td><td><b>${eur(c.spent)}</b></td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:2rem">Nessun cliente trovato</td></tr>';
+  $('#crows').innerHTML=list.map(c=>`<tr class="clk" data-k="${esc(c.key)}"><td><span class="avatar">${initials(c.name)}</span>${esc(c.name)}${top.includes(c.key)?'<span class="tag2 vip">VIP</span>':''}${c.isNew?'<span class="tag2 new">Nuovo</span>':''}${c.lost?'<span class="tag2 lost">Da richiamare</span>':''}${c.tel?`<br><small style="color:var(--muted);margin-left:2.4rem">${esc(c.tel)}</small>`:''}</td><td>${c.visits}</td><td>${c.last?parse(c.last.date).toLocaleDateString('it-IT',{day:'numeric',month:'short'})+`<br><small style="color:var(--muted)">${c.daysSince===0?'oggi':c.daysSince+' giorni fa'}</small>`:'—'}</td><td>${c.next?parse(c.next.date).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})+' · '+hm(c.next.start):'<small style="color:var(--muted)">nessuno</small>'}</td><td>${esc(c.fav)}</td><td><b>${eur(c.spent)}</b></td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:2rem">Nessun cliente trovato</td></tr>';
   $('#crows').querySelectorAll('tr.clk').forEach(r=>r.onclick=()=>openClient(r.dataset.k));
 }
 let curClient=null;
 function openClient(k){
   const c=clientList().find(x=>x.key===k);if(!c)return;curClient=c;
   $('#cTitle').innerHTML=`<span class="avatar">${initials(c.name)}</span>${esc(c.name)}`;
-  $('#cMeta').textContent=`📞 ${c.tel||'—'} · cliente dal ${c.first?parse(c.first.date).toLocaleDateString('it-IT',{month:'long',year:'numeric'}):'—'}${c.favOp?' · di solito con '+opOf(c.favOp).name:''}`;
+  $('#cMeta').textContent=`${c.tel?'📞 '+c.tel+' · ':''}cliente dal ${c.first?parse(c.first.date).toLocaleDateString('it-IT',{month:'long',year:'numeric'}):'—'}${c.favOp?' · di solito con '+opOf(c.favOp).name:''}`;
   const avgGap=c.visits>1?Math.round((parse(c.last.date)-parse(c.apps.filter(isDone)[0].date))/864e5/(c.visits-1)):null;
   $('#cStats').innerHTML=`<div><b>${c.visits}</b><span>visite</span></div><div><b>${eur(c.spent)}</b><span>speso in totale</span></div><div><b>${c.visits?eur(c.spent/c.visits):'—'}</b><span>spesa media</span></div><div><b>${avgGap?'ogni '+avgGap+' gg':'—'}</b><span>frequenza</span></div>`;
   $('#cHist').innerHTML=[...c.apps].reverse().map(a=>`<li><span>${parse(a.date).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})} · ${hm(a.start)}<br><small>${esc(a.service)} con ${opOf(a.op).name}</small></span><span>${isDone(a)?eur(price(a)):`<span class="pill ${a.status==='confermato'?'c':'p'}">${a.date>=iso(today0())?'in programma':a.status}</span>`}</span></li>`).join('');
-  $('#cCall').href='tel:'+(c.tel||'').replace(/\s/g,'');
+  $('#cCall').href='tel:'+(c.tel||'').replace(/\s/g,'');$('#cCall').style.visibility=c.tel?'visible':'hidden';
   $('#ov2').classList.add('show');
 }
 $('#cClose').onclick=()=>$('#ov2').classList.remove('show');
