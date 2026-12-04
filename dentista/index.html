@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Dentistico Arco — Cure dentali per tutta la famiglia</title>
+<meta name="description" content="Igiene, conservativa, ortodonzia e implantologia. Prima visita su appuntamento.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f9fb;--ink:#0f2a3a;--blue:#1b6fa8;--teal:#2bb3a3;--muted:#5d7383;--line:#dde8ee;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit}
+.demo{background:var(--ink);color:#d8e6ee;text-align:center;font-size:.8rem;padding:.4rem 1rem}
+.demo a{color:#8fd8ce}
+.topbar{background:var(--blue);color:#fff;font-size:.85rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 1.25rem;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:800;font-size:1.15rem}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;color:#fff;font-style:normal;font-size:1.1rem}
+.logo small{display:block;font-weight:500;font-size:.72rem;color:var(--muted)}
+.nav ul{display:flex;gap:1.8rem;list-style:none}
+.nav ul a{text-decoration:none;font-weight:600;font-size:.93rem}
+.nav ul a:hover{color:var(--blue)}
+.burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:.85rem 1.4rem;border-radius:10px;border:0;cursor:pointer;font-family:inherit;font-size:.98rem}
+.btn.alt{background:var(--white);color:var(--blue);border:1.5px solid var(--line)}
+section{padding:5rem 1.25rem}
+.wrap{max-width:1150px;margin:auto}
+.hero{background:linear-gradient(180deg,#fff,var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.pill{display:inline-flex;gap:.5rem;align-items:center;background:#e3f4f1;color:#16786d;font-weight:600;font-size:.82rem;border-radius:999px;padding:.3rem .8rem;margin-bottom:1.2rem}
+h1{font-size:clamp(2.3rem,5.2vw,3.8rem);line-height:1.08;letter-spacing:-.02em;font-weight:800}
+h1 span{color:var(--blue)}
+.hero p{color:var(--muted);font-size:1.12rem;max-width:33rem;margin:1.2rem 0 2rem}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.trust{display:flex;gap:1.6rem;margin-top:2.2rem;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.trust b{color:var(--ink)}
+.visual{aspect-ratio:1;border-radius:32px;background:linear-gradient(150deg,#d9eef7,#bfe6df);position:relative;overflow:hidden}
+.visual .tooth{position:absolute;left:30%;top:22%;width:40%;height:52%;background:#fff;border-radius:45% 45% 30% 30%/40% 40% 60% 60%;box-shadow:0 20px 40px -10px rgba(27,111,168,.25)}
+.visual .tooth::after{content:"";position:absolute;left:18%;bottom:-28%;width:64%;height:40%;background:#fff;clip-path:polygon(0 0,100% 0,85% 100%,60% 30%,40% 30%,15% 100%)}
+.visual .card{position:absolute;background:#fff;border-radius:14px;padding:.7rem .9rem;font-size:.82rem;box-shadow:0 10px 30px -10px rgba(15,42,58,.25)}
+.visual .c1{left:6%;bottom:10%}.visual .c2{right:6%;top:8%}
+.visual .card b{display:block;font-size:.95rem}
+h2{font-size:clamp(1.9rem,3.6vw,2.6rem);letter-spacing:-.02em;line-height:1.15;margin-bottom:.7rem;font-weight:800}
+.lead{color:var(--muted);max-width:40rem;margin-bottom:2.5rem}
+.srv{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.s{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.6rem}
+.s .ic{width:44px;height:44px;border-radius:12px;background:#e8f2f9;display:grid;place-items:center;font-size:1.3rem;margin-bottom:.9rem}
+.s h3{font-size:1.1rem;margin-bottom:.3rem}
+.s p{color:var(--muted);font-size:.93rem}
+.why{background:var(--ink);color:#fff}
+.why .lead{color:#a9bfcc}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.wgrid div{border-top:2px solid var(--teal);padding-top:1rem}
+.wgrid h3{font-size:1.05rem;margin-bottom:.3rem}
+.wgrid p{color:#a9bfcc;font-size:.92rem}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.doc{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.doc .ph{height:200px;background:linear-gradient(160deg,#dcebf3,#b9d6e6)}
+.doc .bd{padding:1.2rem}
+.doc h3{font-size:1.05rem}
+.doc p{color:var(--muted);font-size:.9rem}
+.faq details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.7rem}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--muted);margin-top:.5rem}
+.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem}
+.info{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.6rem}
+.info h3{font-size:1rem;margin:1rem 0 .4rem}
+.info h3:first-child{margin-top:0}
+.info ul{list-style:none;color:var(--muted)}
+.info li{display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px dashed var(--line)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.6rem}
+label{display:grid;gap:.35rem;font-size:.85rem;font-weight:600;color:var(--muted)}
+input,select,textarea{font:inherit;width:100%;min-width:0;padding:.75rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:500}
+.full{grid-column:1/-1}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:500}
+.check input{width:auto;margin-top:.25rem}
+.ok{display:none;margin-top:.8rem;color:#16786d;font-weight:600}
+.note{font-size:.8rem;color:var(--muted)}
+footer{background:var(--ink);color:#a9bfcc;padding:2.5rem 1.25rem;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(max-width:900px){
+.nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:1rem 1.25rem;gap:1rem;border-bottom:1px solid var(--line)}
+.nav ul.open{display:flex}
+.burger{display:block}
+.hero .wrap,.srv,.team,.book,form{grid-template-columns:1fr}
+.wgrid{grid-template-columns:1fr 1fr}
+.visual{max-width:360px;margin:auto;width:100%}
+}
+</style>
+</head>
+<body>
+<div class="demo">Sito dimostrativo realizzato da <a href="/">LFBR</a> — attività e contenuti di fantasia</div>
+<div class="topbar"><div class="wrap"><span>📍 Via Esempio 21, Città</span><span>Lun–Ven 9:00–19:00 · Sab 9:00–13:00 · 📞 000 000 0000</span></div></div>
+<header>
+<nav class="nav">
+<a href="#" class="logo"><i>✦</i><span>Studio Arco<small>Studio dentistico</small></span></a>
+<button class="burger" aria-label="Apri menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">☰</button>
+<ul>
+<li><a href="#servizi">Servizi</a></li>
+<li><a href="#equipe">Équipe</a></li>
+<li><a href="#faq">Domande</a></li>
+<li><a href="#prenota">Prenota</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="wrap">
+<div>
+<span class="pill">● Nuovi pazienti accettati</span>
+<h1>Cure dentali <span>serene</span>, per tutta la famiglia.</h1>
+<p>Dalla pulizia dei denti all'ortodonzia per i più piccoli: un unico studio, tempi chiari e un piano di cura spiegato prima di iniziare.</p>
+<div class="cta"><a class="btn" href="#prenota">Prenota una visita</a><a class="btn alt" href="#servizi">I nostri servizi</a></div>
+<div class="trust"><span><b>20+</b> anni di attività</span><span><b>5</b> professionisti</span><span><b>Pagamenti</b> anche rateali</span></div>
+</div>
+<div class="visual" aria-hidden="true"><div class="tooth"></div><div class="card c1"><b>Prima visita</b>con piano di cura scritto</div><div class="card c2"><b>Igiene</b>ogni 6 mesi, ti ricordiamo noi</div></div>
+</div>
+</section>
+
+<section id="servizi">
+<div class="wrap">
+<h2>Servizi</h2>
+<p class="lead">Tutte le principali branche dell'odontoiatria, con attrezzature moderne e sterilizzazione certificata.</p>
+<div class="srv">
+<div class="s"><div class="ic">🪥</div><h3>Igiene e prevenzione</h3><p>Pulizia professionale, sbiancamento e controlli periodici.</p></div>
+<div class="s"><div class="ic">🦷</div><h3>Conservativa</h3><p>Otturazioni e cure canalari per salvare il dente naturale.</p></div>
+<div class="s"><div class="ic">😁</div><h3>Ortodonzia</h3><p>Apparecchi fissi e mascherine trasparenti, per bambini e adulti.</p></div>
+<div class="s"><div class="ic">🔩</div><h3>Implantologia</h3><p>Sostituzione dei denti mancanti con impianti e protesi fisse.</p></div>
+<div class="s"><div class="ic">🧒</div><h3>Pedodonzia</h3><p>Prime visite e cure pensate per i bambini, con calma.</p></div>
+<div class="s"><div class="ic">🚑</div><h3>Urgenze</h3><p>Spazi riservati ogni giorno per il dolore acuto.</p></div>
+</div>
+</div>
+</section>
+
+<section class="why">
+<div class="wrap">
+<h2>Perché i pazienti ci scelgono</h2>
+<p class="lead">Quattro impegni che manteniamo con ogni paziente.</p>
+<div class="wgrid">
+<div><h3>Preventivo scritto</h3><p>Sai prima cosa farai e quanto costa, voce per voce.</p></div>
+<div><h3>Puntualità</h3><p>Appuntamenti distanziati per evitare lunghe attese.</p></div>
+<div><h3>Promemoria</h3><p>Ti avvisiamo noi prima di ogni seduta e per i controlli.</p></div>
+<div><h3>Rate senza interessi</h3><p>Per le cure più impegnative, su richiesta.</p></div>
+</div>
+</div>
+</section>
+
+<section id="equipe">
+<div class="wrap">
+<h2>L'équipe</h2>
+<p class="lead">Qui vanno le foto e i curriculum reali dei professionisti dello studio.</p>
+<div class="team">
+<div class="doc"><div class="ph"></div><div class="bd"><h3>Dott.ssa Laura Bianchi</h3><p>Direttrice sanitaria · Conservativa</p></div></div>
+<div class="doc"><div class="ph" style="background:linear-gradient(160deg,#dff1ee,#b5ddd6)"></div><div class="bd"><h3>Dott. Paolo Riva</h3><p>Implantologia e protesi</p></div></div>
+<div class="doc"><div class="ph" style="background:linear-gradient(160deg,#e7e9f6,#c6cbe9)"></div><div class="bd"><h3>Dott.ssa Elisa Conti</h3><p>Ortodonzia e pedodonzia</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="faq" style="padding-top:0">
+<div class="wrap">
+<h2>Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto costa la prima visita?</summary><p>La prima visita comprende il controllo completo e il piano di cura scritto. Il costo viene comunicato al momento della prenotazione.</p></details>
+<details><summary>Accettate convenzioni o fondi sanitari?</summary><p>Qui lo studio indica i fondi e le assicurazioni con cui è convenzionato.</p></details>
+<details><summary>Ho dolore: posso venire oggi?</summary><p>Ogni giorno teniamo alcuni spazi per le urgenze: chiamaci appena possibile.</p></details>
+<details><summary>Le spese sono detraibili?</summary><p>Rilasciamo fattura valida per la detrazione delle spese sanitarie in dichiarazione dei redditi.</p></details>
+</div>
+</div>
+</section>
+
+<section id="prenota" style="padding-top:0">
+<div class="wrap book">
+<div class="info">
+<h3>Orari</h3>
+<ul><li><span>Lunedì – Venerdì</span><span>9:00 – 19:00</span></li><li><span>Sabato</span><span>9:00 – 13:00</span></li><li><span>Domenica</span><span>Chiuso</span></li></ul>
+<h3>Dove siamo</h3>
+<p style="color:var(--muted)">Via Esempio 21, Città<br>Parcheggio convenzionato a 50 m · Studio accessibile in carrozzina</p>
+<h3>Contatti</h3>
+<p style="color:var(--muted)">📞 000 000 0000 · ✉️ info@esempio.it</p>
+</div>
+<form id="f">
+<div class="full"><h2 style="font-size:1.6rem;margin:0">Richiedi un appuntamento</h2><p class="note">Ti richiamiamo per confermare giorno e ora.</p></div>
+<label>Nome e cognome<input required autocomplete="name"></label>
+<label>Email<input type="email" required autocomplete="email"></label>
+<label>Motivo<select><option>Prima visita</option><option>Igiene / pulizia</option><option>Controllo</option><option>Dolore / urgenza</option><option>Ortodonzia</option><option>Altro</option></select></label>
+<label>Fascia preferita<select><option>Mattina</option><option>Pomeriggio</option><option>Indifferente</option></select></label>
+<label class="full">Note<textarea rows="3" placeholder="Es. è per mio figlio di 8 anni"></textarea></label>
+<p class="note full">Non inserire qui informazioni dettagliate sulla tua salute: ne parleremo in studio.</p>
+<label class="check full"><input type="checkbox" required> Ho letto l'informativa privacy e acconsento al trattamento dei dati per essere ricontattato.</label>
+<div class="full"><button class="btn" type="submit">Invia richiesta</button><p class="ok">Grazie! Questo è un sito dimostrativo: nella versione reale la richiesta arriva via email allo studio.</p></div>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 Studio Dentistico Arco — Dir. sanitario Dott.ssa L. Bianchi (di esempio) — P.IVA 00000000000 (di esempio)</span>
+<span><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a></span>
+</div>
+</footer>
+<script>
+document.querySelectorAll('.nav ul a').forEach(a=>a.onclick=()=>document.querySelector('.nav ul').classList.remove('open'));
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.querySelector('.ok').style.display='block';this.reset()});
+</script>
+</body>
+</html>

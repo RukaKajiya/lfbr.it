@@ -4,4 +4,8 @@ Disallow: /pizzeria/
 Disallow: /parrucchiere/
 Disallow: /bnb/
 Disallow: /edilizia/
+Disallow: /palestra/
+Disallow: /dentista/
+Disallow: /officina/
+Disallow: /negozio/
 Sitemap: https://lfbr.it/sitemap.xml

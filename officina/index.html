@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage Ventura — Officina e gommista</title>
+<meta name="description" content="Tagliandi, freni, diagnosi elettronica, cambio gomme e deposito pneumatici. Prenota online.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f2ef;--ink:#151719;--red:#d6311f;--yellow:#ffc400;--muted:#61666b;--line:#dadad5;--dark:#1d2024}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Barlow,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.demo{background:#000;color:#ddd;text-align:center;font-size:.8rem;padding:.4rem 1rem}
+.demo a{color:var(--yellow)}
+.season{background:var(--yellow);text-align:center;padding:.6rem 1rem;font-weight:600}
+.season a{font-weight:700}
+header{position:sticky;top:0;z-index:10;background:var(--dark);color:#fff}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.25rem;gap:1rem}
+.logo{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:1.6rem;text-decoration:none;letter-spacing:.02em;text-transform:uppercase}
+.logo span{color:var(--red)}
+.nav ul{display:flex;gap:1.6rem;list-style:none}
+.nav ul a{text-decoration:none;font-weight:600}
+.nav ul a:hover{color:var(--yellow)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:.9rem 1.5rem;border-radius:4px;border:0;cursor:pointer;font-family:inherit;font-size:1.02rem;text-transform:uppercase;letter-spacing:.03em}
+.btn.y{background:var(--yellow);color:var(--ink)}
+.btn.o{background:transparent;border:2px solid #fff;color:#fff}
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-110px;top:50%;width:540px;height:540px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,#3a3f45 0 17%,#15171a 18% 24%,#2f3439 25% 27%,#1b1d20 28% 54%,transparent 55%),repeating-conic-gradient(#2a2e33 0 7deg,#141618 7deg 14deg);box-shadow:inset 0 0 0 14px #101214,0 30px 60px rgba(0,0,0,.4);opacity:.95}
+.hero-in{position:relative;max-width:1180px;margin:auto;padding:5rem 1.25rem}
+.hero h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(3rem,7.5vw,5.6rem);line-height:.95;text-transform:uppercase;max-width:12ch}
+.hero h1 span{color:var(--yellow)}
+.hero p{color:#c4c8cc;font-size:1.15rem;max-width:32rem;margin:1.3rem 0 2rem}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.badges{display:flex;gap:1.4rem;margin-top:2rem;color:#c4c8cc;flex-wrap:wrap}
+.badges b{color:#fff}
+section{padding:5rem 1.25rem}
+.wrap{max-width:1180px;margin:auto}
+.k{color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+h2{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(2.2rem,4.5vw,3.2rem);text-transform:uppercase;line-height:1;margin:.3rem 0 .8rem}
+.lead{color:var(--muted);max-width:40rem;margin-bottom:2.5rem;font-size:1.05rem}
+.srv{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.s{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1.5rem;border-top:4px solid var(--red)}
+.s .ic{font-size:1.8rem}
+.s h3{font-family:"Barlow Condensed",sans-serif;font-size:1.4rem;text-transform:uppercase;margin:.5rem 0 .2rem}
+.s p{color:var(--muted);font-size:.95rem}
+.s .pr{display:block;margin-top:.8rem;font-weight:700}
+.tyres{background:var(--yellow)}
+.tyres .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.tyres .lead{color:#3d3a2c}
+.tyres .k{color:var(--ink)}
+.steps{display:grid;gap:.8rem}
+.step{background:rgba(255,255,255,.55);border-radius:6px;padding:1rem 1.2rem;display:flex;gap:1rem;align-items:flex-start}
+.step b{font-family:"Barlow Condensed",sans-serif;font-size:2rem;line-height:1;color:var(--red)}
+.calc{background:var(--dark);color:#fff;border-radius:8px;padding:1.6rem}
+.calc h3{font-family:"Barlow Condensed",sans-serif;font-size:1.6rem;text-transform:uppercase;margin-bottom:1rem}
+.calc label{display:grid;gap:.35rem;font-size:.88rem;color:#c4c8cc;margin-bottom:.9rem}
+.calc select{font:inherit;padding:.7rem;border-radius:4px;border:0;background:#2b2f35;color:#fff}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #3a3f45;padding-top:1rem;margin-top:.4rem}
+.tot b{font-family:"Barlow Condensed",sans-serif;font-size:2.4rem;color:var(--yellow)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.how div{border-left:4px solid var(--ink);padding-left:1rem}
+.how h3{font-family:"Barlow Condensed",sans-serif;font-size:1.4rem;text-transform:uppercase}
+.how p{color:var(--muted)}
+.book{display:grid;grid-template-columns:1.2fr .8fr;gap:2.5rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1.6rem}
+label{display:grid;gap:.35rem;font-size:.88rem;font-weight:600}
+input,select,textarea{font:inherit;width:100%;min-width:0;padding:.75rem;border:1px solid var(--line);border-radius:4px;background:#fafaf8}
+.full{grid-column:1/-1}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+.check input{width:auto;margin-top:.25rem}
+.ok{display:none;margin-top:.8rem;font-weight:600;color:#1f7a3f}
+.side{background:var(--dark);color:#fff;border-radius:6px;padding:1.6rem}
+.side h3{font-family:"Barlow Condensed",sans-serif;font-size:1.4rem;text-transform:uppercase;margin:1rem 0 .3rem}
+.side h3:first-child{margin-top:0}
+.side p,.side li{color:#c4c8cc}
+.side ul{list-style:none}
+.side li{display:flex;justify-content:space-between;border-bottom:1px solid #33373d;padding:.35rem 0}
+footer{background:#000;color:#9aa0a6;padding:2.5rem 1.25rem;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(max-width:900px){
+.nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--dark);flex-direction:column;padding:1rem 1.25rem;gap:1rem}
+.nav ul.open{display:flex}
+.burger{display:block}
+.nav .btn{display:none}
+.hero::before{display:none}
+.srv{grid-template-columns:1fr 1fr}
+.tyres .wrap,.how,.book,form{grid-template-columns:1fr}
+}
+@media(max-width:520px){.srv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo">Sito dimostrativo realizzato da <a href="/">LFBR</a> — attività e contenuti di fantasia</div>
+<div class="season">❄️ Cambio gomme invernali: ultimi posti liberi questa settimana. <a href="#prenota">Prenota →</a></div>
+<header>
+<nav class="nav">
+<a href="#" class="logo">Garage <span>Ventura</span></a>
+<button class="burger" aria-label="Apri menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">☰</button>
+<ul>
+<li><a href="#servizi">Servizi</a></li>
+<li><a href="#gomme">Gomme</a></li>
+<li><a href="#come">Come lavoriamo</a></li>
+<li><a href="#prenota">Prenota</a></li>
+</ul>
+<a class="btn" href="#prenota" style="padding:.6rem 1rem;font-size:.9rem">Prenota</a>
+</nav>
+</header>
+
+<main>
+<div class="hero">
+<div class="hero-in">
+<h1>La tua auto in <span>buone mani</span>.</h1>
+<p>Officina multimarca e gommista: tagliandi, freni, diagnosi elettronica e pneumatici. Ti diciamo prima cosa serve e quanto costa, e ti avvisiamo su WhatsApp quando l'auto è pronta.</p>
+<div class="cta"><a class="btn" href="#prenota">Prenota un intervento</a><a class="btn o" href="#gomme">Cambio gomme</a></div>
+<div class="badges"><span>✔ <b>Tutte le marche</b></span><span>✔ <b>Tagliando</b> che mantiene la garanzia</span><span>✔ <b>Auto sostitutiva</b> su richiesta</span></div>
+</div>
+</div>
+
+<section id="servizi">
+<div class="wrap">
+<p class="k">Servizi</p>
+<h2>Cosa facciamo</h2>
+<p class="lead">Prezzi indicativi per un'utilitaria: il preventivo esatto dipende dal modello.</p>
+<div class="srv">
+<div class="s"><div class="ic">🛢️</div><h3>Tagliando</h3><p>Olio, filtri e controlli secondo il libretto della casa.</p><span class="pr">da € 140</span></div>
+<div class="s"><div class="ic">🛑</div><h3>Freni</h3><p>Pastiglie, dischi e liquido, con prova su strada.</p><span class="pr">da € 90</span></div>
+<div class="s"><div class="ic">💻</div><h3>Diagnosi</h3><p>Lettura centralina e spie accese sul cruscotto.</p><span class="pr">€ 40</span></div>
+<div class="s"><div class="ic">❄️</div><h3>Clima</h3><p>Ricarica gas, igienizzazione e controllo perdite.</p><span class="pr">da € 70</span></div>
+<div class="s"><div class="ic">🔋</div><h3>Batteria</h3><p>Test gratuito e sostituzione in giornata.</p><span class="pr">da € 95</span></div>
+<div class="s"><div class="ic">🛞</div><h3>Gomme</h3><p>Montaggio, equilibratura, convergenza e deposito.</p><span class="pr">da € 40</span></div>
+<div class="s"><div class="ic">📋</div><h3>Pre-revisione</h3><p>Controlliamo tutto prima della revisione ufficiale.</p><span class="pr">€ 30</span></div>
+<div class="s"><div class="ic">🚗</div><h3>Carrozzeria leggera</h3><p>Graffi, piccole ammaccature e fari opachi.</p><span class="pr">su preventivo</span></div>
+</div>
+</div>
+</section>
+
+<section class="tyres" id="gomme">
+<div class="wrap">
+<div>
+<p class="k">Gommista</p>
+<h2>Cambio gomme stagionale</h2>
+<p class="lead">Teniamo noi le tue gomme in deposito: puliti, controllati ed etichettati, pronti al prossimo cambio.</p>
+<div class="steps">
+<div class="step"><b>1</b><span>Prenoti online il giorno e l'ora, senza fare la coda.</span></div>
+<div class="step"><b>2</b><span>Cambiamo le gomme, controlliamo usura e pressione.</span></div>
+<div class="step"><b>3</b><span>Ti avvisiamo noi alla prossima stagione per il cambio.</span></div>
+</div>
+</div>
+<div class="calc">
+<h3>Quanto costa?</h3>
+<label>Tipo di veicolo<select id="cV"><option value="40">Utilitaria / city car</option><option value="50">Berlina / station wagon</option><option value="65">SUV / furgone</option></select></label>
+<label>Cosa ti serve<select id="cS"><option value="0">Solo cambio (gomme già mie)</option><option value="35">Cambio + deposito stagionale</option><option value="25">Cambio + convergenza</option></select></label>
+<div class="tot"><span>Prezzo indicativo</span><b id="cT">€ 40</b></div>
+<a class="btn" href="#prenota" style="margin-top:1rem;width:100%;text-align:center">Prenota il cambio</a>
+</div>
+</div>
+</section>
+
+<section id="come">
+<div class="wrap">
+<p class="k">Metodo</p>
+<h2>Come lavoriamo</h2>
+<p class="lead">Niente sorprese al momento di pagare.</p>
+<div class="how">
+<div><h3>Preventivo prima</h3><p>Se durante il lavoro troviamo altro, ti chiamiamo prima di procedere.</p></div>
+<div><h3>Foto dei ricambi</h3><p>Ti mandiamo le foto dei pezzi sostituiti, così vedi cosa abbiamo fatto.</p></div>
+<div><h3>Avviso su WhatsApp</h3><p>Ti scriviamo quando l'auto è pronta: niente attese al telefono.</p></div>
+</div>
+</div>
+</section>
+
+<section id="prenota" style="padding-top:0">
+<div class="wrap book">
+<form id="f">
+<div class="full"><p class="k">Prenotazione</p><h2 style="font-size:2rem">Prenota un intervento</h2></div>
+<label>Nome e cognome<input required autocomplete="name"></label>
+<label>Email<input type="email" required autocomplete="email"></label>
+<label>Auto (marca e modello)<input placeholder="Es. Fiat Panda 1.2"></label>
+<label>Targa <small style="font-weight:400;color:var(--muted)">(facoltativa)</small><input placeholder="AB123CD"></label>
+<label>Intervento<select><option>Tagliando</option><option>Cambio gomme</option><option>Freni</option><option>Diagnosi / spia accesa</option><option>Clima</option><option>Altro</option></select></label>
+<label>Giorno preferito<input type="date"></label>
+<label class="full">Descrivi il problema<textarea rows="3" placeholder="Es. rumore quando freno"></textarea></label>
+<label class="check full"><input type="checkbox" required> Ho letto l'informativa privacy e acconsento a essere ricontattato.</label>
+<div class="full"><button class="btn" type="submit">Invia prenotazione</button><p class="ok">Grazie! Questo è un sito dimostrativo: nella versione reale la richiesta arriva via email all'officina.</p></div>
+</form>
+<div class="side">
+<h3>Orari</h3>
+<ul><li><span>Lun – Ven</span><span>8:00 – 12:30 · 14:00 – 18:30</span></li><li><span>Sabato</span><span>8:00 – 12:00</span></li><li><span>Domenica</span><span>Chiuso</span></li></ul>
+<h3>Dove siamo</h3>
+<p>Via Esempio 77, Città<br>Zona artigianale, ampio parcheggio</p>
+<h3>Contatti</h3>
+<p>📞 000 000 0000<br>✉️ info@esempio.it</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 Garage Ventura — P.IVA 00000000000 (di esempio)</span>
+<span><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a></span>
+</div>
+</footer>
+<script>
+document.querySelectorAll('.nav ul a').forEach(a=>a.onclick=()=>document.querySelector('.nav ul').classList.remove('open'));
+const upd=()=>{document.getElementById('cT').textContent='€ '+(+cV.value + +cS.value)};
+cV.onchange=upd;cS.onchange=upd;
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.querySelector('.ok').style.display='block';this.reset()});
+</script>
+</body>
+</html>

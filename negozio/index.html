@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottega Alba — Prodotti tipici e gastronomia</title>
+<meta name="description" content="Olio, pasta, conserve e dolci da piccoli produttori. Ordina su WhatsApp e ritira in negozio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6ee;--ink:#2b2118;--olive:#5b6b2f;--terra:#b5562d;--muted:#7a6c5e;--line:#e8dfd0;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Work Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.demo{background:var(--ink);color:#efe6d8;text-align:center;font-size:.8rem;padding:.4rem 1rem}
+.demo a{color:#e9b58f}
+header{position:sticky;top:0;z-index:20;background:rgba(250,246,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.25rem;gap:1rem}
+.logo{font-family:"Young Serif",serif;font-size:1.5rem;text-decoration:none}
+.logo span{color:var(--terra)}
+.nav ul{display:flex;gap:1.6rem;list-style:none}
+.nav ul a{text-decoration:none;font-weight:500}
+.cartbtn{position:relative;background:var(--olive);color:#fff;border:0;border-radius:999px;padding:.6rem 1.1rem;font-weight:600}
+.cartbtn b{position:absolute;top:-6px;right:-6px;background:var(--terra);color:#fff;border-radius:999px;font-size:.72rem;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.hero{max-width:1180px;margin:auto;padding:4rem 1.25rem 3rem;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1{font-family:"Young Serif",serif;font-weight:400;font-size:clamp(2.4rem,5.5vw,4rem);line-height:1.08}
+.hero h1 span{color:var(--terra)}
+.hero p{color:var(--muted);font-size:1.1rem;max-width:33rem;margin:1.2rem 0 1.8rem}
+.btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;font-weight:600;padding:.85rem 1.4rem;border-radius:999px;border:0}
+.btn.o{background:transparent;border:1.5px solid var(--ink);color:var(--ink);margin-left:.5rem}
+.basket{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#f3e3c6,#e6cfa6);display:grid;place-items:center;font-size:clamp(4rem,10vw,7rem);box-shadow:inset 0 -20px 40px rgba(120,80,30,.15)}
+.perks{max-width:1180px;margin:0 auto;padding:0 1.25rem 3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.perks>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;display:flex;gap:.8rem;align-items:center}
+.perks>div>span{font-size:1.6rem}
+.perks small{display:block;color:var(--muted)}
+section{padding:3rem 1.25rem 5rem}
+.wrap{max-width:1180px;margin:auto}
+h2{font-family:"Young Serif",serif;font-weight:400;font-size:clamp(1.9rem,3.8vw,2.6rem);margin-bottom:.5rem}
+.lead{color:var(--muted);margin-bottom:1.5rem}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.5rem}
+.tools .cats{display:flex;gap:.4rem;flex-wrap:wrap;flex:1}
+.cats button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.45rem .95rem;font-size:.9rem}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{padding:.6rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--card);min-width:220px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.p .img{aspect-ratio:4/3;display:grid;place-items:center;font-size:3.4rem;position:relative}
+.p .tag{position:absolute;top:.7rem;left:.7rem;background:var(--olive);color:#fff;font-size:.7rem;font-weight:600;border-radius:999px;padding:.15rem .55rem}
+.p .bd{padding:1rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+.p h3{font-size:1rem;font-weight:600;line-height:1.3}
+.p .d{color:var(--muted);font-size:.85rem;flex:1}
+.p .row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.5rem}
+.p .pr{font-weight:700;font-size:1.05rem}
+.p .pr small{font-weight:400;color:var(--muted);font-size:.78rem}
+.add{white-space:nowrap;flex-shrink:0;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:.45rem .9rem;font-size:.85rem;font-weight:600}
+.add.in{background:var(--olive)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:3rem;border:1px dashed var(--line);border-radius:16px}
+.story{background:var(--olive);color:#fff}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.story p{color:#e3e8d2}
+.story .num{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.story .num div{background:rgba(255,255,255,.1);border-radius:14px;padding:1.2rem}
+.story .num b{font-family:"Young Serif",serif;font-size:2rem;font-weight:400;display:block}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem}
+.info h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;color:var(--terra);margin-bottom:.4rem}
+.info p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:2.5rem 1.25rem;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+/* cart */
+.ov{position:fixed;inset:0;background:rgba(43,33,24,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.ov.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:1.2rem;border-bottom:1px solid var(--line)}
+.dh h3{font-family:"Young Serif",serif;font-weight:400;font-size:1.4rem}
+.x{background:none;border:0;font-size:1.5rem}
+.items{flex:1;overflow:auto;padding:1rem 1.2rem;display:grid;gap:.8rem;align-content:start}
+.it{display:grid;grid-template-columns:48px 1fr auto;gap:.8rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem}
+.it .ic{font-size:1.8rem;text-align:center}
+.it b{font-size:.92rem;display:block;line-height:1.25}
+.it small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:.3rem}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg)}
+.df{border-top:1px solid var(--line);padding:1.2rem;display:grid;gap:.8rem}
+.df label{display:grid;gap:.3rem;font-size:.85rem;font-weight:500;color:var(--muted)}
+.df input,.df select{font:inherit;padding:.65rem;border:1px solid var(--line);border-radius:10px;background:var(--card);width:100%}
+.sum{display:flex;justify-content:space-between;font-size:1.1rem}
+.sum b{font-size:1.4rem}
+.wa{display:flex;justify-content:center;align-items:center;gap:.5rem;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:.9rem;border-radius:999px;border:0}
+.wa.dis{opacity:.45;pointer-events:none}
+.hint{font-size:.78rem;color:var(--muted);text-align:center}
+.toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(200%);opacity:0;background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:999px;transition:.25s;z-index:60;font-size:.9rem}
+.toast.show{transform:translateX(-50%);opacity:1}
+@media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+.nav ul{display:none}
+.hero,.story .wrap,.info,.perks{grid-template-columns:1fr}
+.basket{max-width:260px;margin:auto;width:100%}
+.grid{grid-template-columns:1fr 1fr}
+.search{min-width:0;width:100%}
+.btn.o{margin:.6rem 0 0}
+}
+</style>
+</head>
+<body>
+<div class="demo">Sito dimostrativo realizzato da <a href="/">LFBR</a> — attività, prodotti e prezzi di fantasia</div>
+<header>
+<nav class="nav">
+<a href="#" class="logo">Bottega <span>Alba</span></a>
+<ul><li><a href="#catalogo">Catalogo</a></li><li><a href="#noi">Chi siamo</a></li><li><a href="#info">Orari</a></li></ul>
+<button class="cartbtn" id="openCart">🧺 Il tuo ordine <b id="cnt">0</b></button>
+</nav>
+</header>
+
+<main>
+<div class="hero">
+<div>
+<h1>Sapori di <span>casa</span>, da piccoli produttori.</h1>
+<p>Olio, pasta, conserve e dolci scelti uno per uno. Prepara il tuo ordine qui, inviacelo su WhatsApp e passa a ritirarlo: lo trovi pronto.</p>
+<a class="btn" href="#catalogo">Sfoglia il catalogo</a><a class="btn o" href="#info">Orari e indirizzo</a>
+</div>
+<div class="basket" aria-hidden="true">🧺</div>
+</div>
+<div class="perks">
+<div><span>📱</span><div><b>Ordini su WhatsApp</b><small>niente registrazione, niente pagamenti online</small></div></div>
+<div><span>🛍️</span><div><b>Ritiro in negozio</b><small>pronto in giornata</small></div></div>
+<div><span>🚲</span><div><b>Consegna in zona</b><small>gratis sopra i 40 €</small></div></div>
+</div>
+
+<section id="catalogo">
+<div class="wrap">
+<h2>Il catalogo</h2>
+<p class="lead">Disponibilità aggiornata ogni settimana. Per ceste regalo su misura scrivici.</p>
+<div class="tools">
+<div class="cats" id="cats"></div>
+<input class="search" id="q" placeholder="Cerca un prodotto…" aria-label="Cerca un prodotto">
+</div>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
+<section class="story" id="noi">
+<div class="wrap">
+<div>
+<h2>Una bottega di quartiere</h2>
+<p>Qui va la storia del negozio: da quanti anni è aperto, chi c'è dietro al bancone, come vengono scelti i produttori. È la parte che fa la differenza rispetto al supermercato.</p>
+</div>
+<div class="num">
+<div><b>30+</b>produttori</div>
+<div><b>200+</b>prodotti</div>
+<div><b>km 0</b>quando possibile</div>
+<div><b>1988</b>dall'anno di apertura</div>
+</div>
+</div>
+</section>
+
+<section id="info">
+<div class="wrap">
+<div class="info">
+<div><h3>Orari</h3><p>Lun – Sab 8:30 – 13:00 · 16:00 – 19:30<br>Domenica chiuso</p></div>
+<div><h3>Indirizzo</h3><p>Via Esempio 5, Città<br>A due passi dalla piazza</p></div>
+<div><h3>Contatti</h3><p>📞 000 000 0000<br>✉️ info@esempio.it</p></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 Bottega Alba — P.IVA 00000000000 (di esempio)</span>
+<span><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a></span>
+</div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Il tuo ordine">
+<div class="dh"><h3>Il tuo ordine</h3><button class="x" id="closeCart" aria-label="Chiudi">×</button></div>
+<div class="items" id="items"></div>
+<div class="df">
+<div class="sum"><span>Totale</span><b id="tot">€ 0,00</b></div>
+<label>Nome<input id="cn" placeholder="Per chi è l'ordine"></label>
+<label>Come lo vuoi<select id="cm"><option>Ritiro in negozio</option><option>Consegna in zona</option></select></label>
+<a class="wa dis" id="send" href="#" target="_blank" rel="noopener">Invia l'ordine su WhatsApp</a>
+<p class="hint">Si apre WhatsApp con l'elenco già scritto. Il pagamento avviene al ritiro.</p>
+</div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const P=[
+{id:1,c:'Olio e condimenti',n:'Olio extravergine di oliva',d:'Spremitura a freddo, raccolta 2026',f:'0,75 l',p:14.5,e:'🫒',bg:'#e9ecd3',t:'Novità'},
+{id:2,c:'Olio e condimenti',n:'Aceto balsamico',d:'Invecchiato in botti di legno',f:'250 ml',p:9.9,e:'🍶',bg:'#efe0d2'},
+{id:3,c:'Olio e condimenti',n:'Sale alle erbe',d:'Rosmarino, salvia e timo',f:'200 g',p:4.2,e:'🧂',bg:'#eef0ea'},
+{id:4,c:'Pasta e cereali',n:'Pasta trafilata al bronzo',d:'Grano duro locale, essiccazione lenta',f:'500 g',p:3.4,e:'🍝',bg:'#f5e7c6',t:'Più venduto'},
+{id:5,c:'Pasta e cereali',n:'Tagliatelle all\'uovo',d:'Fatte a mano, sfoglia sottile',f:'250 g',p:4.9,e:'🥚',bg:'#f3e4c0'},
+{id:6,c:'Pasta e cereali',n:'Farro decorticato',d:'Ottimo per zuppe e insalate',f:'500 g',p:3.9,e:'🌾',bg:'#efe3c8'},
+{id:7,c:'Conserve',n:'Passata di pomodoro',d:'Pomodori maturati al sole',f:'700 g',p:3.8,e:'🍅',bg:'#f6d6cc'},
+{id:8,c:'Conserve',n:'Sugo al ragù',d:'Cotto lentamente, pronto da scaldare',f:'280 g',p:6.5,e:'🥫',bg:'#f1d2c4'},
+{id:9,c:'Conserve',n:'Carciofini sott\'olio',d:'Piccoli e teneri',f:'280 g',p:7.9,e:'🫙',bg:'#e5ead3'},
+{id:10,c:'Dolci',n:'Cantucci alle mandorle',d:'Ricetta tradizionale',f:'250 g',p:5.5,e:'🍪',bg:'#f2e1c6',t:'Più venduto'},
+{id:11,c:'Dolci',n:'Miele di acacia',d:'Da apicoltore della zona',f:'400 g',p:8.9,e:'🍯',bg:'#f8e6b8'},
+{id:12,c:'Dolci',n:'Confettura ai frutti di bosco',d:'Con l\'80% di frutta',f:'340 g',p:5.9,e:'🫐',bg:'#e8dbe6'},
+{id:13,c:'Formaggi e salumi',n:'Pecorino stagionato',d:'Stagionatura 6 mesi',f:'al etto',p:2.6,e:'🧀',bg:'#f6edcd'},
+{id:14,c:'Formaggi e salumi',n:'Salame nostrano',d:'Senza conservanti aggiunti',f:'circa 300 g',p:9.5,e:'🥓',bg:'#f2d9d3'},
+{id:15,c:'Ceste regalo',n:'Cesta "Assaggio"',d:'Olio, pasta, passata e cantucci',f:'confezione regalo',p:29,e:'🎁',bg:'#e6ebd7',t:'Idea regalo'},
+{id:16,c:'Ceste regalo',n:'Cesta "Grande tavola"',d:'8 prodotti tra salato e dolce',f:'confezione regalo',p:55,e:'🧺',bg:'#efe1cb',t:'Idea regalo'}
+];
+const $=s=>document.querySelector(s);
+const eur=n=>'€ '+n.toFixed(2).replace('.',',');
+const cats=['Tutti',...new Set(P.map(p=>p.c))];
+let cat='Tutti',cart={};
+try{cart=JSON.parse(sessionStorage.getItem('alba_cart'))||{}}catch(e){}
+function save(){try{sessionStorage.setItem('alba_cart',JSON.stringify(cart))}catch(e){}}
+$('#cats').innerHTML=cats.map(c=>`<button data-c="${c}" class="${c===cat?'on':''}">${c}</button>`).join('');
+$('#cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x===b));grid()};
+$('#q').oninput=grid;
+function grid(){
+  const q=$('#q').value.toLowerCase();
+  const l=P.filter(p=>(cat==='Tutti'||p.c===cat)&&(!q||(p.n+' '+p.d).toLowerCase().includes(q)));
+  $('#grid').innerHTML=l.map(p=>`<div class="p"><div class="img" style="background:${p.bg}">${p.t?`<span class="tag">${p.t}</span>`:''}${p.e}</div><div class="bd"><h3>${p.n}</h3><p class="d">${p.d}</p><div class="row"><span class="pr">${eur(p.p)} <small>${p.f}</small></span><button class="add ${cart[p.id]?'in':''}" data-id="${p.id}">${cart[p.id]?'✓ '+cart[p.id]:'+ Aggiungi'}</button></div></div></div>`).join('')||'<div class="empty">Nessun prodotto trovato</div>';
+}
+$('#grid').onclick=e=>{const b=e.target.closest('.add');if(!b)return;const id=+b.dataset.id;cart[id]=(cart[id]||0)+1;save();grid();upd();toast(P.find(p=>p.id===id).n+' aggiunto')};
+function upd(){
+  const ids=Object.keys(cart).map(Number).filter(i=>cart[i]>0);
+  const n=ids.reduce((s,i)=>s+cart[i],0),tot=ids.reduce((s,i)=>s+cart[i]*P.find(p=>p.id===i).p,0);
+  $('#cnt').textContent=n;$('#tot').textContent=eur(tot);
+  $('#items').innerHTML=ids.length?ids.map(i=>{const p=P.find(x=>x.id===i);return `<div class="it"><div class="ic">${p.e}</div><div><b>${p.n}</b><small>${eur(p.p)} · ${p.f}</small></div><div class="qty"><button data-d="-1" data-id="${i}" aria-label="Togli uno">−</button><span>${cart[i]}</span><button data-d="1" data-id="${i}" aria-label="Aggiungi uno">+</button></div></div>`}).join(''):'<p style="color:var(--muted);text-align:center;padding:2rem 0">Il tuo ordine è vuoto.<br>Aggiungi qualche prodotto dal catalogo.</p>';
+  const lines=ids.map(i=>{const p=P.find(x=>x.id===i);return `• ${cart[i]} × ${p.n} (${p.f}) — ${eur(cart[i]*p.p)}`});
+  const name=$('#cn').value.trim();
+  const txt=`Ciao Bottega Alba! Vorrei ordinare:\n${lines.join('\n')}\n\nTotale: ${eur(tot)}\n${$('#cm').value}${name?'\nNome: '+name:''}`;
+  $('#send').href='https://wa.me/?text='+encodeURIComponent(txt);
+  $('#send').classList.toggle('dis',!ids.length);
+}
+$('#items').onclick=e=>{const b=e.target.closest('button[data-d]');if(!b)return;const id=+b.dataset.id;cart[id]=Math.max(0,(cart[id]||0)+ +b.dataset.d);if(!cart[id])delete cart[id];save();upd();grid()};
+$('#cn').oninput=upd;$('#cm').onchange=upd;
+const open=v=>{$('#drawer').classList.toggle('show',v);$('#ov').classList.toggle('show',v)};
+$('#openCart').onclick=()=>open(true);$('#closeCart').onclick=()=>open(false);$('#ov').onclick=()=>open(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
+grid();upd();
+</script>
+</body>
+</html>
