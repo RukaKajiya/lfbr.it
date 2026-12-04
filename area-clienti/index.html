@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Area clienti — LFBR</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#f2f3f5;--muted:#9aa0ab;--acc:#7cf2b4;--line:#262a33;--bad:#ff8a8a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--acc)}
+button,input{font:inherit;color:inherit}
+/* login */
+#login{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.25rem}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.6rem;text-decoration:none;color:var(--ink);margin-bottom:1.5rem}
+.logo span{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2.2rem 2rem;width:100%;max-width:400px}
+h1{font-family:"Space Grotesk",sans-serif;font-size:1.6rem;letter-spacing:-.02em;margin-bottom:.3rem}
+.box>p{color:var(--muted);font-size:.95rem;margin-bottom:1.5rem}
+label{display:grid;gap:.35rem;font-size:.85rem;color:var(--muted);font-weight:500;margin-bottom:1rem}
+input{width:100%;padding:.8rem .9rem;background:#0f1115;border:1px solid var(--line);border-radius:12px}
+input:focus{outline:none;border-color:var(--acc)}
+.pw{position:relative}
+.pw button{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);font-size:.8rem;cursor:pointer;padding:.3rem .5rem}
+.btn{width:100%;background:var(--acc);color:#07120c;border:0;border-radius:999px;padding:.85rem;font-weight:600;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:wait}
+.err{color:var(--bad);font-size:.88rem;min-height:1.4rem;margin-top:.7rem}
+.help{color:var(--muted);font-size:.85rem;margin-top:1.4rem;text-align:center;max-width:400px}
+/* viewer */
+#viewer{display:none;height:100%;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem 1rem;background:#0b0d10;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar .t{display:flex;align-items:center;gap:.8rem;min-width:0}
+.bar .t b{font-family:"Space Grotesk",sans-serif}
+.bar .t b span{color:var(--acc)}
+.bar .t small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap}
+.acts button,.acts a{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.4rem .9rem;font-size:.85rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+.acts .main{background:var(--acc);color:#07120c;border-color:var(--acc);font-weight:600}
+.acts button.on{border-color:var(--acc);color:var(--acc)}
+.stage{flex:1;display:flex;justify-content:center;background:#1a1d24;overflow:auto}
+iframe{border:0;width:100%;height:100%;background:#fff;transition:width .2s}
+.stage.phone{padding:1.2rem 0}
+.stage.phone iframe{width:390px;height:calc(100% - 0px);max-height:844px;border-radius:24px;box-shadow:0 0 0 10px #0b0d10,0 20px 60px rgba(0,0,0,.5)}
+.note{background:#1f2a24;color:#cfeedd;font-size:.85rem;padding:.5rem 1rem;text-align:center}
+@media(max-width:640px){.bar .t small{display:none}#phoneBtn{display:none}}
+</style>
+</head>
+<body>
+<section id="login">
+<a class="logo" href="/">LFBR<span>.</span></a>
+<form class="box" id="f" autocomplete="on">
+<h1>Area clienti</h1>
+<p>Entra con le credenziali che ti ho dato per vedere la bozza del tuo sito.</p>
+<label>Nome utente<input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+<label>Password<span class="pw"><input id="p" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><button type="button" id="show" aria-label="Mostra password">Mostra</button></span></label>
+<button class="btn" id="go" type="submit">Entra</button>
+<p class="err" id="err" role="alert"></p>
+</form>
+<p class="help">Non hai le credenziali o non riesci a entrare? Scrivimi a <a href="mailto:info@lfbr.it">info@lfbr.it</a>.<br>La bozza è privata: è cifrata e si apre solo con la tua password.</p>
+</section>
+
+<section id="viewer">
+<div class="bar">
+<div class="t"><b>LFBR<span>.</span></b><small id="vt"></small></div>
+<div class="acts">
+<button id="phoneBtn" type="button">📱 Vista telefono</button>
+<a class="main" id="like" href="#">Mi piace, scrivimi</a>
+<button id="out" type="button">Esci</button>
+</div>
+</div>
+<div class="note" id="vn" hidden></div>
+<div class="stage" id="stage"><iframe id="fr" title="Bozza del sito"></iframe></div>
+</section>
+
+<script>
+const $=s=>document.querySelector(s);
+const te=new TextEncoder();
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',te.encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function unlock(user,pass){
+  const id=(await sha('lfbr:'+user.trim().toLowerCase())).slice(0,20);
+  const r=await fetch('d/'+id+'.json',{cache:'no-store'});
+  if(!r.ok)throw new Error('cred');
+  const j=await r.json();
+  const km=await crypto.subtle.importKey('raw',te.encode(pass.trim()),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.salt),iterations:j.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},key,b64(j.data))}catch(e){throw new Error('cred')}
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function show(d){
+  $('#login').style.display='none';$('#viewer').style.display='flex';
+  document.title='Bozza: '+d.nome+' — LFBR';
+  $('#vt').textContent='Bozza per '+d.nome+(d.data?' · aggiornata il '+new Date(d.data).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}):'');
+  if(d.nota){$('#vn').textContent=d.nota;$('#vn').hidden=false}
+  $('#fr').srcdoc=d.html;
+  $('#like').href='mailto:info@lfbr.it?subject='+encodeURIComponent('Bozza '+d.nome)+'&body='+encodeURIComponent('Ciao Luca, ho visto la bozza del sito. ');
+}
+$('#show').onclick=()=>{const p=$('#p');const v=p.type==='password';p.type=v?'text':'password';$('#show').textContent=v?'Nascondi':'Mostra'};
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();$('#err').textContent='';$('#go').disabled=true;$('#go').textContent='Apro la bozza…';
+  try{const d=await unlock($('#u').value,$('#p').value);try{sessionStorage.setItem('lfbr_bozza',JSON.stringify(d))}catch(x){}show(d)}
+  catch(x){$('#err').textContent=x.message==='cred'?'Nome utente o password non corretti.':'Qualcosa non ha funzionato: riprova tra poco.'}
+  finally{$('#go').disabled=false;$('#go').textContent='Entra'}
+});
+$('#out').onclick=()=>{try{sessionStorage.removeItem('lfbr_bozza')}catch(x){}location.reload()};
+$('#phoneBtn').onclick=()=>{const on=$('#stage').classList.toggle('phone');$('#phoneBtn').classList.toggle('on',on)};
+try{const s=sessionStorage.getItem('lfbr_bozza');if(s)show(JSON.parse(s))}catch(x){}
+</script>
+</body>
+</html>

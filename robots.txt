@@ -8,4 +8,5 @@ Disallow: /palestra/
 Disallow: /dentista/
 Disallow: /officina/
 Disallow: /negozio/
+Disallow: /area-clienti/
 Sitemap: https://lfbr.it/sitemap.xml

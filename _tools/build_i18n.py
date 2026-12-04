@@ -91,7 +91,7 @@ T['en']={'index':[
 ('<label class="full">Messaggio<textarea name="Messaggio" rows="4" required placeholder="Es. ho una pizzeria a … e vorrei un sito con menù e prenotazioni"></textarea></label>','<label class="full">Message<textarea name="Messaggio" rows="4" required placeholder="E.g. I run a pizzeria in … and would like a website with a menu and bookings"></textarea></label>'),
 ('<span>Ho letto l\'<a href="privacy.html">informativa privacy</a> e acconsento a essere ricontattato.</span>','<span>I have read the <a href="privacy.html">privacy notice</a> and agree to be contacted.</span>'),
 ('<button class="btn full" type="submit">Invia richiesta</button>','<button class="btn full" type="submit">Send request</button>'),
-('<footer>© 2026 LFBR · <a href="mailto:info@lfbr.it">info@lfbr.it</a> · <a href="privacy.html">Privacy</a> · Le attività nei siti di esempio sono di fantasia.</footer>','<footer>© 2026 LFBR · <a href="mailto:info@lfbr.it">info@lfbr.it</a> · <a href="privacy.html">Privacy</a> · The businesses in the example websites are fictional.</footer>'),
+('<footer>© 2026 LFBR · <a href="mailto:info@lfbr.it">info@lfbr.it</a> · <a href="privacy.html">Privacy</a> · <a href="/area-clienti/">Area clienti</a> · Le attività nei siti di esempio sono di fantasia.</footer>','<footer>© 2026 LFBR · <a href="mailto:info@lfbr.it">info@lfbr.it</a> · <a href="privacy.html">Privacy</a> · <a href="/area-clienti/">Client area</a> · The businesses in the example websites are fictional.</footer>'),
 ],'grazie':[
 ('<title>Richiesta inviata — LFBR</title>','<title>Request sent — LFBR</title>'),
 ('<h1>Grazie, richiesta inviata!</h1>','<h1>Thank you, request sent!</h1>'),
@@ -171,7 +171,7 @@ T['es']={'index':[
 ('<label class="full">Messaggio<textarea name="Messaggio" rows="4" required placeholder="Es. ho una pizzeria a … e vorrei un sito con menù e prenotazioni"></textarea></label>','<label class="full">Mensaje<textarea name="Messaggio" rows="4" required placeholder="Ej. tengo una pizzería en … y quiero un sitio con carta y reservas"></textarea></label>'),
 ('<span>Ho letto l\'<a href="privacy.html">informativa privacy</a> e acconsento a essere ricontattato.</span>','<span>He leído la <a href="privacy.html">política de privacidad</a> y acepto ser contactado.</span>'),
 ('<button class="btn full" type="submit">Invia richiesta</button>','<button class="btn full" type="submit">Enviar solicitud</button>'),
-('<footer>© 2026 LFBR · <a href="mailto:info@lfbr.it">info@lfbr.it</a> · <a href="privacy.html">Privacy</a> · Le attività nei siti di esempio sono di fantasia.</footer>','<footer>© 2026 LFBR · <a href="mailto:info@lfbr.it">info@lfbr.it</a> · <a href="privacy.html">Privacidad</a> · Los negocios de los sitios de ejemplo son ficticios.</footer>'),
+('<footer>© 2026 LFBR · <a href="mailto:info@lfbr.it">info@lfbr.it</a> · <a href="privacy.html">Privacy</a> · <a href="/area-clienti/">Area clienti</a> · Le attività nei siti di esempio sono di fantasia.</footer>','<footer>© 2026 LFBR · <a href="mailto:info@lfbr.it">info@lfbr.it</a> · <a href="privacy.html">Privacidad</a> · <a href="/area-clienti/">Área de clientes</a> · Los negocios de los sitios de ejemplo son ficticios.</footer>'),
 ],'grazie':[
 ('<title>Richiesta inviata — LFBR</title>','<title>Solicitud enviada — LFBR</title>'),
 ('<h1>Grazie, richiesta inviata!</h1>','<h1>¡Gracias, solicitud enviada!</h1>'),
