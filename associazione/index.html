@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pro Loco Borgonuovo — Eventi, tradizioni e volontariato</title>
-<meta name="description" content="La Pro Loco di Borgonuovo organizza sagre, feste e iniziative culturali. Scopri il calendario, diventa socio o volontario.">
+<title>ASD LFBR Calcio — Scuola calcio, squadre e partite</title>
+<meta name="description" content="Associazione sportiva dilettantistica: scuola calcio dai 5 anni, squadre giovanili e prima squadra. Calendario partite, iscrizioni e volontariato.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
-:root{--bg:#fbf7f0;--ink:#2a2420;--terra:#c2562f;--green:#3f6b4a;--sun:#e9b44c;--muted:#6f655c;--line:#e7dccb;--card:#fff}
+:root{--bg:#f5f8f4;--ink:#14231a;--terra:#1d7a46;--green:#14532d;--sun:#f2c230;--muted:#5d6b62;--line:#dbe5dc;--card:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Work Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
@@ -20,14 +20,14 @@ h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1
 .nav{position:sticky;top:0;z-index:20;background:rgba(251,247,240,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.25rem;position:relative}
 .logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:"Young Serif",serif;font-size:1.25rem}
-.logo i{width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--terra) 0 25%,var(--sun) 0 50%,var(--green) 0 75%,var(--terra) 0);display:block}
+.logo i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--ink) 0 17%,transparent 18%),conic-gradient(from 18deg,#fff 0 20%,#d9e3dc 0 40%,#fff 0 60%,#d9e3dc 0 80%,#fff 0);border:2px solid var(--ink);display:block}
 .nav ul{display:flex;gap:1.6rem;list-style:none;align-items:center}
 .nav ul a{text-decoration:none;font-weight:500}
 .nav ul a.cta{background:var(--terra);color:#fff;padding:.55rem 1.1rem;border-radius:999px}
 .burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink)}
 .hero{padding:4.5rem 1.25rem 4rem;background:
-radial-gradient(circle at 85% 20%,rgba(233,180,76,.35),transparent 40%),
-radial-gradient(circle at 10% 90%,rgba(63,107,74,.18),transparent 45%)}
+radial-gradient(circle at 85% 20%,rgba(242,194,48,.3),transparent 40%),
+radial-gradient(circle at 10% 90%,rgba(29,122,70,.18),transparent 45%)}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
 .kicker{color:var(--terra);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
 .hero h1{font-size:clamp(2.5rem,6vw,4.4rem);margin:.6rem 0 1.2rem}
@@ -36,7 +36,7 @@ radial-gradient(circle at 10% 90%,rgba(63,107,74,.18),transparent 45%)}
 .btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-left:.6rem}
 .next{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.6rem;box-shadow:0 18px 40px -24px rgba(42,36,32,.35)}
 .next .lab{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--green);font-weight:600}
-.next h3{font-size:1.8rem;margin:.4rem 0 .3rem}
+.next h3{font-size:1.6rem;margin:.4rem 0 .3rem}
 .next .meta{color:var(--muted);font-size:.95rem}
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1.3rem 0}
 .count div{background:var(--bg);border-radius:12px;text-align:center;padding:.6rem 0}
@@ -56,20 +56,19 @@ h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:.6rem}
 .ev h3{font-size:1.25rem}
 .ev p{color:var(--muted);font-size:.92rem}
 .chip{display:inline-block;font-size:.72rem;font-weight:600;padding:.15rem .6rem;border-radius:999px;margin-right:.4rem;vertical-align:middle}
-.c-sagre{background:#f8e1d6;color:#8c3a1c}.c-cultura{background:#e6e3f3;color:#4b3f86}.c-sport{background:#dcebdf;color:#2e5537}.c-bambini{background:#f7ebcc;color:#7a5a12}
+.c-partite{background:#dcefe2;color:#14532d}.c-tornei{background:#fbefc6;color:#7a5a06}.c-giovanili{background:#e1ecf8;color:#1e4f86}.c-feste{background:#f8e1dc;color:#8c2f1c}
 .ev .add{font:inherit;font-size:.85rem;background:none;border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;cursor:pointer;color:var(--ink);white-space:nowrap}
-.about{background:#f3ebde}
+.about{background:#e9f1ea}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
 .nums div{background:var(--card);border-radius:14px;padding:1.1rem;border:1px solid var(--line)}
 .nums b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:2rem;color:var(--green)}
 .nums span{font-size:.85rem;color:var(--muted)}
-.ill{aspect-ratio:5/4;border-radius:22px;background:
-radial-gradient(circle at 70% 30%,var(--sun) 0 12%,transparent 12.5%),
-linear-gradient(180deg,#f6d9a8 0 55%,transparent 55%),
-radial-gradient(ellipse 70% 40% at 30% 100%,var(--green) 60%,transparent 61%),
-radial-gradient(ellipse 60% 45% at 85% 100%,#5c8a66 60%,transparent 61%),#e9c98f;position:relative;overflow:hidden}
-.ill::after{content:"";position:absolute;left:12%;bottom:22%;width:26%;height:38%;background:linear-gradient(var(--terra),#9c4324);clip-path:polygon(50% 0,100% 30%,100% 100%,0 100%,0 30%)}
+.ill{aspect-ratio:5/4;border-radius:22px;position:relative;overflow:hidden;background:
+repeating-linear-gradient(90deg,#2f8f55 0 12.5%,#28804b 12.5% 25%)}
+.ill::before{content:"";position:absolute;inset:8%;border:3px solid rgba(255,255,255,.85);border-radius:4px;background:
+linear-gradient(90deg,transparent calc(50% - 1.5px),rgba(255,255,255,.85) calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px))}
+.ill::after{content:"";position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid rgba(255,255,255,.85);border-radius:50%}
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:.8rem}
 .gallery figure{border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:flex-end}
 .gallery figure.w{grid-column:span 2}.gallery figure.t{grid-row:span 2}
@@ -85,7 +84,7 @@ form>*{min-width:0}
 .full{grid-column:1/-1}
 .types{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
 .types label{border:1.5px solid var(--line);border-radius:12px;padding:.8rem;cursor:pointer;color:var(--ink);font-size:.9rem;display:flex;gap:.5rem;align-items:flex-start}
-.types label:has(input:checked){border-color:var(--terra);background:#fdf0ea}
+.types label:has(input:checked){border-color:var(--terra);background:#e8f4ec}
 .types input{width:auto;margin-top:.2rem}
 .ints{display:flex;flex-wrap:wrap;gap:.5rem}
 .ints label{display:flex;gap:.4rem;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;color:var(--ink);font-size:.85rem;cursor:pointer}
@@ -112,7 +111,7 @@ form>*{min-width:0}
 linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%),
 linear-gradient(0deg,transparent 46%,#fff 46% 50%,transparent 50%),
 linear-gradient(30deg,transparent 70%,#fff 70% 72%,transparent 72%),#e6e0d2;position:relative}
-.map::after{content:"📍 Sede Pro Loco";position:absolute;left:50%;top:48%;transform:translate(-50%,-100%);background:var(--terra);color:#fff;padding:.35rem .7rem;border-radius:999px;font-size:.85rem;white-space:nowrap}
+.map::after{content:"⚽ Stadio comunale";position:absolute;left:50%;top:48%;transform:translate(-50%,-100%);background:var(--terra);color:#fff;padding:.35rem .7rem;border-radius:999px;font-size:.85rem;white-space:nowrap}
 footer{background:var(--ink);color:#c9bfb2;padding:2.5rem 1.25rem;font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 footer .credit a{color:var(--sun)}
@@ -134,19 +133,19 @@ form{grid-template-columns:1fr}
 </style>
 </head>
 <body>
-<div class="demo">Sito dimostrativo realizzato da <a href="/">LFBR</a> — associazione, eventi e dati di fantasia</div>
+<div class="demo">Sito dimostrativo realizzato da <a href="/">LFBR</a> — società, squadre e dati di fantasia</div>
 
 <nav class="nav">
 <div class="wrap">
-<a href="#" class="logo"><i></i>Pro Loco Borgonuovo</a>
+<a href="#" class="logo"><i></i>LFBR Calcio</a>
 <button class="burger" aria-label="Apri menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">☰</button>
 <ul>
-<li><a href="#eventi">Eventi</a></li>
+<li><a href="#eventi">Calendario</a></li>
 <li><a href="#chi-siamo">Chi siamo</a></li>
 <li><a href="#galleria">Galleria</a></li>
 <li><a href="#sostienici">Sostienici</a></li>
 <li><a href="#contatti">Contatti</a></li>
-<li><a class="cta" href="#unisciti">Unisciti a noi</a></li>
+<li><a class="cta" href="#unisciti">Iscriviti</a></li>
 </ul>
 </div>
 </nav>
@@ -154,10 +153,10 @@ form{grid-template-columns:1fr}
 <header class="hero">
 <div class="wrap">
 <div>
-<span class="kicker">Associazione di volontariato · dal 1972</span>
-<h1>Il paese è più bello quando lo facciamo insieme.</h1>
-<p>Sagre, feste, mercatini, serate culturali e attività per i più piccoli. Tutto organizzato da volontari che amano Borgonuovo.</p>
-<a class="btn" href="#eventi">Guarda il calendario</a><a class="btn o" href="#unisciti">Diventa volontario</a>
+<span class="kicker">Associazione sportiva dilettantistica · dal 1998</span>
+<h1>Un pallone, un campo e tanta voglia di giocare insieme.</h1>
+<p>Scuola calcio dai 5 anni, squadre giovanili e prima squadra. Allenatori qualificati e tanti volontari che tengono vivo il campo del paese.</p>
+<a class="btn" href="#eventi">Guarda il calendario</a><a class="btn o" href="#unisciti">Prova gratis un allenamento</a>
 </div>
 <aside class="next" id="next" aria-live="polite"></aside>
 </div>
@@ -166,14 +165,14 @@ form{grid-template-columns:1fr}
 <main>
 <section id="eventi">
 <div class="wrap">
-<h2>Prossimi eventi</h2>
-<p class="lead">Il calendario si aggiorna in automatico. Premi «Salva» per aggiungere un evento al calendario del telefono.</p>
+<h2>Calendario</h2>
+<p class="lead">Partite, tornei e feste della società. Premi «Salva» per aggiungere un appuntamento al calendario del telefono.</p>
 <div class="filters" role="group" aria-label="Filtra eventi">
 <button class="on" data-f="tutti">Tutti</button>
-<button data-f="sagre">Sagre e feste</button>
-<button data-f="cultura">Cultura</button>
-<button data-f="sport">Sport</button>
-<button data-f="bambini">Bambini</button>
+<button data-f="partite">Prima squadra</button>
+<button data-f="giovanili">Giovanili</button>
+<button data-f="tornei">Tornei</button>
+<button data-f="feste">Feste</button>
 </div>
 <div class="events" id="events"></div>
 </div>
@@ -183,30 +182,30 @@ form{grid-template-columns:1fr}
 <div class="wrap split">
 <div>
 <h2>Chi siamo</h2>
-<p class="lead" style="margin-bottom:1rem">Dal 1972 la Pro Loco valorizza le tradizioni, il territorio e la vita del paese. Non abbiamo dipendenti: ogni iniziativa nasce dal tempo che i volontari regalano alla comunità.</p>
-<p style="color:var(--muted)">Collaboriamo con il Comune, le scuole, le parrocchie e le altre associazioni. Gli utili delle feste finanziano il restauro del lavatoio storico, i centri estivi e le luminarie di Natale.</p>
+<p class="lead" style="margin-bottom:1rem">Dal 1998 facciamo giocare a calcio i ragazzi di Borgonuovo e dei paesi vicini. Per noi lo sport viene prima del risultato: rispetto, impegno e divertimento.</p>
+<p style="color:var(--muted)">La società vive grazie a genitori, volontari e sponsor della zona. Il ricavato di feste e tornei serve per le divise, i pulmini per le trasferte e la cura del campo.</p>
 <div class="nums">
-<div><b data-n="214">0</b><span>soci</span></div>
-<div><b data-n="68">0</b><span>volontari attivi</span></div>
-<div><b data-n="25">0</b><span>eventi all'anno</span></div>
+<div><b data-n="186">0</b><span>tesserati</span></div>
+<div><b data-n="11">0</b><span>squadre</span></div>
+<div><b data-n="34">0</b><span>volontari</span></div>
 </div>
 </div>
-<div class="ill" role="img" aria-label="Illustrazione del borgo"></div>
+<div class="ill" role="img" aria-label="Illustrazione di un campo da calcio"></div>
 </div>
 </section>
 
 <section id="galleria">
 <div class="wrap">
 <h2>Galleria</h2>
-<p class="lead">Qualche ricordo delle ultime iniziative.</p>
+<p class="lead">Qualche ricordo della stagione.</p>
 <div class="gallery">
-<figure class="w t" style="background:linear-gradient(160deg,#f3c26b,#c2562f 70%,#6e2c15)"><figcaption>Sagra della Piadina · luglio</figcaption></figure>
-<figure style="background:linear-gradient(160deg,#a8c7a5,#3f6b4a)"><figcaption>Camminata tra i frutteti</figcaption></figure>
-<figure style="background:linear-gradient(160deg,#c9c1e6,#4b3f86)"><figcaption>Cinema sotto le stelle</figcaption></figure>
-<figure class="w" style="background:linear-gradient(160deg,#fbe3a6,#e9b44c 60%,#a26e10)"><figcaption>Festa di fine estate</figcaption></figure>
-<figure class="w" style="background:linear-gradient(160deg,#e9d2c3,#9c4324)"><figcaption>Mercatino di Natale in piazza</figcaption></figure>
-<figure style="background:linear-gradient(160deg,#d4e6f0,#3e6f8c)"><figcaption>Gara di pesca al laghetto</figcaption></figure>
-<figure style="background:linear-gradient(160deg,#f6ead0,#c9a35a)"><figcaption>Laboratorio di pasta fresca</figcaption></figure>
+<figure class="w t" style="background:linear-gradient(160deg,#9fd8b0,#1d7a46 65%,#0f3d24)"><figcaption>Festa della promozione · maggio</figcaption></figure>
+<figure style="background:linear-gradient(160deg,#a8c7a5,#3f6b4a)"><figcaption>Scuola calcio, primi calci</figcaption></figure>
+<figure style="background:linear-gradient(160deg,#c9c1e6,#4b3f86)"><figcaption>Trasferta in pulmino</figcaption></figure>
+<figure class="w" style="background:linear-gradient(160deg,#1f2b4a,#0d1424 70%);box-shadow:inset 0 -40px 80px rgba(242,194,48,.35)"><figcaption>Torneo estivo notturno</figcaption></figure>
+<figure class="w" style="background:linear-gradient(160deg,#f3d9d0,#b3402a)"><figcaption>Cena di Natale della società</figcaption></figure>
+<figure style="background:linear-gradient(160deg,#d4e6f0,#3e6f8c)"><figcaption>Allenamento sotto la pioggia</figcaption></figure>
+<figure style="background:linear-gradient(160deg,#f6ead0,#c9a35a)"><figcaption>Camp estivo</figcaption></figure>
 </div>
 </div>
 </section>
@@ -214,36 +213,36 @@ form{grid-template-columns:1fr}
 <section id="unisciti" style="padding-top:1rem">
 <div class="wrap join">
 <div>
-<h2>Unisciti a noi</h2>
-<p class="lead" style="margin-bottom:0">Puoi tesserarti come socio, darci una mano come volontario, o entrambe le cose. Anche solo un paio d'ore all'anno fanno la differenza.</p>
+<h2>Iscriviti</h2>
+<p class="lead" style="margin-bottom:0">Iscrivi tuo figlio o tua figlia alla scuola calcio, oppure dacci una mano come volontario. Il primo allenamento di prova è sempre gratuito.</p>
 <ul class="perks">
-<li>Tessera valida un anno, con sconti nei negozi convenzionati</li>
-<li>Voto in assemblea e proposte per nuove iniziative</li>
-<li>Copertura assicurativa durante le attività di volontariato</li>
-<li>Cena dei volontari a fine stagione</li>
+<li>Allenatori con patentino e allenamenti due volte a settimana</li>
+<li>Kit allenamento e divisa compresi nella stagione</li>
+<li>Assicurazione sportiva e visita medica convenzionata</li>
+<li>Squadre maschili e femminili, dai 5 anni in su</li>
 </ul>
 </div>
 <form id="join">
 <div class="full">
 <div class="types">
-<label><input type="radio" name="tipo" value="Socio" checked><span><b>Socio</b><br><small>Sostieni l'associazione</small></span></label>
-<label><input type="radio" name="tipo" value="Volontario"><span><b>Volontario</b><br><small>Dai una mano agli eventi</small></span></label>
-<label><input type="radio" name="tipo" value="Socio e volontario"><span><b>Entrambi</b><br><small>Tessera e aiuto</small></span></label>
+<label><input type="radio" name="tipo" value="Prova gratuita" checked><span><b>Atleta</b><br><small>Prova gratuita</small></span></label>
+<label><input type="radio" name="tipo" value="Volontario"><span><b>Volontario</b><br><small>Dai una mano alla società</small></span></label>
+<label><input type="radio" name="tipo" value="Socio sostenitore"><span><b>Sostenitore</b><br><small>Tessera da tifoso</small></span></label>
 </div>
 </div>
 <label>Nome e cognome<input name="nome" required autocomplete="name"></label>
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
 <div class="full">
-<label style="margin-bottom:.4rem">Dove ti piacerebbe aiutare? (facoltativo)</label>
+<label style="margin-bottom:.4rem">Se vuoi aiutare, dove? (facoltativo)</label>
 <div class="ints">
-<label><input type="checkbox" value="Cucina"> Cucina</label>
-<label><input type="checkbox" value="Allestimenti"> Allestimenti</label>
-<label><input type="checkbox" value="Cassa e accoglienza"> Cassa e accoglienza</label>
+<label><input type="checkbox" value="Accompagnatore"> Accompagnatore</label>
+<label><input type="checkbox" value="Bar del campo"> Bar del campo</label>
+<label><input type="checkbox" value="Manutenzione campo"> Manutenzione campo</label>
 <label><input type="checkbox" value="Social e foto"> Social e foto</label>
-<label><input type="checkbox" value="Bambini"> Attività bambini</label>
+<label><input type="checkbox" value="Feste e tornei"> Feste e tornei</label>
 </div>
 </div>
-<label class="full">Messaggio (facoltativo)<textarea name="msg" rows="3"></textarea></label>
+<label class="full">Messaggio (facoltativo)<textarea name="msg" rows="3" placeholder="Per la prova: età del bambino o della bambina e giorni preferiti"></textarea></label>
 <label class="check full"><input type="checkbox" required> Ho letto l'informativa privacy e acconsento al trattamento dei dati per essere ricontattato.</label>
 <div class="full"><button class="btn" type="submit">Invia la richiesta</button><p class="ok" id="ok"></p></div>
 </form>
@@ -253,11 +252,11 @@ form{grid-template-columns:1fr}
 <section class="support" id="sostienici">
 <div class="wrap">
 <h2>Sostienici</h2>
-<p class="lead">Ogni contributo resta in paese e si trasforma in eventi, restauri e attività per tutti.</p>
+<p class="lead">Ogni contributo resta in società e diventa divise, attrezzatura e trasferte per i ragazzi.</p>
 <div class="sgrid">
-<div class="sbox"><h3>5×1000</h3><p>Nella dichiarazione dei redditi firma nel riquadro degli enti del Terzo settore e scrivi il nostro codice fiscale. A te non costa nulla.</p><div class="code"><span>00000000000</span><button data-copy="00000000000">Copia</button></div></div>
-<div class="sbox"><h3>Donazione</h3><p>Puoi fare un bonifico con causale «Donazione Pro Loco». Ti mandiamo la ricevuta per la detrazione.</p><div class="code"><span>IT00 X000 0000 0000 0000 0000 000</span><button data-copy="IT00X0000000000000000000000">Copia</button></div></div>
-<div class="sbox"><h3>Sponsor</h3><p>Attività e aziende della zona possono sostenere un evento e comparire su manifesti, sito e social.</p><div class="sponsors"><span>Forno Rosa</span><span>Agraria Bassa</span><span>Bar Centrale</span><span>Ferramenta Lodi</span></div></div>
+<div class="sbox"><h3>5×1000</h3><p>Nella dichiarazione dei redditi firma nel riquadro delle associazioni sportive dilettantistiche e scrivi il nostro codice fiscale. A te non costa nulla.</p><div class="code"><span>00000000000</span><button data-copy="00000000000">Copia</button></div></div>
+<div class="sbox"><h3>Donazione</h3><p>Puoi fare un bonifico con causale «Erogazione liberale ASD LFBR Calcio». Ti mandiamo la ricevuta.</p><div class="code"><span>IT00 X000 0000 0000 0000 0000 000</span><button data-copy="IT00X0000000000000000000000">Copia</button></div></div>
+<div class="sbox"><h3>Sponsor</h3><p>Attività e aziende della zona possono comparire su maglie, cartelloni a bordo campo, sito e social.</p><div class="sponsors"><span>Forno Rosa</span><span>Agraria Bassa</span><span>Bar Centrale</span><span>Ferramenta Lodi</span></div></div>
 </div>
 <p style="margin-top:1.5rem;font-size:.8rem;color:#c3d3c4">Codice fiscale e IBAN sono di esempio.</p>
 </div>
@@ -269,11 +268,11 @@ form{grid-template-columns:1fr}
 <h2 style="font-size:2rem">Contatti</h2>
 <p style="color:var(--muted)">Passa a trovarci in sede o scrivici: rispondiamo a tutti.</p>
 <dl>
-<dt>Sede</dt><dd>Piazza del Mercato 3, Borgonuovo</dd>
-<dt>Apertura</dt><dd>Sabato 9:30–12:30 · da giugno a settembre anche il mercoledì sera</dd>
-<dt>Email</dt><dd>info@prolocoborgonuovo.example</dd>
+<dt>Campo</dt><dd>Stadio comunale, Via dello Sport 1, Borgonuovo</dd>
+<dt>Segreteria</dt><dd>Lunedì e giovedì 17:30–19:30, al campo</dd>
+<dt>Email</dt><dd>info@lfbrcalcio.example</dd>
 </dl>
-<p style="margin-top:1.4rem"><a class="btn" href="https://wa.me/?text=Ciao%20Pro%20Loco%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Scrivici su WhatsApp</a></p>
+<p style="margin-top:1.4rem"><a class="btn" href="https://wa.me/?text=Ciao%2C%20vorrei%20informazioni%20sulla%20scuola%20calcio" target="_blank" rel="noopener">Scrivici su WhatsApp</a></p>
 </div>
 <div class="map" role="img" aria-label="Mappa con la posizione della sede"></div>
 </div>
@@ -282,7 +281,7 @@ form{grid-template-columns:1fr}
 
 <footer>
 <div class="wrap">
-<span>© 2026 Pro Loco Borgonuovo APS — C.F. 00000000000 (di esempio)</span>
+<span>© 2026 ASD LFBR Calcio — C.F. 00000000000 (di esempio)</span>
 <span><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a></span>
 <span class="credit">Sito realizzato da <a href="/">LFBR</a></span>
 </div>
@@ -293,19 +292,19 @@ form{grid-template-columns:1fr}
 document.querySelectorAll('.nav ul a').forEach(a=>a.onclick=()=>document.querySelector('.nav ul').classList.remove('open'));
 const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
 const GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
-const CAT={sagre:'Sagra e festa',cultura:'Cultura',sport:'Sport',bambini:'Bambini'};
+const CAT={partite:'Prima squadra',giovanili:'Giovanili',tornei:'Torneo',feste:'Festa'};
 // date relative a oggi, cosi il calendario e sempre aggiornato
 const base=new Date();base.setHours(0,0,0,0);
 function nextDow(off,dow){const d=new Date(base);d.setDate(d.getDate()+off);while(d.getDay()!==dow)d.setDate(d.getDate()+1);return d}
 const EV=[
-{t:'Mercatino dell\'antiquariato',c:'cultura',d:nextDow(3,0),h:'8:00',e:'18:00',l:'Piazza del Mercato',x:'Bancarelle di modernariato, libri e vinili. Ingresso libero.'},
-{t:'Laboratorio di biscotti',c:'bambini',d:nextDow(8,6),h:'15:30',e:'17:30',l:'Sala parrocchiale',x:'Per bambini dai 5 ai 10 anni, iscrizione consigliata.'},
-{t:'Sagra della Polenta',c:'sagre',d:nextDow(13,5),h:'19:00',e:'23:30',l:'Area feste del parco',x:'Stand gastronomico, musica dal vivo e tombola di beneficenza. Tre serate.'},
-{t:'Camminata dei frutteti',c:'sport',d:nextDow(20,0),h:'9:00',e:'12:30',l:'Partenza dal campo sportivo',x:'8 km su strade bianche, ristoro a metà percorso. Adatta a tutti.'},
-{t:'Serata di racconti in dialetto',c:'cultura',d:nextDow(27,4),h:'20:45',e:'22:45',l:'Teatrino comunale',x:'Storie e zirudelle con la compagnia del paese.'},
-{t:'Torneo di bocce delle frazioni',c:'sport',d:nextDow(34,6),h:'14:30',e:'19:00',l:'Bocciofila',x:'Squadre da quattro, premiazione con merenda.'},
-{t:'Festa di Natale in piazza',c:'sagre',d:nextDow(41,0),h:'15:00',e:'20:00',l:'Piazza del Mercato',x:'Accensione delle luminarie, vin brulè e mercatino degli hobbisti.'},
-{t:'Caccia al tesoro nel borgo',c:'bambini',d:nextDow(48,6),h:'10:00',e:'12:00',l:'Davanti alla sede',x:'A squadre, per famiglie. Premi per tutti i partecipanti.'}
+{t:'LFBR Calcio – Virtus Fiumana',c:'partite',d:nextDow(2,0),h:'14:30',e:'16:30',l:'Stadio comunale',x:'Campionato, giornata casalinga. Ingresso libero, bar aperto.'},
+{t:'Open day scuola calcio',c:'giovanili',d:nextDow(5,6),h:'9:30',e:'12:00',l:'Campo B',x:'Prova gratuita per bambini e bambine dai 5 ai 12 anni. Portate scarpe da ginnastica.'},
+{t:'Esordienti: LFBR Calcio – Pol. Canneto',c:'giovanili',d:nextDow(9,6),h:'15:00',e:'16:30',l:'Campo B',x:'Partita di campionato della categoria Esordienti.'},
+{t:'Sporting Lagoverde – LFBR Calcio',c:'partite',d:nextDow(9,0),h:'14:30',e:'16:30',l:'Campo di Lagoverde',x:'Trasferta: il pulmino dei tifosi parte dal campo alle 13:15.'},
+{t:'Torneo di Natale dei Pulcini',c:'tornei',d:nextDow(16,0),h:'9:00',e:'17:00',l:'Stadio comunale',x:'Otto squadre della zona, pranzo per famiglie e premiazione per tutti i bambini.'},
+{t:'Cena di Natale della società',c:'feste',d:nextDow(19,5),h:'20:00',e:'23:30',l:'Salone della polisportiva',x:'Per atleti, famiglie, volontari e sponsor. Prenotazione in segreteria.'},
+{t:'LFBR Calcio – Atletico Due Ponti',c:'partite',d:nextDow(30,0),h:'14:30',e:'16:30',l:'Stadio comunale',x:'Prima partita del girone di ritorno.'},
+{t:'Torneo di calcio a 5 per genitori',c:'tornei',d:nextDow(37,6),h:'14:00',e:'19:00',l:'Palestra comunale',x:'Squadre miste di mamme e papà, il ricavato va al pulmino nuovo.'}
 ];
 EV.sort((a,b)=>a.d-b.d);
 function fmt(d){return `${GIORNI[d.getDay()]} ${d.getDate()} ${MESI[d.getMonth()]}`}
@@ -328,19 +327,19 @@ function pad(n){return String(n).padStart(2,'0')}
 function stamp(d,h){const [hh,mm]=h.split(':');return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(hh)}${mm}00`}
 document.getElementById('events').addEventListener('click',ev=>{
  const b=ev.target.closest('.add');if(!b)return;const e=EV[b.dataset.i];
- const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pro Loco Borgonuovo//IT','BEGIN:VEVENT',`UID:${Date.now()}@proloco.example`,`DTSTART:${stamp(e.d,e.h)}`,`DTEND:${stamp(e.d,e.e)}`,`SUMMARY:${e.t}`,`LOCATION:${e.l}, Borgonuovo`,`DESCRIPTION:${e.x}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ASD LFBR Calcio//IT','BEGIN:VEVENT',`UID:${Date.now()}@lfbrcalcio.example`,`DTSTART:${stamp(e.d,e.h)}`,`DTEND:${stamp(e.d,e.e)}`,`SUMMARY:${e.t}`,`LOCATION:${e.l}, Borgonuovo`,`DESCRIPTION:${e.x}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=e.t.replace(/[^\w]+/g,'-')+'.ics';a.click();
  toast('Evento scaricato: aprilo per aggiungerlo al calendario');
 });
 // evento in evidenza con conto alla rovescia
-const big=EV.find(e=>e.c==='sagre');
+const big=EV.find(e=>e.c==='tornei');
 function tick(){
  const start=new Date(big.d);const [hh,mm]=big.h.split(':');start.setHours(+hh,+mm);
  let s=Math.max(0,Math.floor((start-new Date())/1000));
  const g=Math.floor(s/86400);s%=86400;const o=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
  document.getElementById('next').innerHTML=`<span class="lab">Evento in evidenza</span><h3>${big.t}</h3><p class="meta">${fmt(big.d)} dalle ${big.h} · ${big.l}</p>
  <div class="count"><div><b>${g}</b><span>giorni</span></div><div><b>${o}</b><span>ore</span></div><div><b>${m}</b><span>min</span></div><div><b>${s}</b><span>sec</span></div></div>
- <p class="meta" style="margin-bottom:1rem">${big.x}</p><a class="btn" href="#unisciti" style="width:100%;text-align:center">Vuoi darci una mano?</a>`;
+ <p class="meta" style="margin-bottom:1rem">${big.x}</p><a class="btn" href="#unisciti" style="width:100%;text-align:center">Vieni a giocare con noi</a>`;
 }
 render();tick();setInterval(tick,1000);
 // contatori animati
@@ -356,9 +355,9 @@ function toast(t){const el=document.getElementById('toast');el.textContent=t;el.
 document.getElementById('join').onsubmit=e=>{
  e.preventDefault();const f=e.target;
  const r={quando:new Date().toISOString(),tipo:f.tipo.value,nome:f.nome.value,email:f.email.value,interessi:[...f.querySelectorAll('.ints input:checked')].map(i=>i.value),msg:f.msg.value};
- try{const k='proloco_richieste';const a=JSON.parse(localStorage.getItem(k)||'[]');a.push(r);localStorage.setItem(k,JSON.stringify(a))}catch(_){}
+ try{const k='lfbrcalcio_richieste';const a=JSON.parse(localStorage.getItem(k)||'[]');a.push(r);localStorage.setItem(k,JSON.stringify(a))}catch(_){}
  const ok=document.getElementById('ok');ok.style.display='block';
- ok.textContent=`Grazie ${r.nome.split(' ')[0]}! Questo è un sito dimostrativo: nella versione reale la richiesta (${r.tipo.toLowerCase()}) arriva via email al direttivo.`;
+ ok.textContent=`Grazie ${r.nome.split(' ')[0]}! Questo è un sito dimostrativo: nella versione reale la richiesta (${r.tipo.toLowerCase()}) arriva via email alla segreteria della società.`;
  f.reset();
 };
 </script>
