@@ -29,7 +29,7 @@ def localize(s,lang,page,pairs):
         s=rep(s,pr[0],pr[1],0 if len(pr)>2 else 1)
     return s
 
-DEMOS=['pizzeria/','parrucchiere/gestione/','parrucchiere/','bnb/','edilizia/','palestra/gestione/','palestra/','dentista/','officina/','negozio/']
+DEMOS=['pizzeria/','parrucchiere/gestione/','parrucchiere/','bnb/','edilizia/','palestra/gestione/','palestra/','dentista/','officina/','negozio/','associazione/']
 def demo_links(s):
     for d in DEMOS:s=s.replace(f'href="{d}"',f'href="../{d}"')
     return s
@@ -47,7 +47,7 @@ T['en']={'index':[
 ('<p>Ristoranti, saloni, B&B e imprese: un sito veloce, bello su smartphone e facile da trovare su Google. Ci penso io dalla A alla Z, anche dopo la consegna.</p>','<p>Restaurants, salons, B&Bs and small companies: a fast website that looks great on phones and is easy to find on Google. I take care of everything, from A to Z, even after launch.</p>'),
 ('<a class="btn" href="#esempi">Guarda gli esempi</a><a class="btn g" href="#contatti">Parliamone</a>','<a class="btn" href="#esempi">See the examples</a><a class="btn g" href="#contatti">Let\'s talk</a>'),
 ('<h2>Siti di esempio</h2>','<h2>Example websites</h2>'),
-('Otto progetti dimostrativi, con attività inventate, per farti vedere cosa posso realizzare per la tua. Aprili anche dal telefono.','Eight demo projects for made-up businesses, to show you what I can build for yours. Try them on your phone too. The demo sites are in Italian.'),
+('Nove progetti dimostrativi, con attività inventate, per farti vedere cosa posso realizzare per la tua. Aprili anche dal telefono.','Nine demo projects for made-up businesses, to show you what I can build for yours. Try them on your phone too. The demo sites are in Italian.'),
 ('<span class="tag">Include gestionale</span>','<span class="tag">Includes admin panel</span>','all'),('>Vedi il sito →</a>','>See the website →</a>','all'),('>Apri il gestionale →</a>','>Open the admin panel →</a>','all'),
 ('<div>Pizzeria<small>Menù a schede, orari, prenotazione WhatsApp</small></div>','<div>Pizzeria<small>Tabbed menu, opening hours, WhatsApp booking</small></div>'),
 ('<div>Parrucchiere ed estetica<small>Sito con prenotazioni + gestionale per il salone: agenda, clienti, statistiche</small></div>','<div>Hair & beauty salon<small>Website with bookings + salon admin panel: calendar, clients, statistics</small></div>'),
@@ -57,6 +57,7 @@ T['en']={'index':[
 ('<div>Studio dentistico<small>Servizi, équipe, domande frequenti, richiesta visita</small></div>','<div>Dental clinic<small>Services, team, FAQ, appointment requests</small></div>'),
 ('<div>Officina e gommista<small>Servizi con prezzi, calcolo cambio gomme, prenotazione</small></div>','<div>Car repair & tyres<small>Services with prices, tyre-change calculator, booking</small></div>'),
 ('<div>Negozio di prodotti tipici<small>Catalogo con filtri, carrello, ordine su WhatsApp</small></div>','<div>Local food shop<small>Catalogue with filters, basket, order via WhatsApp</small></div>'),
+('<div>Associazione e pro loco<small>Calendario eventi, iscrizione soci e volontari, 5×1000</small></div>','<div>Non-profit association<small>Events calendar, member and volunteer sign-up, tax donations</small></div>'),
 ('<h2>Come funziona</h2>','<h2>How it works</h2>'),
 ('<p class="lead">Semplice e senza sorprese.</p>','<p class="lead">Simple, with no surprises.</p>'),
 ('<h3>Ci sentiamo</h3><p>Mi racconti la tua attività e cosa ti serve. Ti propongo un\'idea e ti dico quanto costerebbe, senza impegno.</p>','<h3>We talk</h3><p>You tell me about your business and what you need. I suggest an idea and tell you what it would cost, with no obligation.</p>'),
@@ -127,7 +128,7 @@ T['es']={'index':[
 ('<p>Ristoranti, saloni, B&B e imprese: un sito veloce, bello su smartphone e facile da trovare su Google. Ci penso io dalla A alla Z, anche dopo la consegna.</p>','<p>Restaurantes, peluquerías, B&B y empresas: un sitio rápido, bonito en el móvil y fácil de encontrar en Google. Me encargo de todo, de la A a la Z, también después de la entrega.</p>'),
 ('<a class="btn" href="#esempi">Guarda gli esempi</a><a class="btn g" href="#contatti">Parliamone</a>','<a class="btn" href="#esempi">Ver los ejemplos</a><a class="btn g" href="#contatti">Hablemos</a>'),
 ('<h2>Siti di esempio</h2>','<h2>Sitios de ejemplo</h2>'),
-('Otto progetti dimostrativi, con attività inventate, per farti vedere cosa posso realizzare per la tua. Aprili anche dal telefono.','Ocho proyectos de demostración, con negocios inventados, para que veas lo que puedo crear para el tuyo. Ábrelos también desde el móvil. Los sitios de ejemplo están en italiano.'),
+('Nove progetti dimostrativi, con attività inventate, per farti vedere cosa posso realizzare per la tua. Aprili anche dal telefono.','Nueve proyectos de demostración, con negocios inventados, para que veas lo que puedo crear para el tuyo. Ábrelos también desde el móvil. Los sitios de ejemplo están en italiano.'),
 ('<span class="tag">Include gestionale</span>','<span class="tag">Incluye panel de gestión</span>','all'),('>Vedi il sito →</a>','>Ver el sitio →</a>','all'),('>Apri il gestionale →</a>','>Abrir el panel →</a>','all'),
 ('<div>Pizzeria<small>Menù a schede, orari, prenotazione WhatsApp</small></div>','<div>Pizzería<small>Carta por pestañas, horarios, reservas por WhatsApp</small></div>'),
 ('<div>Parrucchiere ed estetica<small>Sito con prenotazioni + gestionale per il salone: agenda, clienti, statistiche</small></div>','<div>Peluquería y estética<small>Sitio con reservas + panel de gestión del salón: agenda, clientes, estadísticas</small></div>'),
@@ -137,6 +138,7 @@ T['es']={'index':[
 ('<div>Studio dentistico<small>Servizi, équipe, domande frequenti, richiesta visita</small></div>','<div>Clínica dental<small>Servicios, equipo, preguntas frecuentes, solicitud de cita</small></div>'),
 ('<div>Officina e gommista<small>Servizi con prezzi, calcolo cambio gomme, prenotazione</small></div>','<div>Taller y neumáticos<small>Servicios con precios, calculadora de cambio de neumáticos, reservas</small></div>'),
 ('<div>Negozio di prodotti tipici<small>Catalogo con filtri, carrello, ordine su WhatsApp</small></div>','<div>Tienda de productos típicos<small>Catálogo con filtros, cesta, pedido por WhatsApp</small></div>'),
+('<div>Associazione e pro loco<small>Calendario eventi, iscrizione soci e volontari, 5×1000</small></div>','<div>Asociación sin ánimo de lucro<small>Calendario de eventos, alta de socios y voluntarios, donaciones</small></div>'),
 ('<h2>Come funziona</h2>','<h2>Cómo funciona</h2>'),
 ('<p class="lead">Semplice e senza sorprese.</p>','<p class="lead">Sencillo y sin sorpresas.</p>'),
 ('<h3>Ci sentiamo</h3><p>Mi racconti la tua attività e cosa ti serve. Ti propongo un\'idea e ti dico quanto costerebbe, senza impegno.</p>','<h3>Hablamos</h3><p>Me cuentas tu negocio y lo que necesitas. Te propongo una idea y te digo cuánto costaría, sin compromiso.</p>'),

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pro Loco Borgonuovo — Eventi, tradizioni e volontariato</title>
+<meta name="description" content="La Pro Loco di Borgonuovo organizza sagre, feste e iniziative culturali. Scopri il calendario, diventa socio o volontario.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--bg:#fbf7f0;--ink:#2a2420;--terra:#c2562f;--green:#3f6b4a;--sun:#e9b44c;--muted:#6f655c;--line:#e7dccb;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Work Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit}
+.demo{background:var(--ink);color:#efe6d8;text-align:center;font-size:.8rem;padding:.4rem 1rem}
+.demo a{color:var(--sun)}
+.wrap{max-width:1150px;margin:auto}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1}
+.nav{position:sticky;top:0;z-index:20;background:rgba(251,247,240,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.25rem;position:relative}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:"Young Serif",serif;font-size:1.25rem}
+.logo i{width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--terra) 0 25%,var(--sun) 0 50%,var(--green) 0 75%,var(--terra) 0);display:block}
+.nav ul{display:flex;gap:1.6rem;list-style:none;align-items:center}
+.nav ul a{text-decoration:none;font-weight:500}
+.nav ul a.cta{background:var(--terra);color:#fff;padding:.55rem 1.1rem;border-radius:999px}
+.burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+.hero{padding:4.5rem 1.25rem 4rem;background:
+radial-gradient(circle at 85% 20%,rgba(233,180,76,.35),transparent 40%),
+radial-gradient(circle at 10% 90%,rgba(63,107,74,.18),transparent 45%)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.kicker{color:var(--terra);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
+.hero h1{font-size:clamp(2.5rem,6vw,4.4rem);margin:.6rem 0 1.2rem}
+.hero p{font-size:1.12rem;color:var(--muted);max-width:34rem;margin-bottom:2rem}
+.btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;padding:.85rem 1.5rem;border-radius:999px;font-weight:600;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-left:.6rem}
+.next{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.6rem;box-shadow:0 18px 40px -24px rgba(42,36,32,.35)}
+.next .lab{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--green);font-weight:600}
+.next h3{font-size:1.8rem;margin:.4rem 0 .3rem}
+.next .meta{color:var(--muted);font-size:.95rem}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1.3rem 0}
+.count div{background:var(--bg);border-radius:12px;text-align:center;padding:.6rem 0}
+.count b{display:block;font-family:"Young Serif",serif;font-size:1.6rem;font-weight:400;color:var(--terra)}
+.count span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+section{padding:5rem 1.25rem}
+h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:.6rem}
+.lead{color:var(--muted);max-width:42rem;margin-bottom:2.5rem}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.filters button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--card);padding:.45rem 1rem;border-radius:999px;cursor:pointer;color:var(--ink)}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.events{display:grid;gap:.9rem}
+.ev{display:grid;grid-template-columns:82px 1fr auto;gap:1.2rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem}
+.ev .d{text-align:center;border-right:1px solid var(--line);padding-right:1rem}
+.ev .d b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:2rem;line-height:1}
+.ev .d span{font-size:.75rem;text-transform:uppercase;color:var(--muted);letter-spacing:.06em}
+.ev h3{font-size:1.25rem}
+.ev p{color:var(--muted);font-size:.92rem}
+.chip{display:inline-block;font-size:.72rem;font-weight:600;padding:.15rem .6rem;border-radius:999px;margin-right:.4rem;vertical-align:middle}
+.c-sagre{background:#f8e1d6;color:#8c3a1c}.c-cultura{background:#e6e3f3;color:#4b3f86}.c-sport{background:#dcebdf;color:#2e5537}.c-bambini{background:#f7ebcc;color:#7a5a12}
+.ev .add{font:inherit;font-size:.85rem;background:none;border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;cursor:pointer;color:var(--ink);white-space:nowrap}
+.about{background:#f3ebde}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.nums div{background:var(--card);border-radius:14px;padding:1.1rem;border:1px solid var(--line)}
+.nums b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:2rem;color:var(--green)}
+.nums span{font-size:.85rem;color:var(--muted)}
+.ill{aspect-ratio:5/4;border-radius:22px;background:
+radial-gradient(circle at 70% 30%,var(--sun) 0 12%,transparent 12.5%),
+linear-gradient(180deg,#f6d9a8 0 55%,transparent 55%),
+radial-gradient(ellipse 70% 40% at 30% 100%,var(--green) 60%,transparent 61%),
+radial-gradient(ellipse 60% 45% at 85% 100%,#5c8a66 60%,transparent 61%),#e9c98f;position:relative;overflow:hidden}
+.ill::after{content:"";position:absolute;left:12%;bottom:22%;width:26%;height:38%;background:linear-gradient(var(--terra),#9c4324);clip-path:polygon(50% 0,100% 30%,100% 100%,0 100%,0 30%)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:.8rem}
+.gallery figure{border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.gallery figure.w{grid-column:span 2}.gallery figure.t{grid-row:span 2}
+.gallery figcaption{background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;width:100%;padding:1.5rem .9rem .7rem;font-size:.88rem}
+.join{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+.perks{list-style:none;display:grid;gap:.7rem;margin-top:1.2rem}
+.perks li{display:flex;gap:.7rem}
+.perks li::before{content:"✓";color:var(--green);font-weight:700}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;background:var(--card);padding:1.6rem;border-radius:18px;border:1px solid var(--line)}
+label{display:grid;gap:.35rem;font-size:.82rem;font-weight:500;color:var(--muted)}
+input,select,textarea{font:inherit;padding:.75rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+form>*{min-width:0}
+.full{grid-column:1/-1}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.types label{border:1.5px solid var(--line);border-radius:12px;padding:.8rem;cursor:pointer;color:var(--ink);font-size:.9rem;display:flex;gap:.5rem;align-items:flex-start}
+.types label:has(input:checked){border-color:var(--terra);background:#fdf0ea}
+.types input{width:auto;margin-top:.2rem}
+.ints{display:flex;flex-wrap:wrap;gap:.5rem}
+.ints label{display:flex;gap:.4rem;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;color:var(--ink);font-size:.85rem;cursor:pointer}
+.ints input{width:auto}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+.check input{width:auto}
+.ok{display:none;margin-top:.8rem;color:var(--green);font-weight:500}
+.support{background:var(--green);color:#f2efe6}
+.support .lead{color:#d6e2d6}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.sbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:1.5rem}
+.sbox h3{font-size:1.35rem;margin-bottom:.5rem}
+.sbox p{color:#d6e2d6;font-size:.93rem}
+.code{display:flex;gap:.5rem;align-items:center;margin-top:1rem;background:rgba(0,0,0,.2);border-radius:10px;padding:.6rem .8rem;font-family:ui-monospace,monospace;font-size:.92rem;word-break:break-all}
+.code button{margin-left:auto;font:inherit;font-size:.78rem;background:var(--sun);color:var(--ink);border:0;border-radius:8px;padding:.35rem .7rem;cursor:pointer;font-family:"Work Sans",sans-serif;font-weight:600;flex-shrink:0}
+.sponsors{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.sponsors span{background:rgba(255,255,255,.12);border-radius:8px;padding:.35rem .7rem;font-size:.85rem}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem}
+.cbox dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;margin-top:1rem}
+.cbox dt{color:var(--muted);font-size:.9rem}
+.contact>*{min-width:0}.cbox dd{overflow-wrap:anywhere}
+.map{border-radius:18px;min-height:260px;background:
+linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%),
+linear-gradient(0deg,transparent 46%,#fff 46% 50%,transparent 50%),
+linear-gradient(30deg,transparent 70%,#fff 70% 72%,transparent 72%),#e6e0d2;position:relative}
+.map::after{content:"📍 Sede Pro Loco";position:absolute;left:50%;top:48%;transform:translate(-50%,-100%);background:var(--terra);color:#fff;padding:.35rem .7rem;border-radius:999px;font-size:.85rem;white-space:nowrap}
+footer{background:var(--ink);color:#c9bfb2;padding:2.5rem 1.25rem;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer .credit a{color:var(--sun)}
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%) translateY(150%);background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;transition:transform .25s;z-index:50}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){
+.nav ul{display:none;position:absolute;top:100%;left:1.25rem;right:1.25rem;background:var(--card);border:1px solid var(--line);border-radius:14px;flex-direction:column;padding:1rem;gap:.8rem;align-items:stretch;text-align:center}
+.nav ul.open{display:flex}
+.burger{display:block}
+.hero .wrap,.split,.join,.contact{grid-template-columns:1fr}
+.sgrid{grid-template-columns:1fr}
+.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:140px}
+.ev{grid-template-columns:64px 1fr}
+.ev .add{grid-column:2;justify-self:start}
+.types{grid-template-columns:1fr}
+form{grid-template-columns:1fr}
+.btn.o{margin:.7rem 0 0}
+}
+</style>
+</head>
+<body>
+<div class="demo">Sito dimostrativo realizzato da <a href="/">LFBR</a> — associazione, eventi e dati di fantasia</div>
+
+<nav class="nav">
+<div class="wrap">
+<a href="#" class="logo"><i></i>Pro Loco Borgonuovo</a>
+<button class="burger" aria-label="Apri menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">☰</button>
+<ul>
+<li><a href="#eventi">Eventi</a></li>
+<li><a href="#chi-siamo">Chi siamo</a></li>
+<li><a href="#galleria">Galleria</a></li>
+<li><a href="#sostienici">Sostienici</a></li>
+<li><a href="#contatti">Contatti</a></li>
+<li><a class="cta" href="#unisciti">Unisciti a noi</a></li>
+</ul>
+</div>
+</nav>
+
+<header class="hero">
+<div class="wrap">
+<div>
+<span class="kicker">Associazione di volontariato · dal 1972</span>
+<h1>Il paese è più bello quando lo facciamo insieme.</h1>
+<p>Sagre, feste, mercatini, serate culturali e attività per i più piccoli. Tutto organizzato da volontari che amano Borgonuovo.</p>
+<a class="btn" href="#eventi">Guarda il calendario</a><a class="btn o" href="#unisciti">Diventa volontario</a>
+</div>
+<aside class="next" id="next" aria-live="polite"></aside>
+</div>
+</header>
+
+<main>
+<section id="eventi">
+<div class="wrap">
+<h2>Prossimi eventi</h2>
+<p class="lead">Il calendario si aggiorna in automatico. Premi «Salva» per aggiungere un evento al calendario del telefono.</p>
+<div class="filters" role="group" aria-label="Filtra eventi">
+<button class="on" data-f="tutti">Tutti</button>
+<button data-f="sagre">Sagre e feste</button>
+<button data-f="cultura">Cultura</button>
+<button data-f="sport">Sport</button>
+<button data-f="bambini">Bambini</button>
+</div>
+<div class="events" id="events"></div>
+</div>
+</section>
+
+<section class="about" id="chi-siamo">
+<div class="wrap split">
+<div>
+<h2>Chi siamo</h2>
+<p class="lead" style="margin-bottom:1rem">Dal 1972 la Pro Loco valorizza le tradizioni, il territorio e la vita del paese. Non abbiamo dipendenti: ogni iniziativa nasce dal tempo che i volontari regalano alla comunità.</p>
+<p style="color:var(--muted)">Collaboriamo con il Comune, le scuole, le parrocchie e le altre associazioni. Gli utili delle feste finanziano il restauro del lavatoio storico, i centri estivi e le luminarie di Natale.</p>
+<div class="nums">
+<div><b data-n="214">0</b><span>soci</span></div>
+<div><b data-n="68">0</b><span>volontari attivi</span></div>
+<div><b data-n="25">0</b><span>eventi all'anno</span></div>
+</div>
+</div>
+<div class="ill" role="img" aria-label="Illustrazione del borgo"></div>
+</div>
+</section>
+
+<section id="galleria">
+<div class="wrap">
+<h2>Galleria</h2>
+<p class="lead">Qualche ricordo delle ultime iniziative.</p>
+<div class="gallery">
+<figure class="w t" style="background:linear-gradient(160deg,#f3c26b,#c2562f 70%,#6e2c15)"><figcaption>Sagra della Piadina · luglio</figcaption></figure>
+<figure style="background:linear-gradient(160deg,#a8c7a5,#3f6b4a)"><figcaption>Camminata tra i frutteti</figcaption></figure>
+<figure style="background:linear-gradient(160deg,#c9c1e6,#4b3f86)"><figcaption>Cinema sotto le stelle</figcaption></figure>
+<figure class="w" style="background:linear-gradient(160deg,#fbe3a6,#e9b44c 60%,#a26e10)"><figcaption>Festa di fine estate</figcaption></figure>
+<figure class="w" style="background:linear-gradient(160deg,#e9d2c3,#9c4324)"><figcaption>Mercatino di Natale in piazza</figcaption></figure>
+<figure style="background:linear-gradient(160deg,#d4e6f0,#3e6f8c)"><figcaption>Gara di pesca al laghetto</figcaption></figure>
+<figure style="background:linear-gradient(160deg,#f6ead0,#c9a35a)"><figcaption>Laboratorio di pasta fresca</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="unisciti" style="padding-top:1rem">
+<div class="wrap join">
+<div>
+<h2>Unisciti a noi</h2>
+<p class="lead" style="margin-bottom:0">Puoi tesserarti come socio, darci una mano come volontario, o entrambe le cose. Anche solo un paio d'ore all'anno fanno la differenza.</p>
+<ul class="perks">
+<li>Tessera valida un anno, con sconti nei negozi convenzionati</li>
+<li>Voto in assemblea e proposte per nuove iniziative</li>
+<li>Copertura assicurativa durante le attività di volontariato</li>
+<li>Cena dei volontari a fine stagione</li>
+</ul>
+</div>
+<form id="join">
+<div class="full">
+<div class="types">
+<label><input type="radio" name="tipo" value="Socio" checked><span><b>Socio</b><br><small>Sostieni l'associazione</small></span></label>
+<label><input type="radio" name="tipo" value="Volontario"><span><b>Volontario</b><br><small>Dai una mano agli eventi</small></span></label>
+<label><input type="radio" name="tipo" value="Socio e volontario"><span><b>Entrambi</b><br><small>Tessera e aiuto</small></span></label>
+</div>
+</div>
+<label>Nome e cognome<input name="nome" required autocomplete="name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<div class="full">
+<label style="margin-bottom:.4rem">Dove ti piacerebbe aiutare? (facoltativo)</label>
+<div class="ints">
+<label><input type="checkbox" value="Cucina"> Cucina</label>
+<label><input type="checkbox" value="Allestimenti"> Allestimenti</label>
+<label><input type="checkbox" value="Cassa e accoglienza"> Cassa e accoglienza</label>
+<label><input type="checkbox" value="Social e foto"> Social e foto</label>
+<label><input type="checkbox" value="Bambini"> Attività bambini</label>
+</div>
+</div>
+<label class="full">Messaggio (facoltativo)<textarea name="msg" rows="3"></textarea></label>
+<label class="check full"><input type="checkbox" required> Ho letto l'informativa privacy e acconsento al trattamento dei dati per essere ricontattato.</label>
+<div class="full"><button class="btn" type="submit">Invia la richiesta</button><p class="ok" id="ok"></p></div>
+</form>
+</div>
+</section>
+
+<section class="support" id="sostienici">
+<div class="wrap">
+<h2>Sostienici</h2>
+<p class="lead">Ogni contributo resta in paese e si trasforma in eventi, restauri e attività per tutti.</p>
+<div class="sgrid">
+<div class="sbox"><h3>5×1000</h3><p>Nella dichiarazione dei redditi firma nel riquadro degli enti del Terzo settore e scrivi il nostro codice fiscale. A te non costa nulla.</p><div class="code"><span>00000000000</span><button data-copy="00000000000">Copia</button></div></div>
+<div class="sbox"><h3>Donazione</h3><p>Puoi fare un bonifico con causale «Donazione Pro Loco». Ti mandiamo la ricevuta per la detrazione.</p><div class="code"><span>IT00 X000 0000 0000 0000 0000 000</span><button data-copy="IT00X0000000000000000000000">Copia</button></div></div>
+<div class="sbox"><h3>Sponsor</h3><p>Attività e aziende della zona possono sostenere un evento e comparire su manifesti, sito e social.</p><div class="sponsors"><span>Forno Rosa</span><span>Agraria Bassa</span><span>Bar Centrale</span><span>Ferramenta Lodi</span></div></div>
+</div>
+<p style="margin-top:1.5rem;font-size:.8rem;color:#c3d3c4">Codice fiscale e IBAN sono di esempio.</p>
+</div>
+</section>
+
+<section id="contatti">
+<div class="wrap contact">
+<div class="cbox">
+<h2 style="font-size:2rem">Contatti</h2>
+<p style="color:var(--muted)">Passa a trovarci in sede o scrivici: rispondiamo a tutti.</p>
+<dl>
+<dt>Sede</dt><dd>Piazza del Mercato 3, Borgonuovo</dd>
+<dt>Apertura</dt><dd>Sabato 9:30–12:30 · da giugno a settembre anche il mercoledì sera</dd>
+<dt>Email</dt><dd>info@prolocoborgonuovo.example</dd>
+</dl>
+<p style="margin-top:1.4rem"><a class="btn" href="https://wa.me/?text=Ciao%20Pro%20Loco%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Scrivici su WhatsApp</a></p>
+</div>
+<div class="map" role="img" aria-label="Mappa con la posizione della sede"></div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 Pro Loco Borgonuovo APS — C.F. 00000000000 (di esempio)</span>
+<span><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a></span>
+<span class="credit">Sito realizzato da <a href="/">LFBR</a></span>
+</div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+document.querySelectorAll('.nav ul a').forEach(a=>a.onclick=()=>document.querySelector('.nav ul').classList.remove('open'));
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+const CAT={sagre:'Sagra e festa',cultura:'Cultura',sport:'Sport',bambini:'Bambini'};
+// date relative a oggi, cosi il calendario e sempre aggiornato
+const base=new Date();base.setHours(0,0,0,0);
+function nextDow(off,dow){const d=new Date(base);d.setDate(d.getDate()+off);while(d.getDay()!==dow)d.setDate(d.getDate()+1);return d}
+const EV=[
+{t:'Mercatino dell\'antiquariato',c:'cultura',d:nextDow(3,0),h:'8:00',e:'18:00',l:'Piazza del Mercato',x:'Bancarelle di modernariato, libri e vinili. Ingresso libero.'},
+{t:'Laboratorio di biscotti',c:'bambini',d:nextDow(8,6),h:'15:30',e:'17:30',l:'Sala parrocchiale',x:'Per bambini dai 5 ai 10 anni, iscrizione consigliata.'},
+{t:'Sagra della Polenta',c:'sagre',d:nextDow(13,5),h:'19:00',e:'23:30',l:'Area feste del parco',x:'Stand gastronomico, musica dal vivo e tombola di beneficenza. Tre serate.'},
+{t:'Camminata dei frutteti',c:'sport',d:nextDow(20,0),h:'9:00',e:'12:30',l:'Partenza dal campo sportivo',x:'8 km su strade bianche, ristoro a metà percorso. Adatta a tutti.'},
+{t:'Serata di racconti in dialetto',c:'cultura',d:nextDow(27,4),h:'20:45',e:'22:45',l:'Teatrino comunale',x:'Storie e zirudelle con la compagnia del paese.'},
+{t:'Torneo di bocce delle frazioni',c:'sport',d:nextDow(34,6),h:'14:30',e:'19:00',l:'Bocciofila',x:'Squadre da quattro, premiazione con merenda.'},
+{t:'Festa di Natale in piazza',c:'sagre',d:nextDow(41,0),h:'15:00',e:'20:00',l:'Piazza del Mercato',x:'Accensione delle luminarie, vin brulè e mercatino degli hobbisti.'},
+{t:'Caccia al tesoro nel borgo',c:'bambini',d:nextDow(48,6),h:'10:00',e:'12:00',l:'Davanti alla sede',x:'A squadre, per famiglie. Premi per tutti i partecipanti.'}
+];
+EV.sort((a,b)=>a.d-b.d);
+function fmt(d){return `${GIORNI[d.getDay()]} ${d.getDate()} ${MESI[d.getMonth()]}`}
+let filtro='tutti';
+function render(){
+ const box=document.getElementById('events');box.innerHTML='';
+ EV.filter(e=>filtro==='tutti'||e.c===filtro).forEach(e=>{
+  const i=EV.indexOf(e);
+  const el=document.createElement('div');el.className='ev';
+  el.innerHTML=`<div class="d"><b>${e.d.getDate()}</b><span>${MESI[e.d.getMonth()]}</span></div>
+  <div><span class="chip c-${e.c}">${CAT[e.c]}</span><h3 style="display:inline">${e.t}</h3><p>${fmt(e.d)}, ${e.h}–${e.e} · ${e.l}</p><p>${e.x}</p></div>
+  <button class="add" data-i="${i}">📅 Salva</button>`;
+  box.appendChild(el);
+ });
+}
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');filtro=b.dataset.f;render();
+});
+function pad(n){return String(n).padStart(2,'0')}
+function stamp(d,h){const [hh,mm]=h.split(':');return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(hh)}${mm}00`}
+document.getElementById('events').addEventListener('click',ev=>{
+ const b=ev.target.closest('.add');if(!b)return;const e=EV[b.dataset.i];
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pro Loco Borgonuovo//IT','BEGIN:VEVENT',`UID:${Date.now()}@proloco.example`,`DTSTART:${stamp(e.d,e.h)}`,`DTEND:${stamp(e.d,e.e)}`,`SUMMARY:${e.t}`,`LOCATION:${e.l}, Borgonuovo`,`DESCRIPTION:${e.x}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=e.t.replace(/[^\w]+/g,'-')+'.ics';a.click();
+ toast('Evento scaricato: aprilo per aggiungerlo al calendario');
+});
+// evento in evidenza con conto alla rovescia
+const big=EV.find(e=>e.c==='sagre');
+function tick(){
+ const start=new Date(big.d);const [hh,mm]=big.h.split(':');start.setHours(+hh,+mm);
+ let s=Math.max(0,Math.floor((start-new Date())/1000));
+ const g=Math.floor(s/86400);s%=86400;const o=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+ document.getElementById('next').innerHTML=`<span class="lab">Evento in evidenza</span><h3>${big.t}</h3><p class="meta">${fmt(big.d)} dalle ${big.h} · ${big.l}</p>
+ <div class="count"><div><b>${g}</b><span>giorni</span></div><div><b>${o}</b><span>ore</span></div><div><b>${m}</b><span>min</span></div><div><b>${s}</b><span>sec</span></div></div>
+ <p class="meta" style="margin-bottom:1rem">${big.x}</p><a class="btn" href="#unisciti" style="width:100%;text-align:center">Vuoi darci una mano?</a>`;
+}
+render();tick();setInterval(tick,1000);
+// contatori animati
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const b=en.target,n=+b.dataset.n;let k=0;const st=setInterval(()=>{k+=Math.ceil(n/30);if(k>=n){k=n;clearInterval(st)}b.textContent=k},30);io.unobserve(b)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(b=>io.observe(b));
+// copia codice fiscale / IBAN
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{
+ const done=()=>toast('Copiato negli appunti');
+ if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.copy).then(done,done);else done();
+});
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600)}
+// modulo: salva la richiesta in questo browser (demo)
+document.getElementById('join').onsubmit=e=>{
+ e.preventDefault();const f=e.target;
+ const r={quando:new Date().toISOString(),tipo:f.tipo.value,nome:f.nome.value,email:f.email.value,interessi:[...f.querySelectorAll('.ints input:checked')].map(i=>i.value),msg:f.msg.value};
+ try{const k='proloco_richieste';const a=JSON.parse(localStorage.getItem(k)||'[]');a.push(r);localStorage.setItem(k,JSON.stringify(a))}catch(_){}
+ const ok=document.getElementById('ok');ok.style.display='block';
+ ok.textContent=`Grazie ${r.nome.split(' ')[0]}! Questo è un sito dimostrativo: nella versione reale la richiesta (${r.tipo.toLowerCase()}) arriva via email al direttivo.`;
+ f.reset();
+};
+</script>
+</body>
+</html>
