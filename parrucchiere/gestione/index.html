@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agenda — Studio Lume (gestionale demo)</title>
+<title>Agenda — LFBR Hair Studio (gestionale demo)</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
@@ -188,9 +188,9 @@ tr.clk:hover td{background:#fbf7f3}
 
 <section id="login">
 <div class="lbox">
-<h1>STUDIO LUME</h1>
+<h1>LFBR HAIR STUDIO</h1>
 <p>Area riservata · agenda appuntamenti</p>
-<input type="email" value="giulia@studiolume.demo" aria-label="Email" readonly>
+<input type="email" value="giulia@lfbrhairstudio.demo" aria-label="Email" readonly>
 <input type="password" value="demodemo" aria-label="Password" readonly>
 <button class="primary" id="enter">Entra nella demo</button>
 <small>Nella versione reale l'accesso è protetto da password personale.</small>
@@ -199,7 +199,7 @@ tr.clk:hover td{background:#fbf7f3}
 
 <div id="app">
 <div class="top">
-<div class="brand">STUDIO LUME<small>Agenda</small></div>
+<div class="brand">LFBR HAIR STUDIO<small>Agenda</small></div>
 <div class="tabs">
 <button data-v="dashboard" class="on">Dashboard</button>
 <button data-v="giorno">Agenda</button>
@@ -467,7 +467,7 @@ function bindCal(){
 function renderReqs(){
   const box=$('#reqs');
   if(!reqs.length){box.innerHTML='<div class="empty">Nessuna richiesta in attesa. Quando una cliente compila il modulo sul sito, la trovi qui.</div>';return}
-  box.innerHTML=reqs.map(r=>`<div class="req"><div><h3>${esc(r.name)} · ${esc(r.servizio)}</h3><p>${r.tel?'📞 '+esc(r.tel)+' · ':''}${r.giorno?'preferisce '+esc(parse(r.giorno).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})):'nessun giorno indicato'}${r.note?' · “'+esc(r.note)+'”':''}</p><p>Ricevuta ${new Date(r.ricevuta).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p></div><div class="acts"><a class="wa sm" target="_blank" rel="noopener" href="${waLink(r.tel,`Ciao ${r.name.split(' ')[0]}, sono Giulia di Studio Lume 😊 Abbiamo ricevuto la tua richiesta per ${r.servizio.toLowerCase()}. Che giorno e orario preferisci?`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>Rispondi</a><button class="ghost danger" data-rej="${r.id}">Rifiuta</button><button class="primary" data-acc="${r.id}">Assegna orario</button></div></div>`).join('');
+  box.innerHTML=reqs.map(r=>`<div class="req"><div><h3>${esc(r.name)} · ${esc(r.servizio)}</h3><p>${r.tel?'📞 '+esc(r.tel)+' · ':''}${r.giorno?'preferisce '+esc(parse(r.giorno).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})):'nessun giorno indicato'}${r.note?' · “'+esc(r.note)+'”':''}</p><p>Ricevuta ${new Date(r.ricevuta).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p></div><div class="acts"><a class="wa sm" target="_blank" rel="noopener" href="${waLink(r.tel,`Ciao ${r.name.split(' ')[0]}, sono Giulia di LFBR Hair Studio 😊 Abbiamo ricevuto la tua richiesta per ${r.servizio.toLowerCase()}. Che giorno e orario preferisci?`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>Rispondi</a><button class="ghost danger" data-rej="${r.id}">Rifiuta</button><button class="primary" data-acc="${r.id}">Assegna orario</button></div></div>`).join('');
   box.querySelectorAll('[data-rej]').forEach(b=>b.onclick=()=>{reqs=reqs.filter(r=>r.id!==b.dataset.rej);saveReqs();render();toast('Richiesta rimossa')});
   box.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{
     const r=reqs.find(x=>x.id===b.dataset.acc);const sv=MAP_REQ[r.servizio]||'Piega';
@@ -486,7 +486,7 @@ function renderList(){
 
 /* ---------- WhatsApp ---------- */
 function waLink(tel,text){let n=(tel||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);if(n.length===10&&n.startsWith('3'))n='39'+n;return 'https://wa.me/'+(n.length>=10?n:'')+'?text='+encodeURIComponent(text)}
-function remindText(v){const d=parse(v.date).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});return `Ciao ${v.name.split(' ')[0]}, ti ricordiamo il tuo appuntamento da Studio Lume per ${v.service.toLowerCase()} ${d} alle ${hm(v.start)} con ${opOf(v.op).name}. Rispondi OK per confermare, oppure scrivici se vuoi spostarlo 😊`}
+function remindText(v){const d=parse(v.date).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});return `Ciao ${v.name.split(' ')[0]}, ti ricordiamo il tuo appuntamento da LFBR Hair Studio per ${v.service.toLowerCase()} ${d} alle ${hm(v.start)} con ${opOf(v.op).name}. Rispondi OK per confermare, oppure scrivici se vuoi spostarlo 😊`}
 function updWa(){const v=formVal();$('#mWa').href=waLink(v.tel,remindText(v));$('#mWa').style.display=editing&&v.name?'':'none'}
 
 /* ---------- helpers for stats ---------- */
@@ -598,7 +598,7 @@ function openClient(k){
   const avgGap=c.visits>1?Math.round((parse(c.last.date)-parse(c.apps.filter(isDone)[0].date))/864e5/(c.visits-1)):null;
   $('#cStats').innerHTML=`<div><b>${c.visits}</b><span>visite</span></div><div><b>${eur(c.spent)}</b><span>speso in totale</span></div><div><b>${c.visits?eur(c.spent/c.visits):'—'}</b><span>spesa media</span></div><div><b>${avgGap?'ogni '+avgGap+' gg':'—'}</b><span>frequenza</span></div>`;
   $('#cHist').innerHTML=[...c.apps].reverse().map(a=>`<li><span>${parse(a.date).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})} · ${hm(a.start)}<br><small>${esc(a.service)} con ${opOf(a.op).name}</small></span><span>${isDone(a)?eur(price(a)):`<span class="pill ${a.status==='confermato'?'c':'p'}">${a.date>=iso(today0())?'in programma':a.status}</span>`}</span></li>`).join('');
-  $('#cWa').href=waLink(c.tel,`Ciao ${c.name.split(' ')[0]}, ti scriviamo da Studio Lume 😊 `+(c.lost?'È un po\' che non ti vediamo: questa settimana abbiamo ancora qualche posto libero, vuoi prenotare?':c.next?`Ti ricordiamo il tuo prossimo appuntamento ${parse(c.next.date).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})} alle ${hm(c.next.start)}.`:'Vuoi prenotare il tuo prossimo appuntamento?'));
+  $('#cWa').href=waLink(c.tel,`Ciao ${c.name.split(' ')[0]}, ti scriviamo da LFBR Hair Studio 😊 `+(c.lost?'È un po\' che non ti vediamo: questa settimana abbiamo ancora qualche posto libero, vuoi prenotare?':c.next?`Ti ricordiamo il tuo prossimo appuntamento ${parse(c.next.date).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})} alle ${hm(c.next.start)}.`:'Vuoi prenotare il tuo prossimo appuntamento?'));
   $('#cCall').href='tel:'+(c.tel||'').replace(/\s/g,'');$('#cCall').style.visibility=c.tel?'visible':'hidden';
   $('#ov2').classList.add('show');
 }

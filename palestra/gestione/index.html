@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gestionale — Kinetic Lab (demo)</title>
+<title>Gestionale — LFBR Fitness (demo)</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
@@ -155,9 +155,9 @@ tr.clk:hover td{background:#fafaf6}
 
 <section id="login">
 <div class="lbox">
-<h1>KINETIC<span>LAB</span></h1>
+<h1>LFBR<span>FITNESS</span></h1>
 <p>Area staff · gestionale palestra</p>
-<input type="email" value="reception@kineticlab.demo" readonly aria-label="Email">
+<input type="email" value="reception@lfbrfitness.demo" readonly aria-label="Email">
 <input type="password" value="demodemo" readonly aria-label="Password">
 <button id="enter">Entra nella demo</button>
 <small>Nella versione reale ogni membro dello staff ha il suo accesso.</small>
@@ -166,7 +166,7 @@ tr.clk:hover td{background:#fafaf6}
 
 <div id="app">
 <div class="top">
-<div class="brand">KINETIC<span>LAB</span><small>Gestionale</small></div>
+<div class="brand">LFBR<span>FITNESS</span><small>Gestionale</small></div>
 <div class="tabs" id="tabs">
 <button data-v="dash" class="on">Dashboard</button>
 <button data-v="corsi">Corsi</button>
@@ -420,7 +420,7 @@ function openSession(id){
   $('#sMsg').textContent=b.length>=CAP?'Il corso è pieno: chi si aggiunge ora va in lista d\'attesa.':'';
   const left=CAP-b.length;
   $('#sWa').innerHTML=WA+(left>0?'Avvisa: posti liberi':'Messaggio ai prenotati');
-  $('#sWa').href=waLink(left>0?`Ciao! 💪 Ci sono ancora ${left} posti per ${s.c} ${fmt(ds,{weekday:'long',day:'numeric',month:'long'})} alle ${time} con ${s.coach}. Prenota dall'app o rispondi a questo messaggio. Kinetic Lab`:`Ciao! Ti ricordiamo ${s.c} ${fmt(ds,{weekday:'long',day:'numeric',month:'long'})} alle ${time}. Se non riesci a venire avvisaci, così liberiamo il posto. Kinetic Lab`);
+  $('#sWa').href=waLink(left>0?`Ciao! 💪 Ci sono ancora ${left} posti per ${s.c} ${fmt(ds,{weekday:'long',day:'numeric',month:'long'})} alle ${time} con ${s.coach}. Prenota dall'app o rispondi a questo messaggio. LFBR Fitness`:`Ciao! Ti ricordiamo ${s.c} ${fmt(ds,{weekday:'long',day:'numeric',month:'long'})} alle ${time}. Se non riesci a venire avvisaci, così liberiamo il posto. LFBR Fitness`);
   $('#sList').querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{const l=D.pres[id]=D.pres[id]||[];const i=l.indexOf(x.dataset.p);i<0?l.push(x.dataset.p):l.splice(i,1);save();openSession(id);rWeek()});
   $('#sList').querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>{D.book[id]=b.filter(m=>m!==x.dataset.r);if(D.pres[id])D.pres[id]=D.pres[id].filter(m=>m!==x.dataset.r);save();openSession(id);rWeek();toast('Prenotazione annullata')});
   $('#sAdd').value='';$('#ovS').classList.add('show');
@@ -472,7 +472,7 @@ function openMember(id){
   $('#mH').innerHTML=fut.map(f=>`<li><span>📅 ${fmt(f.ds,{weekday:'short',day:'numeric',month:'short'})} · ${f.t}<br><small>Prenotato: ${f.txt}</small></span><span class="st ok">in programma</span></li>`).join('')+ci.map(c=>`<li><span>${fmt(c.date,{weekday:'short',day:'numeric',month:'short'})} · ${c.time}</span><small>ingresso</small></li>`).join('')||'<li><small>Nessun ingresso registrato</small></li>';
   const first=m.name.split(' ')[0];
   $('#mWa').innerHTML=WA+(s[0]==='ok'?'WhatsApp':'Avvisa scadenza');
-  $('#mWa').href=waLink(s[0]==='bad'?`Ciao ${first}! Il tuo abbonamento Kinetic Lab è scaduto il ${fmt(m.exp,{day:'numeric',month:'long'})}. Ti aspettiamo: rinnovando questa settimana hai la scheda nuova inclusa 💪`:s[0]==='warn'?`Ciao ${first}! Ti ricordiamo che il tuo abbonamento ${PLANS[m.plan].n} scade il ${fmt(m.exp,{day:'numeric',month:'long'})}. Puoi rinnovarlo in reception o rispondendo qui. Kinetic Lab`:`Ciao ${first}! Ti scriviamo da Kinetic Lab 💪 `);
+  $('#mWa').href=waLink(s[0]==='bad'?`Ciao ${first}! Il tuo abbonamento LFBR Fitness è scaduto il ${fmt(m.exp,{day:'numeric',month:'long'})}. Ti aspettiamo: rinnovando questa settimana hai la scheda nuova inclusa 💪`:s[0]==='warn'?`Ciao ${first}! Ti ricordiamo che il tuo abbonamento ${PLANS[m.plan].n} scade il ${fmt(m.exp,{day:'numeric',month:'long'})}. Puoi rinnovarlo in reception o rispondendo qui. LFBR Fitness`:`Ciao ${first}! Ti scriviamo da LFBR Fitness 💪 `);
   $('#mCheck').disabled=s[0]==='bad';$('#mCheck').style.opacity=s[0]==='bad'?.4:1;
   $('#ovM').classList.add('show');
 }
@@ -490,7 +490,7 @@ $('#nSave').onclick=()=>{const n=$('#nName').value.trim();if(n.split(' ').length
 /* ---------- prove ---------- */
 function rProve(){
   const l=prove().sort((a,b)=>b.ricevuta.localeCompare(a.ricevuta));
-  $('#prove').innerHTML=l.length?l.map(p=>`<div class="req"><div><h3 style="font-size:1rem">${esc(p.nome)} · ${esc(p.interesse)}</h3><p>Preferisce: ${esc(p.fascia)}${p.email?' · '+esc(p.email):''}</p><p>Ricevuta ${new Date(p.ricevuta).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p></div><div class="a"><a class="wa" target="_blank" rel="noopener" href="${waLink(`Ciao ${p.nome.split(' ')[0]}! Grazie per aver richiesto la settimana di prova da Kinetic Lab 💪 Quando vuoi venire per il primo ingresso con il coach? La fascia ${p.fascia.toLowerCase()} va bene?`)}">${WA}Rispondi</a><button class="ghost danger" data-del="${p.id}">Elimina</button><button class="primary" data-isc="${p.id}">Iscrivi</button></div></div>`).join(''):'<div class="empty">Nessuna richiesta in attesa.</div>';
+  $('#prove').innerHTML=l.length?l.map(p=>`<div class="req"><div><h3 style="font-size:1rem">${esc(p.nome)} · ${esc(p.interesse)}</h3><p>Preferisce: ${esc(p.fascia)}${p.email?' · '+esc(p.email):''}</p><p>Ricevuta ${new Date(p.ricevuta).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p></div><div class="a"><a class="wa" target="_blank" rel="noopener" href="${waLink(`Ciao ${p.nome.split(' ')[0]}! Grazie per aver richiesto la settimana di prova da LFBR Fitness 💪 Quando vuoi venire per il primo ingresso con il coach? La fascia ${p.fascia.toLowerCase()} va bene?`)}">${WA}Rispondi</a><button class="ghost danger" data-del="${p.id}">Elimina</button><button class="primary" data-isc="${p.id}">Iscrivi</button></div></div>`).join(''):'<div class="empty">Nessuna richiesta in attesa.</div>';
   $('#prove').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{store.set(PKEY,JSON.stringify(prove().filter(p=>p.id!==b.dataset.del)));render();toast('Richiesta eliminata')});
   $('#prove').querySelectorAll('[data-isc]').forEach(b=>b.onclick=()=>{const p=prove().find(x=>x.id===b.dataset.isc);fromProva=p.id;$('#nName').value=p.nome;$('#nPlan').value=p.interesse==='Sala pesi'?'open':p.interesse==='Personal training'?'personal':'corsi';$('#nMsg').textContent='';$('#ovN').classList.add('show')});
 }

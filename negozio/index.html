@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bottega Alba — Prodotti tipici e gastronomia</title>
+<title>Bottega LFBR — Prodotti tipici e gastronomia</title>
 <meta name="description" content="Olio, pasta, conserve e dolci da piccoli produttori. Ordina su WhatsApp e ritira in negozio.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/fonts/fonts.css">
@@ -109,7 +109,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <div class="demo">Sito dimostrativo realizzato da <a href="/">LFBR</a> — attività, prodotti e prezzi di fantasia</div>
 <header>
 <nav class="nav">
-<a href="#" class="logo">Bottega <span>Alba</span></a>
+<a href="#" class="logo">Bottega <span>LFBR</span></a>
 <ul><li><a href="#catalogo">Catalogo</a></li><li><a href="#noi">Chi siamo</a></li><li><a href="#info">Orari</a></li></ul>
 <button class="cartbtn" id="openCart">🧺 Il tuo ordine <b id="cnt">0</b></button>
 </nav>
@@ -170,7 +170,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <footer>
 <div class="wrap">
-<span>© 2026 Bottega Alba — P.IVA 00000000000 (di esempio)</span>
+<span>© 2026 Bottega LFBR — P.IVA 00000000000 (di esempio)</span>
 <span><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a></span>
 </div>
 </footer>
@@ -230,7 +230,7 @@ function upd(){
   $('#items').innerHTML=ids.length?ids.map(i=>{const p=P.find(x=>x.id===i);return `<div class="it"><div class="ic">${p.e}</div><div><b>${p.n}</b><small>${eur(p.p)} · ${p.f}</small></div><div class="qty"><button data-d="-1" data-id="${i}" aria-label="Togli uno">−</button><span>${cart[i]}</span><button data-d="1" data-id="${i}" aria-label="Aggiungi uno">+</button></div></div>`}).join(''):'<p style="color:var(--muted);text-align:center;padding:2rem 0">Il tuo ordine è vuoto.<br>Aggiungi qualche prodotto dal catalogo.</p>';
   const lines=ids.map(i=>{const p=P.find(x=>x.id===i);return `• ${cart[i]} × ${p.n} (${p.f}) — ${eur(cart[i]*p.p)}`});
   const name=$('#cn').value.trim();
-  const txt=`Ciao Bottega Alba! Vorrei ordinare:\n${lines.join('\n')}\n\nTotale: ${eur(tot)}\n${$('#cm').value}${name?'\nNome: '+name:''}`;
+  const txt=`Ciao Bottega LFBR! Vorrei ordinare:\n${lines.join('\n')}\n\nTotale: ${eur(tot)}\n${$('#cm').value}${name?'\nNome: '+name:''}`;
   $('#send').href='https://wa.me/?text='+encodeURIComponent(txt);
   $('#send').classList.toggle('dis',!ids.length);
 }
