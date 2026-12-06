@@ -38,10 +38,6 @@ def demo_links(s):
 # ---------- 2. translations ----------
 T={}
 T['en']={'index':[
-('<a class="nl" href="/guide/">Guide</a>','<a class="nl" href="/guide/">Guides (in Italian)</a>'),
-('<h2>Guide per associazioni sportive</h2>','<h2>Guides for sports clubs (in Italian)</h2>'),
-('<p class="lead">Spiegazioni semplici, basate su fonti ufficiali, per chi gestisce una società sportiva da volontario: registro RASD, trasparenza dei contributi, detrazioni, foto dei ragazzi e gare su strada.</p>','<p class="lead">Plain-language guides based on official sources, for volunteers who run an amateur sports club in Italy: registry, transparency of public grants, tax deductions, photos of young athletes and road races.</p>'),
-('<a class="btn" href="/guide/">Leggi le guide</a>','<a class="btn" href="/guide/">Read the guides</a>'),
 ('<title>LFBR — Progetti web di Luca Fabbri</title>','<title>LFBR — Web projects by Luca Fabbri</title>'),
 ('content="Portfolio personale di Luca Fabbri: progetti dimostrativi di siti web e piccoli gestionali, con attività e dati inventati."','content="Personal portfolio of Luca Fabbri: demo website and small admin-tool projects, with made-up businesses and data."'),
 ('<a class="logo" href="/">','<a class="logo" href="/en/">'),
@@ -94,10 +90,6 @@ T['en']={'index':[
 
 ]}
 T['es']={'index':[
-('<a class="nl" href="/guide/">Guide</a>','<a class="nl" href="/guide/">Guías (en italiano)</a>'),
-('<h2>Guide per associazioni sportive</h2>','<h2>Guías para clubes deportivos (en italiano)</h2>'),
-('<p class="lead">Spiegazioni semplici, basate su fonti ufficiali, per chi gestisce una società sportiva da volontario: registro RASD, trasparenza dei contributi, detrazioni, foto dei ragazzi e gare su strada.</p>','<p class="lead">Guías sencillas basadas en fuentes oficiales para quienes gestionan como voluntarios un club deportivo aficionado en Italia: registro, transparencia de las ayudas públicas, deducciones, fotos de los chicos y carreras en carretera.</p>'),
-('<a class="btn" href="/guide/">Leggi le guide</a>','<a class="btn" href="/guide/">Leer las guías</a>'),
 ('<title>LFBR — Progetti web di Luca Fabbri</title>','<title>LFBR — Proyectos web de Luca Fabbri</title>'),
 ('content="Portfolio personale di Luca Fabbri: progetti dimostrativi di siti web e piccoli gestionali, con attività e dati inventati."','content="Portfolio personal de Luca Fabbri: proyectos de demostración de sitios web y pequeños paneles de gestión, con negocios y datos inventados."'),
 ('<a class="logo" href="/">','<a class="logo" href="/es/">'),
