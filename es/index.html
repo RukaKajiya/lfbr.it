@@ -207,7 +207,8 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:2.5rem 1.25
 <li><span>💬</span>Primera charla gratuita</li>
 </ul>
 </div>
-<form class="cform" action="https://formsubmit.co/info@lfbr.it" method="POST">
+<form class="cform" id="cform" action="#" data-k="aHR0cHM6Ly9mb3Jtc3VibWl0LmNvL2luZm9AbGZici5pdA==" method="POST">
+<input type="hidden" name="_blacklist" value="touristroam, catalog, backlink, backlinks, SEO services, guest post, crypto, bitcoin, casino, loan, Hello there, dear sir">
 <input type="hidden" name="_subject" value="Nuova richiesta dal sito lfbr.it (spagnolo)">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_next" value="https://lfbr.it/es/grazie.html">
@@ -225,5 +226,9 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:2.5rem 1.25
 </section>
 
 <footer>© 2026 LFBR · <a href="mailto:info@lfbr.it">info@lfbr.it</a> · <a href="privacy.html">Privacidad</a> · <a href="/area-clienti/">Área de clientes</a> · Los negocios de los sitios de ejemplo son ficticios.</footer>
-<script>document.querySelectorAll(".langs a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("lfbr_lang",a.dataset.l)}catch(e){}})});</script></body>
+<script>document.querySelectorAll(".langs a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("lfbr_lang",a.dataset.l)}catch(e){}})});</script><script>(function(){var f=document.getElementById("cform");if(!f)return;var t0=Date.now(),ok=false;
+["pointerdown","keydown","focusin"].forEach(function(ev){f.addEventListener(ev,function(){ok=true},{once:true})});
+f.addEventListener("submit",function(e){var hp=f.querySelector('[name="_honey"]');
+if((hp&&hp.value)||!ok||Date.now()-t0<4000){e.preventDefault();return}
+f.action=atob(f.dataset.k)})})();</script></body>
 </html>
