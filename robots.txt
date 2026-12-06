@@ -9,5 +9,6 @@ Disallow: /dentista/
 Disallow: /officina/
 Disallow: /negozio/
 Disallow: /associazione/
+Disallow: /ciclismo/
 Disallow: /area-clienti/
 Sitemap: https://lfbr.it/sitemap.xml

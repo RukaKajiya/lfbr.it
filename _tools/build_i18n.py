@@ -30,7 +30,7 @@ def localize(s,lang,page,pairs):
         s=rep(s,pr[0],pr[1],0 if len(pr)>2 else 1)
     return s
 
-DEMOS=['pizzeria/','parrucchiere/gestione/','parrucchiere/','bnb/','edilizia/','palestra/gestione/','palestra/','dentista/','officina/','negozio/','associazione/']
+DEMOS=['pizzeria/','parrucchiere/gestione/','parrucchiere/','bnb/','edilizia/','palestra/gestione/','palestra/','dentista/','officina/','negozio/','associazione/','ciclismo/']
 def demo_links(s):
     for d in DEMOS:s=s.replace(f'href="{d}"',f'href="../{d}"')
     return s
@@ -43,11 +43,13 @@ T['en']={'index':[
 ('<a class="logo" href="/">','<a class="logo" href="/en/">'),
 ('<a class="nl" href="#esempi">Progetti</a><a class="nl" href="#chi-sono">Chi sono</a>','<a class="nl" href="#esempi">Projects</a><a class="nl" href="#chi-sono">About me</a>'),
 ('<b>●</b> Portfolio personale','<b>●</b> Personal portfolio'),
-('<h1>Siti e piccoli gestionali, <span>fatti per passione</span>.</h1>','<h1>Websites and small admin tools, <span>built for fun</span>.</h1>'),
-("<p>Qui raccolgo i miei progetti web: siti per attività inventate e piccoli gestionali per prenotazioni e iscritti. Li ho costruiti per sperimentare con il design, il web e l'intelligenza artificiale.</p>","<p>This is where I collect my web projects: websites for made-up businesses and small admin tools for bookings and members. I built them to experiment with design, the web and artificial intelligence.</p>"),
+('<h1>Siti per associazioni sportive, <span>fatti per passione</span>.</h1>','<h1>Websites for sports clubs, <span>built for fun</span>.</h1>'),
+("<p>Qui raccolgo i miei progetti web. In questo periodo mi dedico ai siti per le associazioni sportive: calendario degli appuntamenti, iscrizioni, volontari e 5×1000, tutto comodo dal telefono. Li costruisco per sperimentare con il design, il web e l'intelligenza artificiale.</p>","<p>This is where I collect my web projects. Right now I am focusing on websites for amateur sports clubs: events calendar, sign-ups, volunteers and tax donations, all easy to use on a phone. I build them to experiment with design, the web and artificial intelligence.</p>"),
 ('<a class="btn" href="#esempi">Guarda i progetti</a>','<a class="btn" href="#esempi">See the projects</a>'),
 ('<h2>Progetti</h2>','<h2>Projects</h2>'),
-('Nove progetti dimostrativi: attività, persone e dati sono inventati. Aprili anche dal telefono.','Nine demo projects: businesses, people and data are all made up. Try them on your phone too. The demo sites are in Italian.'),
+('Progetti dimostrativi per associazioni sportive: società, persone e dati sono inventati. Aprili anche dal telefono.','Demo projects for sports clubs: clubs, people and data are all made up. Try them on your phone too. The demo sites are in Italian.'),
+('<div>Associazione ciclistica<small>Uscite di gruppo, percorsi con altimetria e GPX, granfondo</small></div>','<div>Cycling club<small>Group rides, routes with elevation profile and GPX, sportive event</small></div>'),
+('<!-- Progetti nascosti per ora (le pagine restano online):','<!-- Hidden projects:'),
 ('<span class="tag">Include gestionale</span>','<span class="tag">Includes admin panel</span>','all'),('>Vedi il sito →</a>','>See the website →</a>','all'),('>Apri il gestionale →</a>','>Open the admin panel →</a>','all'),
 ('<div>Pizzeria<small>Menù a schede, orari, prenotazione WhatsApp</small></div>','<div>Pizzeria<small>Tabbed menu, opening hours, WhatsApp booking</small></div>'),
 ('<div>Parrucchiere ed estetica<small>Sito con prenotazioni + gestionale per il salone: agenda, clienti, statistiche</small></div>','<div>Hair & beauty salon<small>Website with bookings + salon admin panel: calendar, clients, statistics</small></div>'),
@@ -93,11 +95,13 @@ T['es']={'index':[
 ('<a class="logo" href="/">','<a class="logo" href="/es/">'),
 ('<a class="nl" href="#esempi">Progetti</a><a class="nl" href="#chi-sono">Chi sono</a>','<a class="nl" href="#esempi">Proyectos</a><a class="nl" href="#chi-sono">Sobre mí</a>'),
 ('<b>●</b> Portfolio personale','<b>●</b> Portfolio personal'),
-('<h1>Siti e piccoli gestionali, <span>fatti per passione</span>.</h1>','<h1>Sitios web y pequeños paneles de gestión, <span>hechos por pasión</span>.</h1>'),
-("<p>Qui raccolgo i miei progetti web: siti per attività inventate e piccoli gestionali per prenotazioni e iscritti. Li ho costruiti per sperimentare con il design, il web e l'intelligenza artificiale.</p>","<p>Aquí reúno mis proyectos web: sitios para negocios inventados y pequeños paneles de gestión para reservas y socios. Los he creado para experimentar con el diseño, la web y la inteligencia artificial.</p>"),
+('<h1>Siti per associazioni sportive, <span>fatti per passione</span>.</h1>','<h1>Sitios web para clubes deportivos, <span>hechos por pasión</span>.</h1>'),
+("<p>Qui raccolgo i miei progetti web. In questo periodo mi dedico ai siti per le associazioni sportive: calendario degli appuntamenti, iscrizioni, volontari e 5×1000, tutto comodo dal telefono. Li costruisco per sperimentare con il design, il web e l'intelligenza artificiale.</p>","<p>Aquí reúno mis proyectos web. En este momento me dedico a sitios para clubes deportivos aficionados: calendario de citas, inscripciones, voluntarios y donaciones, todo cómodo desde el móvil. Los construyo para experimentar con el diseño, la web y la inteligencia artificial.</p>"),
 ('<a class="btn" href="#esempi">Guarda i progetti</a>','<a class="btn" href="#esempi">Ver los proyectos</a>'),
 ('<h2>Progetti</h2>','<h2>Proyectos</h2>'),
-('Nove progetti dimostrativi: attività, persone e dati sono inventati. Aprili anche dal telefono.','Nueve proyectos de demostración: negocios, personas y datos son inventados. Ábrelos también desde el móvil. Los sitios de ejemplo están en italiano.'),
+('Progetti dimostrativi per associazioni sportive: società, persone e dati sono inventati. Aprili anche dal telefono.','Proyectos de demostración para clubes deportivos: clubes, personas y datos son inventados. Ábrelos también desde el móvil. Los sitios de ejemplo están en italiano.'),
+('<div>Associazione ciclistica<small>Uscite di gruppo, percorsi con altimetria e GPX, granfondo</small></div>','<div>Club ciclista<small>Salidas en grupo, rutas con perfil de altitud y GPX, marcha cicloturista</small></div>'),
+('<!-- Progetti nascosti per ora (le pagine restano online):','<!-- Proyectos ocultos:'),
 ('<span class="tag">Include gestionale</span>','<span class="tag">Incluye panel de gestión</span>','all'),('>Vedi il sito →</a>','>Ver el sitio →</a>','all'),('>Apri il gestionale →</a>','>Abrir el panel →</a>','all'),
 ('<div>Pizzeria<small>Menù a schede, orari, prenotazione WhatsApp</small></div>','<div>Pizzería<small>Carta por pestañas, horarios, reservas por WhatsApp</small></div>'),
 ('<div>Parrucchiere ed estetica<small>Sito con prenotazioni + gestionale per il salone: agenda, clienti, statistiche</small></div>','<div>Peluquería y estética<small>Sitio con reservas + panel de gestión del salón: agenda, clientes, estadísticas</small></div>'),
