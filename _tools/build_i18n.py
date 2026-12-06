@@ -38,6 +38,11 @@ def demo_links(s):
 # ---------- 2. translations ----------
 T={}
 T['en']={'index':[
+('<h2 id="caffe-t">Offrimi un caffè</h2>','<h2 id="caffe-t">Buy me a coffee</h2>'),
+("<p>Il sito è senza pubblicità. Se i progetti ti sono piaciuti, con un caffè mi aiuti a coprire dominio e posta. Parte da 1 €, l'importo lo scegli tu.</p>","<p>This site has no ads. If you liked the projects, a coffee helps me cover the domain and email. It starts at €1 and you choose the amount.</p>"),
+('caffè offerti finora. Grazie a:','coffees so far. Thanks to:'),
+('>Offri un caffè con PayPal</a>','>Buy me a coffee with PayPal</a>'),
+('<small class="pp">Si apre PayPal · scrivi nel messaggio il nome con cui vuoi comparire tra i sostenitori</small>','<small class="pp">Opens PayPal · add the name you want to appear under in the message</small>'),
 ('<title>LFBR — Progetti web di Luca Fabbri</title>','<title>LFBR — Web projects by Luca Fabbri</title>'),
 ('content="Portfolio personale di Luca Fabbri: progetti dimostrativi di siti web e piccoli gestionali, con attività e dati inventati."','content="Personal portfolio of Luca Fabbri: demo website and small admin-tool projects, with made-up businesses and data."'),
 ('<a class="logo" href="/">','<a class="logo" href="/en/">'),
@@ -90,6 +95,11 @@ T['en']={'index':[
 
 ]}
 T['es']={'index':[
+('<h2 id="caffe-t">Offrimi un caffè</h2>','<h2 id="caffe-t">Invítame a un café</h2>'),
+("<p>Il sito è senza pubblicità. Se i progetti ti sono piaciuti, con un caffè mi aiuti a coprire dominio e posta. Parte da 1 €, l'importo lo scegli tu.</p>","<p>Este sitio no tiene publicidad. Si te han gustado los proyectos, con un café me ayudas a pagar el dominio y el correo. Desde 1 €, el importe lo eliges tú.</p>"),
+('caffè offerti finora. Grazie a:','cafés hasta ahora. Gracias a:'),
+('>Offri un caffè con PayPal</a>','>Invítame a un café con PayPal</a>'),
+('<small class="pp">Si apre PayPal · scrivi nel messaggio il nome con cui vuoi comparire tra i sostenitori</small>','<small class="pp">Se abre PayPal · escribe en el mensaje el nombre con el que quieres aparecer</small>'),
 ('<title>LFBR — Progetti web di Luca Fabbri</title>','<title>LFBR — Proyectos web de Luca Fabbri</title>'),
 ('content="Portfolio personale di Luca Fabbri: progetti dimostrativi di siti web e piccoli gestionali, con attività e dati inventati."','content="Portfolio personal de Luca Fabbri: proyectos de demostración de sitios web y pequeños paneles de gestión, con negocios y datos inventados."'),
 ('<a class="logo" href="/">','<a class="logo" href="/es/">'),

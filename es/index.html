@@ -67,6 +67,25 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:2.5rem 1.25
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:820px){.about{grid-template-columns:1fr;gap:2rem}.me{max-width:180px}.pts{grid-template-columns:1fr}.nl{display:none}}
 @media(max-width:560px){.grid,.grid.two{grid-template-columns:1fr}.grid.two .prev{height:120px}.prev{height:96px}}
+.coffee{max-width:1150px;margin:0 auto 1rem;padding:0 1.25rem}
+.cbox2{display:grid;grid-template-columns:auto 1fr auto;gap:1.6rem;align-items:center;background:linear-gradient(135deg,#1b1712,#171a21 60%);border:1px solid #3a2f22;border-radius:22px;padding:1.6rem 1.8rem}
+.cup{position:relative;width:64px;height:64px}
+.cup b{position:absolute;bottom:4px;left:6px;width:44px;height:36px;background:#e9d8c1;border-radius:0 0 16px 16px}
+.cup b::before{content:"";position:absolute;top:4px;left:4px;right:4px;height:8px;border-radius:50%;background:#6b4423}
+.cup b::after{content:"";position:absolute;right:-13px;top:8px;width:12px;height:14px;border:4px solid #e9d8c1;border-left:0;border-radius:0 10px 10px 0}
+.cup i{position:absolute;bottom:42px;width:5px;height:16px;border-radius:5px;background:rgba(255,255,255,.35);animation:steam 2.4s ease-in-out infinite}
+.cup i:nth-child(1){left:15px}.cup i:nth-child(2){left:25px;animation-delay:.8s}.cup i:nth-child(3){left:35px;animation-delay:1.6s}
+@keyframes steam{0%{transform:translateY(6px) scaleY(.6);opacity:0}40%{opacity:1}100%{transform:translateY(-14px) scaleY(1.1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cup i{animation:none;opacity:.6}}
+.cbox2 h2{font-size:1.5rem;margin-bottom:.3rem}
+.cbox2 p{color:var(--muted);font-size:.95rem;max-width:34rem}
+.cnt{margin-top:.7rem;font-size:.88rem;color:var(--muted)}.cnt b{color:#f5c27a;font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.chips span{background:rgba(245,194,122,.12);border:1px solid rgba(245,194,122,.3);color:#f5d9ae;border-radius:999px;padding:.15rem .65rem;font-size:.8rem}
+.btn.pp{background:#f5c27a;color:#2a1a08;white-space:nowrap}
+.btn.pp:hover{background:#ffd497}
+.act small{display:block;text-align:center;max-width:15rem;margin-left:auto;margin-right:auto;color:var(--muted);font-size:.75rem;margin-top:.45rem}
+@media(max-width:700px){.cbox2{grid-template-columns:auto 1fr;align-items:start;padding:1.4rem}.cup{transform:scale(.8);transform-origin:top left}.cbox2 .act{grid-column:1/-1}.btn.pp{display:block;text-align:center}}
 </style>
 <link rel="alternate" hreflang="it" href="https://lfbr.it/"><link rel="alternate" hreflang="en" href="https://lfbr.it/en/"><link rel="alternate" hreflang="es" href="https://lfbr.it/es/"><link rel="alternate" hreflang="x-default" href="https://lfbr.it/"><style>.langs{display:flex;gap:.35rem;align-items:center}.langs a{display:block;width:26px;height:18px;border-radius:4px;overflow:hidden;opacity:.55;outline:1px solid rgba(255,255,255,.15);transition:opacity .15s,transform .15s}.langs a:hover{opacity:1;transform:translateY(-1px)}.langs a[aria-current]{opacity:1;outline:2px solid var(--acc,#7cf2b4)}.langs svg{width:100%;height:100%;display:block}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style></head>
 <body>
@@ -154,6 +173,29 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:2.5rem 1.25
 </div>
 </section>
 
+<section class="coffee" id="caffe" aria-labelledby="caffe-t">
+<div class="cbox2">
+<div class="cup" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+<div>
+<h2 id="caffe-t">Invítame a un café</h2>
+<p>Este sitio no tiene publicidad. Si te han gustado los proyectos, con un café me ayudas a pagar el dominio y el correo. Desde 1 €, el importe lo eliges tú.</p>
+<p class="cnt" id="cnt" hidden>☕ <b id="ncaffe">0</b> cafés hasta ahora. Gracias a:</p>
+<div class="chips" id="chips"></div>
+</div>
+<div class="act"><a class="btn pp" id="pplink" href="https://paypal.me/LucaFabbri2201/1EUR" target="_blank" rel="noopener">Invítame a un café con PayPal</a><small class="pp">Se abre PayPal · escribe en el mensaje el nombre con el que quieres aparecer</small></div>
+</div>
+</section>
+<script>
+(function(){
+ fetch('/sostenitori.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+  if(!d||!d.caffe)return;
+  document.getElementById('ncaffe').textContent=d.caffe;
+  document.getElementById('cnt').hidden=false;
+  const c=document.getElementById('chips');
+  (d.nomi||[]).forEach(n=>{const s=document.createElement('span');s.textContent=n;c.appendChild(s)});
+ }).catch(()=>{});
+})();
+</script>
 <footer>© 2026 LFBR · <a href="mailto:info@lfbr.it">info@lfbr.it</a> · <a href="privacy.html">Privacidad</a> · Los negocios de los proyectos son ficticios.</footer>
 <script>document.querySelectorAll(".langs a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("lfbr_lang",a.dataset.l)}catch(e){}})});</script></body>
 </html>
