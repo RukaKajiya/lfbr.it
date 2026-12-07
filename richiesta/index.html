@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il tuo nuovo sito — questionario LFBR</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--card2:#1d212a;--ink:#f2f3f5;--muted:#9aa0ab;--acc:#7cf2b4;--line:#2a2f3a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh}
+a{color:var(--acc)}
+.top{max-width:860px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.25rem}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.4rem;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--acc)}
+.saved{font-size:.8rem;color:var(--muted)}
+.wrap{max-width:860px;margin:auto;padding:0 1.25rem 4rem}
+.intro h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.1;letter-spacing:-.02em;margin:1rem 0 .7rem}
+.intro h1 span{color:var(--acc)}
+.intro p{color:var(--muted);max-width:40rem}
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:1rem 0;margin-top:1.5rem}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:6px;transition:width .3s}
+.steps{display:flex;justify-content:space-between;margin-top:.6rem;font-size:.75rem;color:var(--muted);gap:.3rem}
+.steps button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.steps button.on{color:var(--acc);font-weight:600}
+.steps button:disabled{cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.8rem;margin-top:.5rem}
+.step{display:none}.step.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.step h2{font-family:"Space Grotesk",sans-serif;font-size:1.5rem;margin-bottom:.3rem}
+.step>p.sub{color:var(--muted);margin-bottom:1.5rem;font-size:.95rem}
+.q{margin-bottom:1.5rem}
+.q>.l{display:block;font-weight:600;margin-bottom:.5rem}
+.q>.l small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+textarea{resize:vertical;min-height:90px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid2>*{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;border:1.5px solid var(--line);background:var(--card2);border-radius:999px;padding:.45rem .95rem;font-size:.92rem;cursor:pointer;user-select:none}
+.chip input:checked+span{border-color:var(--acc);background:rgba(124,242,180,.12);color:var(--acc)}
+.chip input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.feat{position:relative;display:block}
+.feat input{position:absolute;opacity:0}
+.feat div{border:1.5px solid var(--line);background:var(--card2);border-radius:14px;padding:.85rem 1rem .85rem 3rem;cursor:pointer;height:100%;position:relative}
+.feat div::before{content:"";position:absolute;left:1rem;top:1rem;width:20px;height:20px;border-radius:6px;border:2px solid var(--muted)}
+.feat input:checked+div{border-color:var(--acc);background:rgba(124,242,180,.08)}
+.feat input:checked+div::before{background:var(--acc);border-color:var(--acc)}
+.feat input:checked+div::after{content:"✓";position:absolute;left:1.22rem;top:.83rem;color:#0f1115;font-weight:800;font-size:.85rem}
+.feat input:focus-visible+div{outline:2px solid var(--acc);outline-offset:2px}
+.feat b{display:block;font-size:.95rem}
+.feat small{color:var(--muted);font-size:.82rem;line-height:1.4;display:block;margin-top:.15rem}
+.group{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:1.3rem 0 .6rem}
+.swatches{display:flex;flex-wrap:wrap;gap:.6rem}
+.sw{position:relative}
+.sw input{position:absolute;opacity:0}
+.sw span{display:flex;align-items:center;gap:.45rem;border:1.5px solid var(--line);border-radius:999px;padding:.35rem .8rem .35rem .4rem;cursor:pointer;font-size:.88rem;background:var(--card2)}
+.sw span i{width:22px;height:22px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.2)}
+.sw input:checked+span{border-color:var(--acc)}
+.sw input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.sty{position:relative}
+.sty input{position:absolute;opacity:0}
+.sty div{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;background:var(--card2)}
+.sty .pv{height:74px;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.sty b{display:block;padding:.55rem .8rem;font-size:.88rem}
+.sty input:checked+div{border-color:var(--acc);box-shadow:0 0 0 2px rgba(124,242,180,.25)}
+.sty input:focus-visible+div{outline:2px solid var(--acc);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.8rem;gap:1rem}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:.85rem 1.5rem;cursor:pointer;background:var(--acc);color:#0f1115}
+.btn.g{background:transparent;color:var(--muted);padding-left:0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.err{color:#ff8b8b;font-size:.88rem;margin-top:.8rem;min-height:1.2em}
+.review{display:grid;gap:1rem}
+.rv{background:var(--card2);border-radius:14px;padding:1rem 1.1rem}
+.rv h3{font-family:"Space Grotesk",sans-serif;font-size:1rem;display:flex;justify-content:space-between;margin-bottom:.5rem}
+.rv h3 button{background:none;border:0;color:var(--acc);font:inherit;font-size:.85rem;cursor:pointer}
+.rv dl{display:grid;grid-template-columns:minmax(120px,35%) 1fr;gap:.3rem 1rem;font-size:.9rem}
+.rv dt{color:var(--muted)}
+.rv dd{overflow-wrap:anywhere;white-space:pre-wrap}
+.consent{display:flex;gap:.7rem;align-items:flex-start;font-size:.9rem;color:var(--muted);margin-top:1.2rem}
+.consent input{margin-top:.3rem;width:18px;height:18px;accent-color:var(--acc);flex-shrink:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ok{text-align:center;padding:2rem 0}
+.ok .big{font-size:3rem}
+.ok h2{font-family:"Space Grotesk",sans-serif;font-size:1.8rem;margin:.5rem 0}
+.ok p{color:var(--muted);max-width:30rem;margin:0 auto 1.2rem}
+.info{font-size:.8rem;color:var(--muted);margin-top:1.5rem;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2rem 1rem}
+footer a{color:var(--muted)}
+@media(max-width:640px){.grid2,.feats{grid-template-columns:1fr}.styles{grid-template-columns:1fr 1fr}.card{padding:1.3rem}.steps span.t{display:none}.rv dl{grid-template-columns:1fr}.rv dt{margin-top:.4rem}}
+@media print{.top,.prog,.nav,footer,.consent,.info,.ok .btn{display:none!important}body{background:#fff;color:#000}.card,.rv{background:#fff;border:0}.rv dt{color:#555}}
+@media(prefers-reduced-motion:reduce){.step.on{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="/">LFBR<span>.</span></a><span class="saved" id="saved" aria-live="polite"></span></header>
+<main class="wrap">
+<section class="intro">
+<h1>Raccontami il tuo <span>nuovo sito</span></h1>
+<p>Bastano 10 minuti. Le risposte mi servono per capire cosa ti serve davvero e prepararti una proposta su misura. Nessuna domanda è obbligatoria, tranne i tuoi contatti alla fine. Puoi fermarti quando vuoi: le risposte restano salvate in questo browser.</p>
+</section>
+
+<div class="prog"><div class="bar"><i id="barfill"></i></div><div class="steps" id="stepnav"></div></div>
+
+<form class="card" id="f" novalidate>
+<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<section class="step" data-t="Attività">
+<h2>La tua attività</h2>
+<p class="sub">Partiamo da chi sei e da chi sono i tuoi clienti.</p>
+<div class="grid2">
+<div class="q"><label class="l" for="nome_attivita">Nome dell'attività</label><input type="text" id="nome_attivita" name="Nome attività" autocomplete="organization"></div>
+<div class="q"><label class="l" for="settore">Settore</label><input type="text" id="settore" name="Settore" placeholder="es. parrucchiere, impianti elettrici…"></div>
+</div>
+<div class="q"><label class="l" for="descr">Cosa fate, in poche righe <small>(come lo spiegheresti a un cliente nuovo)</small></label><textarea id="descr" name="Descrizione attività"></textarea></div>
+<div class="grid2">
+<div class="q"><label class="l" for="zona">Dove lavorate</label><input type="text" id="zona" name="Zona" placeholder="es. Lugo e dintorni"></div>
+<div class="q"><label class="l" for="clienti">Chi sono i vostri clienti tipo</label><input type="text" id="clienti" name="Clienti tipo" placeholder="es. famiglie, aziende, turisti"></div>
+</div>
+<div class="q"><label class="l" for="forza">Cosa vi distingue dalla concorrenza?</label><textarea id="forza" name="Punti di forza" placeholder="es. siamo gli unici in zona a…, rispondiamo in giornata…"></textarea></div>
+</section>
+
+<section class="step" data-t="Obiettivi">
+<h2>A cosa deve servire il sito</h2>
+<p class="sub">Scegli tutto quello che vale per te.</p>
+<div class="q"><span class="l">Obiettivi principali</span>
+<div class="chips" data-name="Obiettivi">
+<label class="chip"><input type="checkbox" value="Farsi trovare su Google"><span>Farmi trovare su Google</span></label>
+<label class="chip"><input type="checkbox" value="Ricevere richieste e preventivi"><span>Ricevere richieste e preventivi</span></label>
+<label class="chip"><input type="checkbox" value="Prenotazioni online"><span>Prenotazioni online</span></label>
+<label class="chip"><input type="checkbox" value="Vendere online"><span>Vendere online</span></label>
+<label class="chip"><input type="checkbox" value="Mostrare i lavori fatti"><span>Mostrare i lavori fatti</span></label>
+<label class="chip"><input type="checkbox" value="Dare informazioni (orari, listino, contatti)"><span>Dare informazioni (orari, listino)</span></label>
+<label class="chip"><input type="checkbox" value="Sembrare più professionali"><span>Sembrare più professionali</span></label>
+<label class="chip"><input type="checkbox" value="Risparmiare tempo al telefono"><span>Risparmiare tempo al telefono</span></label>
+</div></div>
+<div class="q"><label class="l" for="successo">Fra un anno, come capiresti che il sito sta funzionando?</label><textarea id="successo" name="Obiettivo concreto" placeholder="es. 5 richieste di preventivo al mese, meno telefonate per gli orari…"></textarea></div>
+<div class="q"><span class="l">Oggi come vi trovano i clienti?</span>
+<div class="chips" data-name="Canali attuali">
+<label class="chip"><input type="checkbox" value="Passaparola"><span>Passaparola</span></label>
+<label class="chip"><input type="checkbox" value="Google Maps"><span>Google Maps</span></label>
+<label class="chip"><input type="checkbox" value="Facebook"><span>Facebook</span></label>
+<label class="chip"><input type="checkbox" value="Instagram"><span>Instagram</span></label>
+<label class="chip"><input type="checkbox" value="Vecchio sito"><span>Vecchio sito</span></label>
+<label class="chip"><input type="checkbox" value="Volantini o insegna"><span>Volantini o insegna</span></label>
+</div></div>
+</section>
+
+<section class="step" data-t="Pagine">
+<h2>Pagine e contenuti</h2>
+<p class="sub">Quali pagine immagini e cosa hai già pronto.</p>
+<div class="q"><span class="l">Pagine che vorresti</span>
+<div class="chips" data-name="Pagine">
+<label class="chip"><input type="checkbox" value="Home"><span>Home</span></label>
+<label class="chip"><input type="checkbox" value="Chi siamo"><span>Chi siamo</span></label>
+<label class="chip"><input type="checkbox" value="Servizi"><span>Servizi</span></label>
+<label class="chip"><input type="checkbox" value="Listino prezzi"><span>Listino prezzi</span></label>
+<label class="chip"><input type="checkbox" value="Galleria / lavori"><span>Galleria / lavori</span></label>
+<label class="chip"><input type="checkbox" value="Prodotti / catalogo"><span>Prodotti / catalogo</span></label>
+<label class="chip"><input type="checkbox" value="Recensioni"><span>Recensioni</span></label>
+<label class="chip"><input type="checkbox" value="News / blog"><span>News / blog</span></label>
+<label class="chip"><input type="checkbox" value="Domande frequenti"><span>Domande frequenti</span></label>
+<label class="chip"><input type="checkbox" value="Lavora con noi"><span>Lavora con noi</span></label>
+<label class="chip"><input type="checkbox" value="Contatti"><span>Contatti</span></label>
+</div></div>
+<div class="q"><span class="l">Cosa hai già?</span>
+<div class="chips" data-name="Materiale disponibile">
+<label class="chip"><input type="checkbox" value="Logo"><span>Logo</span></label>
+<label class="chip"><input type="checkbox" value="Foto professionali"><span>Foto professionali</span></label>
+<label class="chip"><input type="checkbox" value="Foto fatte col telefono"><span>Foto fatte col telefono</span></label>
+<label class="chip"><input type="checkbox" value="Testi già scritti"><span>Testi già scritti</span></label>
+<label class="chip"><input type="checkbox" value="Listino aggiornato"><span>Listino aggiornato</span></label>
+<label class="chip"><input type="checkbox" value="Niente, partiamo da zero"><span>Niente, partiamo da zero</span></label>
+</div></div>
+<div class="q"><label class="l" for="testi">Chi scrive i testi?</label>
+<select id="testi" name="Testi"><option value="">Scegli…</option><option>Li scrivo io</option><option>Li scriviamo insieme</option><option>Preferisco che li scriva tu</option></select></div>
+<div class="q"><label class="l" for="lingue">Lingue del sito</label>
+<select id="lingue" name="Lingue"><option value="">Scegli…</option><option>Solo italiano</option><option>Italiano e inglese</option><option>Italiano, inglese e altre</option></select></div>
+</section>
+
+<section class="step" data-t="Funzioni">
+<h2>Funzioni</h2>
+<p class="sub">Spunta quelle che ti interessano, anche solo per capirne di più: decidiamo insieme cosa serve davvero.</p>
+<p class="group">Contatti</p>
+<div class="feats" data-name="Funzioni">
+<label class="feat"><input type="checkbox" value="Modulo contatti / preventivo"><div><b>Modulo contatti o preventivo</b><small>Le richieste ti arrivano via email già ordinate</small></div></label>
+<label class="feat"><input type="checkbox" value="Pulsante WhatsApp"><div><b>Pulsante WhatsApp</b><small>I clienti ti scrivono con un tocco dal telefono</small></div></label>
+<label class="feat"><input type="checkbox" value="Mappa e indicazioni"><div><b>Mappa e indicazioni</b><small>Come arrivare, orari e parcheggio</small></div></label>
+<label class="feat"><input type="checkbox" value="Recensioni Google"><div><b>Recensioni Google</b><small>Mostrare le recensioni che hai già</small></div></label>
+</div>
+<p class="group">Prenotazioni e vendita</p>
+<div class="feats" data-name="Funzioni">
+<label class="feat"><input type="checkbox" value="Prenotazioni online"><div><b>Prenotazioni online</b><small>Il cliente sceglie giorno e ora, tu confermi</small></div></label>
+<label class="feat"><input type="checkbox" value="Gestionale appuntamenti"><div><b>Gestionale appuntamenti</b><small>Agenda, clienti e promemoria in un unico posto</small></div></label>
+<label class="feat"><input type="checkbox" value="Catalogo prodotti"><div><b>Catalogo prodotti</b><small>Prodotti con foto e prezzi, senza pagamento online</small></div></label>
+<label class="feat"><input type="checkbox" value="Negozio online"><div><b>Negozio online</b><small>Carrello e pagamento con carta</small></div></label>
+<label class="feat"><input type="checkbox" value="Buoni regalo"><div><b>Buoni regalo</b><small>Da acquistare o richiedere online</small></div></label>
+<label class="feat"><input type="checkbox" value="Listino aggiornabile da me"><div><b>Listino che aggiorni da solo</b><small>Cambi prezzi e orari senza chiamarmi</small></div></label>
+</div>
+<p class="group">Altro</p>
+<div class="feats" data-name="Funzioni">
+<label class="feat"><input type="checkbox" value="Area riservata clienti"><div><b>Area riservata</b><small>Documenti o servizi solo per i tuoi clienti</small></div></label>
+<label class="feat"><input type="checkbox" value="Newsletter"><div><b>Newsletter</b><small>Raccogliere email per offerte e novità</small></div></label>
+<label class="feat"><input type="checkbox" value="Calendario eventi"><div><b>Calendario eventi</b><small>Corsi, serate, promozioni con date</small></div></label>
+<label class="feat"><input type="checkbox" value="Collegamento ai social"><div><b>Collegamento ai social</b><small>Link a Instagram e Facebook</small></div></label>
+</div>
+<div class="q" style="margin-top:1.4rem"><label class="l" for="altre">Altre idee o funzioni che hai in mente</label><textarea id="altre" name="Altre funzioni" placeholder="Anche se ti sembrano strane: scrivile"></textarea></div>
+</section>
+
+<section class="step" data-t="Stile">
+<h2>Stile e gusti</h2>
+<p class="sub">Non serve essere esperti: dimmi cosa ti piace e cosa no.</p>
+<div class="q"><span class="l">Che stile ti rappresenta?</span>
+<div class="styles" data-name="Stile">
+<label class="sty"><input type="checkbox" value="Moderno e pulito"><div><div class="pv" style="background:#fff;color:#111;font-family:Inter">Aa</div><b>Moderno e pulito</b></div></label>
+<label class="sty"><input type="checkbox" value="Elegante"><div><div class="pv" style="background:#f3ede4;color:#2b2420;font-family:'Cormorant Garamond';font-size:1.5rem">Aa</div><b>Elegante</b></div></label>
+<label class="sty"><input type="checkbox" value="Caldo e accogliente"><div><div class="pv" style="background:#f6e2c8;color:#7a3e12;font-family:Fraunces">Aa</div><b>Caldo e accogliente</b></div></label>
+<label class="sty"><input type="checkbox" value="Deciso e tecnico"><div><div class="pv" style="background:#0b1220;color:#ffd400;font-family:Archivo;font-weight:800">Aa</div><b>Deciso e tecnico</b></div></label>
+<label class="sty"><input type="checkbox" value="Colorato e allegro"><div><div class="pv" style="background:linear-gradient(135deg,#ff6b9a,#ffc145);color:#fff;font-family:'Plus Jakarta Sans';font-weight:800">Aa</div><b>Colorato e allegro</b></div></label>
+<label class="sty"><input type="checkbox" value="Naturale"><div><div class="pv" style="background:#e4ecdf;color:#2f4a2c;font-family:'Young Serif'">Aa</div><b>Naturale</b></div></label>
+</div></div>
+<div class="q"><span class="l">Colori preferiti</span>
+<div class="swatches" data-name="Colori">
+<label class="sw"><input type="checkbox" value="Blu"><span><i style="background:#2563eb"></i>Blu</span></label>
+<label class="sw"><input type="checkbox" value="Verde"><span><i style="background:#16a34a"></i>Verde</span></label>
+<label class="sw"><input type="checkbox" value="Rosso"><span><i style="background:#dc2626"></i>Rosso</span></label>
+<label class="sw"><input type="checkbox" value="Arancione"><span><i style="background:#f97316"></i>Arancione</span></label>
+<label class="sw"><input type="checkbox" value="Giallo"><span><i style="background:#facc15"></i>Giallo</span></label>
+<label class="sw"><input type="checkbox" value="Rosa"><span><i style="background:#ec4899"></i>Rosa</span></label>
+<label class="sw"><input type="checkbox" value="Viola"><span><i style="background:#8b5cf6"></i>Viola</span></label>
+<label class="sw"><input type="checkbox" value="Nero"><span><i style="background:#111"></i>Nero</span></label>
+<label class="sw"><input type="checkbox" value="Bianco"><span><i style="background:#fff"></i>Bianco</span></label>
+<label class="sw"><input type="checkbox" value="Beige / naturali"><span><i style="background:#d6c3a5"></i>Beige</span></label>
+<label class="sw"><input type="checkbox" value="Quelli del mio logo"><span><i style="background:conic-gradient(#2563eb,#16a34a,#facc15,#dc2626,#2563eb)"></i>Quelli del logo</span></label>
+</div></div>
+<div class="q"><label class="l" for="piace">Siti che ti piacciono <small>(anche di altri settori) e cosa ti piace</small></label><textarea id="piace" name="Siti che piacciono" placeholder="es. www.esempio.it — mi piacciono le foto grandi"></textarea></div>
+<div class="q"><label class="l" for="nonpiace">Cosa NON vuoi assolutamente</label><textarea id="nonpiace" name="Da evitare" placeholder="es. troppo testo, colori scuri, musica…"></textarea></div>
+</section>
+
+<section class="step" data-t="Tecnico">
+<h2>Situazione attuale</h2>
+<p class="sub">Qualche domanda pratica. Se non sai rispondere scegli «Non so»: lo verifichiamo insieme.</p>
+<div class="grid2">
+<div class="q"><label class="l" for="sito">Avete già un sito?</label><select id="sito" name="Sito attuale"><option value="">Scegli…</option><option>No</option><option>Sì, da rifare</option><option>Sì, da migliorare</option><option>Non so</option></select></div>
+<div class="q"><label class="l" for="url">Se sì, indirizzo</label><input type="text" id="url" name="Indirizzo sito attuale" placeholder="www.…" inputmode="url"></div>
+<div class="q"><label class="l" for="dominio">Avete già un dominio (www…)?</label><select id="dominio" name="Dominio"><option value="">Scegli…</option><option>Sì</option><option>No</option><option>Non so</option></select></div>
+<div class="q"><label class="l" for="mail">Email con il vostro dominio?</label><select id="mail" name="Email aziendale"><option value="">Scegli…</option><option>Sì, la usiamo</option><option>No, usiamo Gmail o simili</option><option>Non so</option></select></div>
+<div class="q"><label class="l" for="gmb">Scheda su Google Maps?</label><select id="gmb" name="Scheda Google"><option value="">Scegli…</option><option>Sì, la gestiamo noi</option><option>C'è ma non la gestiamo</option><option>No</option><option>Non so</option></select></div>
+<div class="q"><label class="l" for="agg">Chi aggiornerà il sito?</label><select id="agg" name="Aggiornamenti"><option value="">Scegli…</option><option>Io, se è semplice</option><option>Preferisco che lo faccia tu</option><option>Quasi mai da aggiornare</option></select></div>
+</div>
+</section>
+
+<section class="step" data-t="Tempi">
+<h2>Tempi e budget</h2>
+<p class="sub">Servono solo a proporti la soluzione giusta: non è un impegno.</p>
+<div class="grid2">
+<div class="q"><label class="l" for="quando">Quando vorresti il sito online?</label><select id="quando" name="Tempi"><option value="">Scegli…</option><option>Prima possibile</option><option>Entro 1 mese</option><option>Entro 3 mesi</option><option>Non ho fretta</option></select></div>
+<div class="q"><label class="l" for="scad">C'è una data importante?</label><input type="text" id="scad" name="Data importante" placeholder="es. inaugurazione il 15 marzo"></div>
+</div>
+<div class="q"><span class="l">Budget indicativo</span>
+<div class="chips" data-name="Budget" data-single>
+<label class="chip"><input type="radio" name="budget_r" value="Fino a 500 €"><span>Fino a 500 €</span></label>
+<label class="chip"><input type="radio" name="budget_r" value="500 – 1.000 €"><span>500 – 1.000 €</span></label>
+<label class="chip"><input type="radio" name="budget_r" value="1.000 – 2.000 €"><span>1.000 – 2.000 €</span></label>
+<label class="chip"><input type="radio" name="budget_r" value="Oltre 2.000 €"><span>Oltre 2.000 €</span></label>
+<label class="chip"><input type="radio" name="budget_r" value="Non so, consigliami tu"><span>Non so, consigliami tu</span></label>
+</div></div>
+<div class="q"><span class="l">Ti interessa un'assistenza continuativa dopo la consegna?</span>
+<div class="chips" data-name="Assistenza" data-single>
+<label class="chip"><input type="radio" name="assist_r" value="Sì, aggiornamenti e assistenza"><span>Sì</span></label>
+<label class="chip"><input type="radio" name="assist_r" value="Solo su richiesta"><span>Solo su richiesta</span></label>
+<label class="chip"><input type="radio" name="assist_r" value="Da valutare"><span>Da valutare</span></label>
+</div></div>
+</section>
+
+<section class="step" data-t="Contatti">
+<h2>I tuoi contatti</h2>
+<p class="sub">Così ti mando la proposta e fissiamo una chiacchierata.</p>
+<div class="grid2">
+<div class="q"><label class="l" for="ref">Nome e cognome *</label><input type="text" id="ref" name="Referente" autocomplete="name" required></div>
+<div class="q"><label class="l" for="em">Email *</label><input type="email" id="em" name="email" autocomplete="email" required></div>
+<div class="q"><label class="l" for="tel">Telefono</label><input type="tel" id="tel" name="Telefono" autocomplete="tel"></div>
+<div class="q"><label class="l" for="pref">Come preferisci essere ricontattato?</label><select id="pref" name="Preferenza contatto"><option>Telefono</option><option>WhatsApp</option><option>Email</option></select></div>
+</div>
+<div class="q"><label class="l" for="note">Altro da aggiungere</label><textarea id="note" name="Note finali"></textarea></div>
+</section>
+
+<section class="step" data-t="Riepilogo">
+<h2>Riepilogo</h2>
+<p class="sub">Controlla le risposte. Puoi correggere ogni sezione prima di inviare.</p>
+<div class="review" id="review"></div>
+<label class="consent"><input type="checkbox" id="cons"> <span>Ho letto l'<a href="/privacy.html" target="_blank">informativa privacy</a> e acconsento all'uso di questi dati per ricevere la proposta e essere ricontattato.</span></label>
+</section>
+
+<div class="nav"><button type="button" class="btn g" id="prev">← Indietro</button><button type="button" class="btn" id="next">Avanti →</button></div>
+<p class="err" id="err" role="alert"></p>
+</form>
+
+<div class="card ok" id="ok" hidden>
+<div class="big">🎉</div>
+<h2>Grazie, ricevuto!</h2>
+<p>Leggo le risposte con calma e ti ricontatto nei prossimi giorni con una proposta. Se vuoi tenerne una copia, puoi stamparla o salvarla in PDF.</p>
+<button class="btn" type="button" onclick="window.print()">Stampa o salva in PDF</button>
+</div>
+<p class="info">Le risposte vengono inviate alla casella info@lfbr.it tramite il servizio FormSubmit e usate solo per preparare la proposta. Dettagli nell'<a href="/privacy.html">informativa privacy</a>.</p>
+</main>
+<footer>© 2026 LFBR · <a href="mailto:info@lfbr.it">info@lfbr.it</a> · <a href="/privacy.html">Privacy</a></footer>
+
+<script>
+(function(){
+const ENDPOINT='https://formsubmit.co/ajax/31a9a4947f2064f3985dba75da872a5e';
+const KEY='lfbr_questionario';
+const f=document.getElementById('f'),steps=[...f.querySelectorAll('.step')],nav=document.getElementById('stepnav'),fill=document.getElementById('barfill');
+const prev=document.getElementById('prev'),next=document.getElementById('next'),err=document.getElementById('err'),saved=document.getElementById('saved');
+const started=Date.now();let cur=0,maxSeen=0,touched=false;
+steps.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span class="n">${i+1}</span> <span class="t">${s.dataset.t}</span>`;b.onclick=()=>{if(i<=maxSeen)go(i)};nav.appendChild(b)});
+// raccolta dati
+function collect(){
+ const d={};
+ f.querySelectorAll('[data-name],input[type=text],input[type=email],input[type=tel],textarea,select').forEach(el=>{
+  if(el.dataset.name){const v=[...el.querySelectorAll('input:checked')].map(i=>i.value);if(v.length){const k=el.dataset.name;d[k]=(d[k]?d[k]+', ':'')+v.join(', ')}return}
+  if(el.closest('[data-name]')||!el.name||el.name==='_honey')return;if(el.value.trim())d[el.name]=el.value.trim()});
+ return d}
+function save(){try{const st={};f.querySelectorAll('input,textarea,select').forEach((el,i)=>{if(el.name==='_honey')return;st[i]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value});localStorage.setItem(KEY,JSON.stringify({st,cur:maxSeen}));saved.textContent='Risposte salvate ✓'}catch(_){}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return;const els=f.querySelectorAll('input,textarea,select');Object.entries(o.st).forEach(([i,v])=>{const el=els[i];if(!el)return;if(el.type==='checkbox'||el.type==='radio')el.checked=v;else el.value=v});maxSeen=Math.min(o.cur||0,steps.length-2);saved.textContent='Risposte recuperate ✓'}catch(_){}}
+let t;f.addEventListener('input',()=>{touched=true;clearTimeout(t);t=setTimeout(save,400)});f.addEventListener('change',()=>{touched=true;save()});
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function review(){
+ const box=document.getElementById('review');box.innerHTML='';
+ steps.slice(0,-1).forEach((s,i)=>{
+  const keys=new Set();s.querySelectorAll('[name]').forEach(e=>keys.add(e.name));s.querySelectorAll('[data-name]').forEach(g=>keys.add(g.dataset.name));
+  const d=collect();const rows=[...keys].filter(k=>d[k]&&k!=='_honey'&&!k.endsWith('_r')).map(k=>`<dt>${esc(k==='email'?'Email':k)}</dt><dd>${esc(d[k])}</dd>`).join('');
+  const div=document.createElement('div');div.className='rv';div.innerHTML=`<h3>${esc(s.dataset.t)} <button type="button" data-go="${i}">Modifica</button></h3>${rows?`<dl>${rows}</dl>`:'<p style="color:var(--muted);font-size:.9rem">Nessuna risposta</p>'}`;box.appendChild(div)});
+ box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go))}
+function go(i){
+ cur=i;maxSeen=Math.max(maxSeen,i);err.textContent='';
+ steps.forEach((s,j)=>s.classList.toggle('on',j===i));
+ [...nav.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.disabled=j>maxSeen});
+ fill.style.width=(i/(steps.length-1)*100)+'%';
+ prev.style.visibility=i===0?'hidden':'visible';
+ next.textContent=i===steps.length-1?'Invia le risposte':(i===steps.length-2?'Vai al riepilogo →':'Avanti →');
+ if(i===steps.length-1)review();
+ document.querySelector('.prog').scrollIntoView({behavior:'smooth',block:'start'});save()}
+prev.onclick=()=>go(Math.max(0,cur-1));
+next.onclick=async()=>{
+ if(cur===steps.length-2){const r=f.querySelector('#ref'),e=f.querySelector('#em');
+  if(!r.value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.value.trim())){err.textContent='Inserisci nome e un indirizzo email valido per ricevere la proposta.';(r.value.trim()?e:r).focus();return}}
+ if(cur<steps.length-1){go(cur+1);return}
+ if(!document.getElementById('cons').checked){err.textContent='Per inviare serve il consenso privacy.';return}
+ if(f._honey.value||Date.now()-started<20000&&!touched){err.textContent='Qualcosa non torna: riprova tra qualche secondo.';return}
+ const d=collect();
+ const body=Object.assign({_subject:'Nuovo questionario sito: '+(d['Nome attività']||d['Referente']),_template:'table',_captcha:'false'},d);
+ next.disabled=true;next.textContent='Invio in corso…';err.textContent='';
+ try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw 0;
+  try{localStorage.removeItem(KEY)}catch(_){}
+  // la stampa mostra il riepilogo
+  f.querySelectorAll('.step').forEach(s=>s.classList.remove('on'));steps[steps.length-1].classList.add('on');
+  document.getElementById('ok').hidden=false;document.querySelector('.prog').style.display='none';f.querySelector('.nav').style.display='none';
+  f.querySelector('.consent').style.display='none';steps[steps.length-1].querySelector('.sub').textContent='Copia delle risposte inviate';
+  f.querySelectorAll('.rv h3 button').forEach(b=>b.remove());document.getElementById('ok').scrollIntoView({behavior:'smooth'});
+ }catch(_){next.disabled=false;next.textContent='Invia le risposte';err.innerHTML='Invio non riuscito. Riprova, oppure scrivimi a <a href="mailto:info@lfbr.it">info@lfbr.it</a>: le risposte restano salvate.'}};
+load();go(maxSeen);
+})();
+</script>
+</body>
+</html>

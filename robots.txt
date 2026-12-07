@@ -11,5 +11,6 @@ Disallow: /negozio/
 Disallow: /associazione/
 Disallow: /ciclismo/
 Disallow: /elettricista/
+Disallow: /richiesta/
 Disallow: /area-clienti/
 Sitemap: https://lfbr.it/sitemap.xml
