@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LFBR Impianti — Impianti elettrici, fotovoltaico e pronto intervento</title>
+<meta name="description" content="Impianti elettrici civili e industriali, fotovoltaico, colonnine di ricarica e domotica. Sopralluogo gratuito e pronto intervento.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--ink:#0b1220;--ink2:#131c30;--y:#ffd400;--c:#36c5f0;--bg:#f4f6fa;--card:#fff;--muted:#5d6779;--line:#e1e6ef}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.08;letter-spacing:-.02em}
+.demo{background:#000;color:#c9d1de;text-align:center;font-size:.8rem;padding:.4rem 1rem}
+.demo a{color:var(--y)}
+.wrap{max-width:1150px;margin:auto;padding:0 1.25rem}
+.sos{background:var(--y);color:var(--ink);font-weight:700;font-size:.9rem}
+.sos .wrap{display:flex;justify-content:space-between;align-items:center;padding:.45rem 1.25rem;gap:1rem}
+.sos a{text-decoration:none}
+.sos .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d21f1f;margin-right:.45rem;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.nav{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.97);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.25rem;position:relative}
+.logo{display:flex;align-items:center;gap:.5rem;text-decoration:none;font-family:"Archivo",sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+.logo .bolt{width:34px;height:34px;border-radius:9px;background:var(--y);display:grid;place-items:center}
+.logo span{color:var(--y)}
+.nav ul{display:flex;gap:1.6rem;list-style:none;align-items:center}
+.nav ul a{text-decoration:none;font-weight:600;font-size:.95rem;color:#d7deea}
+.nav ul a:hover{color:#fff}
+.nav ul a.cta{background:var(--y);color:var(--ink);padding:.55rem 1.1rem;border-radius:8px}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+.hero{background:radial-gradient(900px 500px at 85% 10%,rgba(54,197,240,.18),transparent 60%),var(--ink);color:#fff;padding:5rem 0 5.5rem;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.3rem .9rem;font-size:.85rem;color:#c9d1de}
+.pill b{color:var(--y)}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;margin:1.1rem 0 1.2rem}
+.hero h1 em{font-style:normal;color:var(--y)}
+.hero p{color:#b8c2d3;font-size:1.12rem;max-width:33rem;margin-bottom:2rem}
+.btn{display:inline-block;background:var(--y);color:var(--ink);text-decoration:none;font-weight:700;padding:.9rem 1.5rem;border-radius:10px;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn.o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);margin-left:.6rem}
+.btn.d{background:var(--ink);color:#fff}
+.trust{display:flex;gap:1.8rem;margin-top:2.4rem;flex-wrap:wrap}
+.trust div b{display:block;font-family:"Archivo",sans-serif;font-size:1.8rem;color:#fff}
+.trust div span{font-size:.82rem;color:#8f9bb0}
+/* pannello quadro elettrico */
+.panel{background:var(--ink2);border:1px solid #24304a;border-radius:20px;padding:1.4rem;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.panel .t{display:flex;justify-content:space-between;align-items:center;color:#8f9bb0;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem}
+.panel .t i{font-style:normal;color:#3fd07a}
+.breakers{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.br{background:#0d1526;border:1px solid #24304a;border-radius:10px;padding:.7rem .5rem;text-align:center;cursor:pointer;color:#c9d1de;font:inherit;font-size:.72rem}
+.br .sw{width:22px;height:38px;margin:0 auto .45rem;border-radius:5px;background:#1d2a44;position:relative}
+.br .sw::after{content:"";position:absolute;left:3px;right:3px;height:15px;border-radius:3px;background:#3fd07a;top:3px;transition:.2s}
+.br.off .sw::after{top:20px;background:#d24b4b}
+.br:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.panel .msg{margin-top:1rem;font-size:.88rem;color:#b8c2d3;background:#0d1526;border-radius:10px;padding:.75rem .9rem;min-height:3.2rem}
+.panel .msg b{color:var(--y)}
+section{padding:5.5rem 0}
+.kick{color:#b08900;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.12em}
+h2{font-size:clamp(2rem,4vw,2.9rem);font-weight:800;margin:.4rem 0 .8rem}
+.lead{color:var(--muted);max-width:40rem;margin-bottom:2.6rem;font-size:1.05rem}
+.serv{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.5rem;transition:transform .2s,box-shadow .2s}
+.sv:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(11,18,32,.4)}
+.sv .ic{width:46px;height:46px;border-radius:12px;background:#fff6c2;display:grid;place-items:center;margin-bottom:1rem}
+.sv .ic svg{width:24px;height:24px}
+.sv h3{font-size:1.2rem;margin-bottom:.4rem}
+.sv p{color:var(--muted);font-size:.95rem}
+.sv ul{list-style:none;margin-top:.8rem;display:grid;gap:.25rem;font-size:.88rem}
+.sv li::before{content:"✓ ";color:#b08900;font-weight:700}
+/* metodo */
+.dark{background:var(--ink);color:#fff}
+.dark .lead{color:#b8c2d3}
+.dark .kick{color:var(--y)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:s}
+.st{border:1px solid #24304a;border-radius:16px;padding:1.4rem;background:var(--ink2);position:relative}
+.st::before{counter-increment:s;content:"0" counter(s);font-family:"Archivo",sans-serif;font-weight:800;font-size:2.2rem;color:var(--y);display:block;margin-bottom:.6rem}
+.st h3{font-size:1.15rem;margin-bottom:.4rem}
+.st p{color:#b8c2d3;font-size:.93rem}
+.dico{margin-top:2rem;display:flex;gap:1rem;align-items:center;background:rgba(255,212,0,.08);border:1px solid rgba(255,212,0,.3);border-radius:14px;padding:1rem 1.2rem;color:#e7ecf4;font-size:.95rem}
+.dico b{color:var(--y)}
+/* lavori */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.filters button{font:inherit;font-size:.9rem;font-weight:600;border:1px solid var(--line);background:var(--card);padding:.45rem 1rem;border-radius:999px;cursor:pointer;color:var(--ink)}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.wk .img{height:170px;position:relative;overflow:hidden}
+.wk .img svg{position:absolute;inset:0;width:100%;height:100%}
+.wk .b{padding:1.1rem 1.2rem}
+.wk .tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#b08900}
+.wk h3{font-size:1.08rem;margin:.25rem 0 .3rem}
+.wk p{color:var(--muted);font-size:.9rem}
+.wk .kpi{display:flex;gap:1rem;margin-top:.7rem;font-size:.82rem;color:var(--muted)}
+.wk .kpi b{color:var(--ink)}
+/* preventivo */
+.quote{display:grid;grid-template-columns:.85fr 1.15fr;gap:3rem;align-items:start}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.8rem}
+.prog{display:flex;gap:.4rem;margin-bottom:1.4rem}
+.prog i{flex:1;height:5px;border-radius:5px;background:var(--line)}
+.prog i.on{background:var(--y)}
+.qstep{display:none}.qstep.on{display:block}
+.qstep h3{font-size:1.25rem;margin-bottom:1rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.opt{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:.85rem .9rem;cursor:pointer;font-weight:600;color:var(--ink);font-size:.93rem}
+.opt small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+.opt.on{border-color:var(--ink);background:#fff6c2}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.fields>*{min-width:0}
+label{display:grid;gap:.3rem;font-size:.85rem;font-weight:600;color:var(--muted)}
+input,select,textarea{font:inherit;padding:.75rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.full{grid-column:1/-1}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:500}
+.check input{width:auto;margin-top:.25rem}
+.qnav{display:flex;justify-content:space-between;margin-top:1.4rem;gap:.6rem}
+.qnav .back{background:none;border:0;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.done{display:none;text-align:center;padding:1rem 0}
+.done .big{font-size:2.6rem}
+.done h3{font-size:1.4rem;margin:.5rem 0}
+.done p{color:var(--muted)}
+.sum{background:var(--bg);border-radius:12px;padding:1rem;margin:1rem 0;text-align:left;font-size:.9rem}
+.sum div{display:flex;justify-content:space-between;gap:1rem;padding:.2rem 0}
+.sum span{color:var(--muted)}
+.why{list-style:none;display:grid;gap:1rem;margin-top:1.4rem}
+.why li{display:flex;gap:.8rem}
+.why li b{display:block}
+.why li span{color:var(--muted);font-size:.93rem}
+.why .n{flex-shrink:0;width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--y);display:grid;place-items:center;font-weight:800}
+/* zone + faq */
+.zone{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.zone span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.35rem .85rem;font-size:.9rem}
+.faq{display:grid;gap:.7rem;margin-top:1rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::after{content:"+";font-size:1.3rem;line-height:1;color:#b08900}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:.6rem;font-size:.95rem}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+/* contatti */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.cc{background:var(--ink2);border:1px solid #24304a;border-radius:16px;padding:1.4rem;color:#fff}
+.cc span{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:#8f9bb0}
+.cc b{display:block;font-family:"Archivo",sans-serif;font-size:1.25rem;margin:.3rem 0;overflow-wrap:anywhere}
+.cc p{color:#b8c2d3;font-size:.9rem}
+footer{background:#070c16;color:#8f9bb0;font-size:.86rem;padding:2.2rem 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer a{color:var(--y)}
+.wa{position:fixed;right:1.1rem;bottom:1.1rem;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+.wa svg{width:30px;height:30px}
+@media(max-width:980px){.serv,.works{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr}}
+@media(max-width:860px){
+.nav ul{display:none;position:absolute;top:100%;left:1.25rem;right:1.25rem;background:var(--ink);border:1px solid #24304a;border-radius:12px;flex-direction:column;padding:1rem;gap:.9rem;text-align:center}
+.nav ul.open{display:flex}
+.burger{display:block}
+.hero .wrap,.quote,.twocol{grid-template-columns:1fr}
+.btn.o{margin:.7rem 0 0}
+.sos .hide{display:none}
+}
+@media(max-width:600px){.serv,.works,.steps{grid-template-columns:1fr}.opts,.fields{grid-template-columns:1fr}.breakers{grid-template-columns:repeat(4,1fr);gap:.4rem}.hero{padding:3.5rem 0 4rem}}
+@media(prefers-reduced-motion:reduce){.sos .dot{animation:none}.sv{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Sito dimostrativo realizzato da <a href="/">LFBR</a> — azienda, lavori e dati di fantasia</div>
+<div class="sos"><div class="wrap"><span><span class="dot"></span>Pronto intervento guasti <span class="hide">· anche sabato e festivi</span></span><a href="tel:+390000000000">📞 000 000 0000</a></div></div>
+
+<nav class="nav">
+<div class="wrap">
+<a class="logo" href="#"><span class="bolt"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#0b1220"/></svg></span>LFBR <span>Impianti</span></a>
+<button class="burger" aria-label="Apri menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">☰</button>
+<ul>
+<li><a href="#servizi">Servizi</a></li>
+<li><a href="#metodo">Come lavoriamo</a></li>
+<li><a href="#lavori">Lavori</a></li>
+<li><a href="#faq">Domande</a></li>
+<li><a href="#contatti">Contatti</a></li>
+<li><a class="cta" href="#preventivo">Preventivo gratuito</a></li>
+</ul>
+</div>
+</nav>
+
+<header class="hero">
+<div class="wrap">
+<div>
+<span class="pill"><b>⚡</b> Impiantisti elettrici dal 1998</span>
+<h1>Impianti elettrici sicuri, <em>dal quadro al tetto</em>.</h1>
+<p>Nuovi impianti e rifacimenti per case e aziende, fotovoltaico con accumulo, colonnine di ricarica e domotica. Sopralluogo gratuito e un solo referente dall'inizio alla fine.</p>
+<a class="btn" href="#preventivo">Richiedi un preventivo</a><a class="btn o" href="#servizi">Scopri i servizi</a>
+<div class="trust">
+<div><b>1.200+</b><span>impianti realizzati</span></div>
+<div><b>24 h</b><span>risposta ai preventivi</span></div>
+<div><b>4,9 ★</b><span>valutazione clienti</span></div>
+</div>
+</div>
+<aside class="panel" aria-label="Quadro elettrico interattivo">
+<div class="t">Il tuo quadro elettrico <i id="stat">● tutto acceso</i></div>
+<div class="breakers" id="breakers"></div>
+<p class="msg" id="msg" aria-live="polite">Prova ad abbassare un interruttore: ti diciamo cosa può significare e come interveniamo.</p>
+</aside>
+</div>
+</header>
+
+<main>
+<section id="servizi">
+<div class="wrap">
+<span class="kick">Servizi</span>
+<h2>Tutto quello che riguarda la corrente</h2>
+<p class="lead">Lavoriamo su case, condomini, negozi e capannoni. Ogni impianto viene consegnato collaudato e con la documentazione prevista dalla legge.</p>
+<div class="serv">
+<div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg></div><h3>Impianti civili</h3><p>Nuove costruzioni e rifacimenti completi di appartamenti e case.</p><ul><li>Quadri e salvavita</li><li>Prese, punti luce, citofoni</li><li>Messa a norma</li></ul></div>
+<div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="2"><path d="M3 21V9l6 4V9l6 4V5h6v16z"/></svg></div><h3>Impianti industriali</h3><p>Capannoni, laboratori e negozi, con forza motrice e illuminazione.</p><ul><li>Quadri di distribuzione</li><li>Illuminazione LED</li><li>Manutenzione programmata</li></ul></div>
+<div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="2"><rect x="3" y="10" width="18" height="9" rx="1"/><path d="M3 14h18M9 10v9M15 10v9M12 2v3M5 5l2 2M19 5l-2 2"/></svg></div><h3>Fotovoltaico</h3><p>Impianti sul tetto con batterie di accumulo, dal progetto al collegamento.</p><ul><li>Sopralluogo e progetto</li><li>Pratiche di connessione</li><li>Monitoraggio da app</li></ul></div>
+<div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="2"><rect x="5" y="3" width="10" height="18" rx="2"/><path d="M15 8h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2M9 8l-2 4h4l-2 4"/></svg></div><h3>Ricarica auto</h3><p>Wallbox per box e posti auto, anche in condominio.</p><ul><li>Verifica della potenza</li><li>Installazione a regola d'arte</li><li>Gestione dei carichi</li></ul></div>
+<div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg></div><h3>Domotica</h3><p>Luci, tapparelle e clima comandati dal telefono o con la voce.</p><ul><li>Scenari e orari</li><li>Controllo consumi</li><li>Anche su impianti esistenti</li></ul></div>
+<div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2M17 3h4v4"/></svg></div><h3>Pronto intervento</h3><p>Guasti, blackout e salvavita che saltano: arriviamo in giornata.</p><ul><li>Ricerca guasti</li><li>Anche sabato e festivi</li><li>Prezzi chiari prima di partire</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="dark" id="metodo">
+<div class="wrap">
+<span class="kick">Come lavoriamo</span>
+<h2>Niente sorprese, dall'inizio alla fine</h2>
+<p class="lead">Quattro passaggi semplici, con un solo referente che ti segue e risponde al telefono.</p>
+<div class="steps">
+<div class="st"><h3>Sopralluogo gratuito</h3><p>Veniamo a vedere l'impianto, ascoltiamo cosa ti serve e prendiamo le misure.</p></div>
+<div class="st"><h3>Preventivo chiaro</h3><p>Voce per voce, con materiali e tempi. Entro 24 ore dal sopralluogo.</p></div>
+<div class="st"><h3>Lavoro pulito</h3><p>Proteggiamo pavimenti e mobili e a fine giornata lasciamo tutto in ordine.</p></div>
+<div class="st"><h3>Collaudo e documenti</h3><p>Prove strumentali, spiegazione dell'impianto e consegna dei documenti.</p></div>
+</div>
+<div class="dico">📄<span>A fine lavori rilasciamo la <b>dichiarazione di conformità</b> prevista dal DM 37/2008: serve per l'agibilità, per vendere o affittare casa e per eventuali detrazioni.</span></div>
+</div>
+</section>
+
+<section id="lavori">
+<div class="wrap">
+<span class="kick">Lavori realizzati</span>
+<h2>Alcuni lavori recenti</h2>
+<p class="lead">Una selezione degli ultimi cantieri. Filtra per tipo di intervento.</p>
+<div class="filters" role="group" aria-label="Filtra lavori">
+<button class="on" data-f="tutti">Tutti</button><button data-f="casa">Casa</button><button data-f="fotovoltaico">Fotovoltaico</button><button data-f="aziende">Aziende</button><button data-f="ricarica">Ricarica</button>
+</div>
+<div class="works" id="works"></div>
+</div>
+</section>
+
+<section id="preventivo" style="padding-top:1rem">
+<div class="wrap quote">
+<div>
+<span class="kick">Preventivo gratuito</span>
+<h2>Raccontaci il lavoro, ti richiamiamo noi</h2>
+<p class="lead" style="margin-bottom:0">Tre domande veloci, meno di un minuto. Ti ricontattiamo entro 24 ore lavorative per fissare il sopralluogo.</p>
+<ul class="why">
+<li><span class="n">1</span><div><b>Sopralluogo senza impegno</b><span>Il preventivo è gratuito anche se poi decidi di non procedere.</span></div></li>
+<li><span class="n">2</span><div><b>Prezzo bloccato</b><span>Quello che firmi è quello che paghi, salvo modifiche che chiedi tu.</span></div></li>
+<li><span class="n">3</span><div><b>Garanzia sul lavoro</b><span>Se qualcosa non va, torniamo noi senza discutere.</span></div></li>
+</ul>
+</div>
+<div class="qbox">
+<div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+<form id="qform" novalidate>
+<div class="qstep on" data-s="0">
+<h3>Di cosa hai bisogno?</h3>
+<div class="opts" data-name="lavoro">
+<button type="button" class="opt">Nuovo impianto<small>casa o ristrutturazione</small></button>
+<button type="button" class="opt">Messa a norma<small>impianto vecchio</small></button>
+<button type="button" class="opt">Fotovoltaico<small>con o senza batterie</small></button>
+<button type="button" class="opt">Ricarica auto<small>wallbox</small></button>
+<button type="button" class="opt">Domotica<small>casa smart</small></button>
+<button type="button" class="opt">Guasto<small>intervento rapido</small></button>
+</div>
+</div>
+<div class="qstep" data-s="1">
+<h3>Dove si trova l'immobile?</h3>
+<div class="opts" data-name="immobile" style="margin-bottom:1rem">
+<button type="button" class="opt">Appartamento</button>
+<button type="button" class="opt">Casa indipendente</button>
+<button type="button" class="opt">Negozio o ufficio</button>
+<button type="button" class="opt">Capannone</button>
+</div>
+<div class="fields">
+<label>Comune<input name="comune" autocomplete="address-level2" placeholder="es. Lugo"></label>
+<label>Quando vorresti iniziare?<select name="quando"><option>Appena possibile</option><option>Entro 3 mesi</option><option>Più avanti, sto valutando</option></select></label>
+</div>
+</div>
+<div class="qstep" data-s="2">
+<h3>Come ti ricontattiamo?</h3>
+<div class="fields">
+<label>Nome e cognome<input name="nome" autocomplete="name" required></label>
+<label>Telefono<input name="tel" type="tel" autocomplete="tel" required></label>
+<label class="full">Email (facoltativa)<input name="email" type="email" autocomplete="email"></label>
+<label class="full">Note<textarea name="note" rows="3" placeholder="Metri quadri, anni dell'impianto, foto da mandare su WhatsApp…"></textarea></label>
+<label class="check full"><input type="checkbox" name="ok" required> Ho letto l'informativa privacy e acconsento a essere ricontattato.</label>
+</div>
+</div>
+<div class="qnav"><button type="button" class="back" id="back" hidden>← Indietro</button><span></span><button type="button" class="btn d" id="next" disabled>Avanti →</button></div>
+</form>
+<div class="done" id="done" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section style="padding-top:1rem" id="faq">
+<div class="wrap twocol">
+<div>
+<span class="kick">Zone servite</span>
+<h2>Dove lavoriamo</h2>
+<p class="lead" style="margin-bottom:0">Interveniamo in Romagna con i nostri furgoni attrezzati. Per i guasti nelle zone più vicine arriviamo in giornata.</p>
+<div class="zone"><span>Ravenna</span><span>Lugo</span><span>Faenza</span><span>Bagnacavallo</span><span>Alfonsine</span><span>Conselice</span><span>Massa Lombarda</span><span>Cotignola</span><span>Russi</span><span>Cervia</span></div>
+</div>
+<div>
+<span class="kick">Domande frequenti</span>
+<h2>Le domande che ci fanno tutti</h2>
+<div class="faq">
+<details><summary>Il salvavita salta spesso, è pericoloso?</summary><p>Il salvavita fa il suo lavoro: interviene quando c'è una dispersione o un sovraccarico. Se scatta spesso c'è qualcosa da controllare, come un elettrodomestico o un cavo danneggiato. Non bloccarlo e chiamaci: troviamo la causa con gli strumenti.</p></details>
+<details><summary>Il mio impianto è vecchio, va rifatto tutto?</summary><p>Non sempre. Al sopralluogo verifichiamo quadro, messa a terra e cavi e ti diciamo cosa è davvero necessario e cosa può aspettare.</p></details>
+<details><summary>Mi rilasciate la dichiarazione di conformità?</summary><p>Sì, per ogni impianto nuovo o modificato, con gli allegati previsti. Ti serve per l'agibilità e quando vendi o affitti.</p></details>
+<details><summary>Posso mettere la wallbox nel box del condominio?</summary><p>Nella maggior parte dei casi sì. Verifichiamo la potenza disponibile e il percorso dei cavi, e ti aiutiamo con la comunicazione all'amministratore.</p></details>
+</div>
+</div>
+</div>
+</section>
+
+<section class="dark" id="contatti" style="padding:4rem 0">
+<div class="wrap">
+<span class="kick">Contatti</span>
+<h2>Parliamone</h2>
+<div class="contact" style="margin-top:1.6rem">
+<div class="cc"><span>Ufficio</span><b>000 000 0000</b><p>Lunedì–venerdì 8:00–18:00</p></div>
+<div class="cc"><span>Email</span><b>info@lfbrimpianti.example</b><p>Rispondiamo entro un giorno lavorativo</p></div>
+<div class="cc"><span>Sede e magazzino</span><b>Via dell'Energia 12</b><p>Zona artigianale, su appuntamento</p></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 LFBR Impianti s.r.l. — P.IVA 00000000000 (di esempio)</span>
+<span><a href="#">Privacy</a> · <a href="#">Cookie</a></span>
+<span>Sito realizzato da <a href="/">LFBR</a></span>
+</div>
+</footer>
+<a class="wa" href="https://wa.me/?text=Ciao%2C%20vorrei%20un%20preventivo%20per%20un%20impianto%20elettrico" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+document.querySelectorAll('.nav ul a').forEach(a=>a.onclick=()=>document.querySelector('.nav ul').classList.remove('open'));
+// quadro elettrico interattivo
+const BR=[
+['Generale','Togli corrente a tutta la casa. Se salta da solo spesso, il carico è troppo alto o c\'è un guasto: lo verifichiamo con gli strumenti.'],
+['Luci','Niente luci in casa. Spesso è una lampada o un faretto in corto: lo troviamo isolando le linee una per una.'],
+['Prese','Prese fuori uso. Il colpevole tipico è un elettrodomestico con una dispersione: scollegali e riprova, poi chiamaci.'],
+['Cucina','Piano a induzione e forno spenti. Sono i carichi più forti: valutiamo una linea dedicata o un aumento di potenza.'],
+['Bagno','Il bagno è la zona più delicata per l\'umidità. Se questo salvavita scatta, non riarmarlo più volte: serve un controllo.'],
+['Clima','Condizionatori e pompa di calore. Una linea separata evita che il clima faccia saltare tutto il resto.'],
+['Esterno','Giardino e cancello. Le infiltrazioni d\'acqua nelle scatole esterne sono una causa frequente di scatti.'],
+['Wallbox','La ricarica dell\'auto. Con un gestore dei carichi la wallbox rallenta da sola quando in casa accendi forno e lavatrice.']];
+const bx=document.getElementById('breakers'),msg=document.getElementById('msg'),stat=document.getElementById('stat');
+BR.forEach((b,i)=>{const el=document.createElement('button');el.type='button';el.className='br';el.setAttribute('aria-pressed','true');el.innerHTML=`<div class="sw"></div>${b[0]}`;
+ el.onclick=()=>{const off=el.classList.toggle('off');el.setAttribute('aria-pressed',String(!off));
+  const n=bx.querySelectorAll('.off').length;stat.textContent=n?`● ${n} spent${n>1?'i':'o'}`:'● tutto acceso';stat.style.color=n?'#ff7a7a':'#3fd07a';
+  msg.innerHTML=off?`<b>${b[0]} spento.</b> ${b[1]}`:`<b>${b[0]} riacceso.</b> Se scatta di nuovo, chiamaci.`};
+ bx.appendChild(el)});
+// lavori
+const ART={
+casa:'<rect width="300" height="170" fill="#e9eef6"/><rect x="40" y="40" width="220" height="110" fill="#fff" stroke="#c9d3e3"/><rect x="60" y="60" width="40" height="60" fill="#f4f6fa" stroke="#c9d3e3"/><circle cx="150" cy="75" r="7" fill="#ffd400"/><path d="M150 82v40" stroke="#c9d3e3" stroke-width="3"/><rect x="190" y="60" width="50" height="30" rx="4" fill="#0b1220"/><path d="M200 75h30" stroke="#ffd400" stroke-width="3"/>',
+fotovoltaico:'<rect width="300" height="170" fill="#cfe8f7"/><circle cx="250" cy="35" r="18" fill="#ffd400"/><path d="M30 150 150 60 270 150z" fill="#9aa7bd"/><g fill="#13294b" stroke="#36c5f0" stroke-width="1.5"><path d="M95 115 150 74 205 115z"/></g><path d="M122 95h56M108 105h84M136 84h28" stroke="#36c5f0"/>',
+aziende:'<rect width="300" height="170" fill="#e9eef6"/><path d="M20 150V80l50 30V80l50 30V80l50 30V50h40v100z" fill="#9aa7bd"/><g fill="#ffd400"><rect x="40" y="120" width="20" height="10"/><rect x="90" y="120" width="20" height="10"/><rect x="140" y="120" width="20" height="10"/></g><rect x="230" y="70" width="50" height="80" fill="#0b1220"/><g fill="#3fd07a"><rect x="240" y="82" width="8" height="12"/><rect x="252" y="82" width="8" height="12"/><rect x="264" y="82" width="8" height="12"/></g>',
+ricarica:'<rect width="300" height="170" fill="#e9eef6"/><rect x="0" y="140" width="300" height="30" fill="#c9d3e3"/><rect x="40" y="40" width="44" height="70" rx="8" fill="#0b1220"/><circle cx="62" cy="62" r="8" fill="#3fd07a"/><path d="M84 90c40 0 40 40 80 40" stroke="#0b1220" stroke-width="4" fill="none"/><rect x="150" y="105" width="130" height="38" rx="14" fill="#36c5f0"/><circle cx="180" cy="143" r="12" fill="#0b1220"/><circle cx="250" cy="143" r="12" fill="#0b1220"/>'};
+const WK=[
+{c:'casa',t:'Rifacimento appartamento anni \'70',p:'Impianto rifatto da zero in 8 giorni, con quadro nuovo e linee separate per cucina e clima.',k:['95 m²','8 giorni']},
+{c:'fotovoltaico',t:'Fotovoltaico con batteria su villetta',p:'Pannelli sul tetto, batteria in garage e app per vedere produzione e consumi.',k:['6 kW','10 kWh accumulo']},
+{c:'aziende',t:'Illuminazione LED per un capannone',p:'Sostituiti i vecchi corpi illuminanti con LED e sensori di presenza nelle zone di passaggio.',k:['1.800 m²','2 weekend']},
+{c:'ricarica',t:'Wallbox in condominio',p:'Linea dal contatore al box e wallbox con gestione dei carichi, senza aumentare la potenza.',k:['7,4 kW','1 giorno']},
+{c:'casa',t:'Domotica in una casa nuova',p:'Luci, tapparelle e termostati comandati da app, con scenari per la notte e quando si esce.',k:['32 punti','4 scenari']},
+{c:'aziende',t:'Quadro elettrico per un laboratorio',p:'Nuovo quadro di distribuzione per macchinari e forza motrice, con lavoro nel fine settimana.',k:['3 linee FM','0 fermi']}];
+let filtro='tutti';
+function renderW(){document.getElementById('works').innerHTML=WK.filter(w=>filtro==='tutti'||w.c===filtro).map(w=>`<article class="wk"><div class="img"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[w.c]}</svg></div><div class="b"><span class="tag">${w.c}</span><h3>${w.t}</h3><p>${w.p}</p><div class="kpi">${w.k.map(x=>`<b>${x}</b>`).join('<span>·</span>')}</div></div></article>`).join('')}
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');filtro=b.dataset.f;renderW()});
+renderW();
+// preventivo a step
+const steps=[...document.querySelectorAll('.qstep')],bars=[...document.querySelectorAll('.prog i')],next=document.getElementById('next'),back=document.getElementById('back'),f=document.getElementById('qform');
+const sel={};let cur=0;
+document.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{g.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));o.classList.add('on');sel[g.dataset.name]=o.firstChild.textContent.trim();check()}));
+function valid(){if(cur===0)return!!sel.lavoro;if(cur===1)return!!sel.immobile;return f.nome.value.trim()&&f.tel.value.trim().length>5&&f.ok.checked}
+function check(){next.disabled=!valid()}
+f.addEventListener('input',check);f.addEventListener('change',check);
+function show(){steps.forEach((s,i)=>s.classList.toggle('on',i===cur));bars.forEach((b,i)=>b.classList.toggle('on',i<=cur));back.hidden=cur===0;next.textContent=cur===2?'Invia richiesta':'Avanti →';check()}
+back.onclick=()=>{cur--;show()};
+next.onclick=()=>{if(!valid())return;if(cur<2){cur++;show();return}
+ const r={quando:new Date().toISOString(),lavoro:sel.lavoro,immobile:sel.immobile,comune:f.comune.value,tempi:f.quando.value,nome:f.nome.value,tel:f.tel.value,email:f.email.value,note:f.note.value};
+ try{const k='lfbrimpianti_preventivi';const a=JSON.parse(localStorage.getItem(k)||'[]');a.push(r);localStorage.setItem(k,JSON.stringify(a))}catch(_){}
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ f.style.display='none';document.querySelector('.prog').style.display='none';const d=document.getElementById('done');d.style.display='block';
+ d.innerHTML=`<div class="big">⚡</div><h3>Grazie ${esc(r.nome.split(' ')[0])}!</h3><p>Ti richiamiamo entro 24 ore lavorative.</p><div class="sum"><div><span>Lavoro</span><b>${esc(r.lavoro)}</b></div><div><span>Immobile</span><b>${esc(r.immobile)}</b></div><div><span>Comune</span><b>${esc(r.comune||'—')}</b></div><div><span>Tempi</span><b>${esc(r.tempi)}</b></div></div><p style="font-size:.85rem">Sito dimostrativo: nella versione reale la richiesta arriva via email e WhatsApp all'azienda.</p>`};
+show();
+</script>
+</body>
+</html>
