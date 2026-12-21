@@ -1,0 +1,10 @@
+rules_version = '2';
+// Regole Firestore: solo gli utenti che hai creato in Authentication
+// (il titolare) possono leggere e scrivere. Nessun accesso pubblico.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
