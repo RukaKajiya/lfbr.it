@@ -345,14 +345,15 @@ let fb = null, unsub = [], caricati = new Set(), migrato = false;
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 async function initFirebase(){
-  const [app, auth, fs, st] = await Promise.all([
-    import(SDK+'firebase-app.js'), import(SDK+'firebase-auth.js'),
-    import(SDK+'firebase-firestore.js'), import(SDK+'firebase-storage.js')]);
+  const [app, auth, fs] = await Promise.all([
+    import(SDK+'firebase-app.js'), import(SDK+'firebase-auth.js'), import(SDK+'firebase-firestore.js')]);
   const a = app.initializeApp(CFG);
-  fb = {auth, fs, st, A: auth.getAuth(a), D: fs.getFirestore(a), S: st.getStorage(a)};
+  fb = {auth, fs, A: auth.getAuth(a), D: fs.getFirestore(a)};
   auth.onAuthStateChanged(fb.A, u => u ? entra() : esci());
 }
 const LKEY = 'lm_portale_prova';
+const FOTO = (()=>{ try{ return FIREBASE ? {} : JSON.parse(localStorage.getItem(LKEY+'_foto')||'{}'); }catch(e){ return {}; } })();
+function salvaFotoLocali(){ try{ localStorage.setItem(LKEY+'_foto', JSON.stringify(FOTO)); }catch(e){ toast('Spazio del browser pieno: collega Firebase'); } }
 function loadLocal(){ try{ const d = JSON.parse(localStorage.getItem(LKEY)||'{}'); COLS.forEach(c=>cache[c]=d[c]||[]);}catch(e){} }
 function saveLocal(){ try{ localStorage.setItem(LKEY, JSON.stringify(cache)); }catch(e){ toast('Spazio del browser pieno: collega Firebase'); } }
 const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -371,16 +372,30 @@ const Store = {
     if(FIREBASE) return fb.fs.deleteDoc(fb.fs.doc(fb.D,col,id));
     cache[col] = cache[col].filter(x=>x.id!==id); saveLocal(); if(!quiet) render();
   },
-  async foto(file, cartella='scontrini'){
-    const blob = await comprimi(file, FIREBASE ? 1800 : 900, FIREBASE ? .82 : .7);
-    if(FIREBASE){
-      const path = cartella+'/'+uid()+'.jpg', r = fb.st.ref(fb.S, path);
-      await fb.st.uploadBytes(r, blob, {contentType:'image/jpeg'});
-      return {fotoUrl: await fb.st.getDownloadURL(r), fotoPath: path};
+  /* Foto salvate nel database (piano gratuito): una per documento, nella raccolta "foto",
+     ridotte a ~1400 px e compresse in JPEG; si scaricano solo quando si aprono. */
+  async foto(file){
+    let url = '';
+    for(const [max,q] of [[1400,.6],[1200,.5],[1000,.45],[800,.4]]){
+      const blob = await comprimi(file, max, q);
+      url = await new Promise(ok=>{const fr=new FileReader(); fr.onload=()=>ok(fr.result); fr.readAsDataURL(blob);});
+      if(url.length < 900000) break;
     }
-    return {fotoUrl: await new Promise(ok=>{const fr=new FileReader(); fr.onload=()=>ok(fr.result); fr.readAsDataURL(blob);}), fotoPath:''};
+    if(FIREBASE){ const r = await fb.fs.addDoc(fb.fs.collection(fb.D,'foto'), {img:url, creato:new Date().toISOString()}); FOTO[r.id] = url; return {fotoId:r.id, fotoUrl:'', fotoPath:''}; }
+    const id = uid(); FOTO[id] = url; salvaFotoLocali(); return {fotoId:id, fotoUrl:'', fotoPath:''};
   },
-  async rimuoviFoto(path){ if(FIREBASE && path){ try{ await fb.st.deleteObject(fb.st.ref(fb.S,path)); }catch(e){} } },
+  async leggiFoto(rec){
+    if(rec.fotoUrl) return rec.fotoUrl;
+    if(!rec.fotoId) return '';
+    if(FOTO[rec.fotoId]) return FOTO[rec.fotoId];
+    if(FIREBASE){ const d = await fb.fs.getDoc(fb.fs.doc(fb.D,'foto',rec.fotoId)); FOTO[rec.fotoId] = d.exists() ? d.data().img : ''; }
+    return FOTO[rec.fotoId] || '';
+  },
+  async rimuoviFoto(rec){
+    if(!rec?.fotoId) return;
+    if(FIREBASE){ try{ await fb.fs.deleteDoc(fb.fs.doc(fb.D,'foto',rec.fotoId)); }catch(e){} }
+    delete FOTO[rec.fotoId]; if(!FIREBASE) salvaFotoLocali();
+  },
   listen(){
     if(!FIREBASE) return;
     unsub = COLS.map(c => fb.fs.onSnapshot(fb.fs.collection(fb.D,c), s => {
@@ -497,7 +512,7 @@ function campo([k,lab,tipo,req], v){
   if(tipo.startsWith('sel:')){ const [,col,vuota] = tipo.split(':'); return `<label>${lab}<select name="${k}" ${r}>${opts(col,v,vuota||'Scegli…')}</select></label>`; }
   if(tipo.startsWith('choice:')) return `<label>${lab}<select name="${k}">${tipo.slice(7).split(',').map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></label>`;
   if(tipo==='textarea') return `<label>${lab}<textarea name="${k}" rows="3">${esc(v)}</textarea></label>`;
-  if(tipo==='file') return `<label>${lab}<input name="${k}" type="file" accept="image/*" capture="environment"></label>${v?`<img class="prev" src="${esc(v)}" alt="">`:''}<img class="prev hidden" id="fprev" alt="">`;
+  if(tipo==='file') return `<label>${lab}<input name="${k}" type="file" accept="image/*" capture="environment"></label>${v?`<div class="hint">📎 Foto già allegata: scegline un'altra solo per sostituirla.</div>`:''}<img class="prev hidden" id="fprev" alt="">`;
   const nm = tipo==='number';
   const chips = tipo==='date' ? `<div class="chips"><button type="button" class="chip" data-set="${k}" data-val="${oggi()}">Oggi</button><button type="button" class="chip" data-set="${k}" data-val="${tra(-1)}">Ieri</button></div>`
     : k==='ore' ? `<div class="chips">${[1,2,4,6,8].map(h=>`<button type="button" class="chip" data-set="ore" data-val="${h}">${h} h</button>`).join('')}</div>` : '';
@@ -521,7 +536,7 @@ function chiudi(){ $('#dlg').close(); }
 function scheda(col, id, pre){
   const S = SCHEMI[col], rec = id ? byId(col,id) : (pre||{});
   const def = {data:oggi(), unita:'pz', categoria: col==='spese'?'Carburante':'Altro', tipo:'Privato', stato:'Potenziale', fonte:'Passaparola', pagamento:'30 gg data fattura'};
-  const val = k => k==='foto' ? rec.fotoUrl : (rec[k] ?? (id?'':def[k]??''));
+  const val = k => k==='foto' ? (rec.fotoId||rec.fotoUrl ? 'si' : '') : (rec[k] ?? (id?'':def[k]??''));
   modale((id?'Modifica ':(S.fem?'Nuova ':'Nuovo '))+S.t, S.f.map(f=>campo(f,val(f[0]))).join(''),
     (id?`<button class="btn bad" type="button" id="delb">Elimina</button>`:'')+`<button class="btn" value="cancel" formnovalidate>Annulla</button><button class="btn pri" type="submit" value="ok">Salva</button>`);
   const fi = $('#dbody input[type=file]');
@@ -553,7 +568,7 @@ function scheda(col, id, pre){
       const btn = e.submitter; btn.disabled = true; btn.textContent = 'Salvo…';
       try{
         const file = fi?.files?.[0];
-        if(file){ if(rec.fotoPath) await Store.rimuoviFoto(rec.fotoPath); Object.assign(o, await Store.foto(file)); }
+        if(file){ await Store.rimuoviFoto(rec); Object.assign(o, await Store.foto(file)); }
         let nid = id;
         if(id) await Store.update(col,id,o); else nid = await Store.add(col,o);
         if(col==='articoli') await ricalcola([nid]);
@@ -566,7 +581,7 @@ async function elimina(col,id){
   if(!confirm('Eliminare definitivamente?')) return;
   const rec = byId(col,id); if(!rec) return;
   if(col==='articoli' && (cache.acquisti.some(d=>(d.righe||[]).some(r=>r.articoloId===id)) || cache.movimenti.some(m=>m.articoloId===id)) && !confirm('Questo articolo compare in acquisti o movimenti. Eliminarlo lo stesso?')) return;
-  if(rec.fotoPath) await Store.rimuoviFoto(rec.fotoPath);
+  await Store.rimuoviFoto(rec);
   await Store.remove(col,id);
   if(col==='movimenti') await ricalcola([rec.articoloId]);
   if(col==='acquisti') await ricalcola((rec.righe||[]).map(r=>r.articoloId));
@@ -608,7 +623,7 @@ function acquisto(id, pre={}){
     <div class="hint">Se l'articolo non è in magazzino, scrivi il nome e premi Aggiungi: verrà creato.</div>
     <div class="ptot"><dl id="ainfo"></dl><dl id="atot"></dl></div>
     <div class="grid2"><label>Foto del documento<input name="foto" type="file" accept="image/*" capture="environment"></label><label>Note<input name="note" value="${esc(d.note)}"></label></div>
-    ${d.fotoUrl?`<a href="${esc(d.fotoUrl)}" target="_blank" rel="noopener"><img class="prev" src="${esc(d.fotoUrl)}" alt="Documento"></a>`:''}`,
+    ${d.fotoId||d.fotoUrl?`<div><button type="button" class="btn sm" id="afoto">📎 Vedi documento allegato</button></div><img class="prev hidden" id="afotoimg" alt="Documento">`:''}`,
     (old?`<button class="btn bad" type="button" id="adel">Elimina</button>`:'')+`<button class="btn" value="cancel" formnovalidate>Annulla</button><button class="btn pri" type="submit" value="ok">Salva acquisto</button>`, true);
   const leggi = () => { const fd = new FormData($('#dform')); ['fornitoreId','tipo','numero','data','stato','scadenza','note'].forEach(k=>d[k]=fd.get(k)??d[k]); d.iva = num(fd.get('iva')); };
   const totali = () => {
@@ -648,6 +663,7 @@ function acquisto(id, pre={}){
   if(!old && d.fornitoreId && !d.scadenza) $('#ascad').value = scadDa(d.fornitoreId);
   riempiDatalist(d.fornitoreId);
   if(old) $('#adel').onclick = () => elimina('acquisti',id);
+  if($('#afoto')) $('#afoto').onclick = async () => { $('#afoto').textContent='Carico…'; const u = await Store.leggiFoto(d); const im=$('#afotoimg'); im.src=u; im.classList.remove('hidden'); im.onclick=()=>window.open(u); $('#afoto').remove(); };
   draw();
   $('#dform').onsubmit = async e => {
     if(e.submitter?.value!=='ok') return; e.preventDefault(); leggi();
@@ -664,7 +680,7 @@ function acquisto(id, pre={}){
         }
         d.righe = d.righe.map(r=>({articoloId:r.articoloId, codice:(r.codice||'').trim(), descrizione: byId('articoli',r.articoloId)?.nome || r.descrizione, quantita:num(r.quantita), prezzo:num(r.prezzo), sconto:num(r.sconto)}));
         const file = $('#dbody [name=foto]').files?.[0];
-        if(file){ if(d.fotoPath) await Store.rimuoviFoto(d.fotoPath); Object.assign(d, await Store.foto(file,'documenti')); }
+        if(file){ await Store.rimuoviFoto(d); Object.assign(d, await Store.foto(file)); }
         const t = totAcq(d); d.imponibile = +t.imp.toFixed(2); d.totale = +t.tot.toFixed(2);
         d.righe.forEach(r=>delete r.varPerc);
         if(old) await Store.update('acquisti',id,d); else await Store.add('acquisti',d);
@@ -1009,7 +1025,7 @@ acquisti(){
   V._csv = () => csv('acquisti_'+(F.mese||'tutti'), ['Data','Fornitore','Documento','Numero','Codice fornitore','Articolo','Quantità','Prezzo','Sconto %','Netto unitario','Importo','Pagamento','Scadenza'], rows.flatMap(d=>(d.righe||[]).map(r=>[dataIt(d.data),nome('fornitori',d.fornitoreId),d.tipo,d.numero,r.codice,r.descrizione,qta(r.quantita),qta(r.prezzo),qta(r.sconto),qta(nettoRiga(r)),qta(num(r.quantita)*nettoRiga(r)),d.stato,dataIt(d.scadenza)])));
   return `<div class="top"><h2>Acquisti</h2><div class="tools">${filtroMese()}<select id="ffor"><option value="">Tutti i fornitori</option>${opts('fornitori',F.fornitore)}</select><select id="fpag"><option value="">Tutti</option><option ${F.pag==='Da pagare'?'selected':''}>Da pagare</option><option ${F.pag==='Pagato'?'selected':''}>Pagato</option></select><button class="btn" onclick="V._csv()">⬇ CSV</button><button class="btn pri" onclick="acquisto()">+ Acquisto</button></div></div>
   <div class="kpis"><div class="kpi"><small>Imponibile ${F.mese?'del mese':''}</small><b>${eur(t.imp)}</b></div><div class="kpi"><small>IVA</small><b>${eur(t.iva)}</b></div><div class="kpi"><small>Da pagare (tutti)</small><b style="color:${dap.length?'var(--warn)':'inherit'}">${eur(dap.reduce((s,d)=>s+totAcq(d).tot,0))}</b></div><div class="kpi"><small>Scaduti</small><b style="color:${scad.length?'var(--bad)':'var(--ok)'}">${scad.length}</b></div></div>
-  ${tabella([['Data'],['Fornitore'],['Documento'],['Righe','n'],['Imponibile','n'],['Totale','n'],['Pagamento'],['']], rows.map(d=>{const x=totAcq(d); return `<tr><td>${dataIt(d.data)}</td><td><button class="link" onclick="fornitore('${d.fornitoreId}')">${esc(nome('fornitori',d.fornitoreId))}</button></td><td><button class="link" onclick="acquisto('${d.id}')">${esc(d.tipo)} ${esc(d.numero)}</button>${d.fotoUrl?' 📎':''}</td><td class="n">${(d.righe||[]).length}</td><td class="n">${eur(x.imp)}</td><td class="n">${eur(x.tot)}</td><td>${statoPag(d)}</td><td class="act">${d.stato!=='Pagato'?`<button class="btn sm" onclick="pagato('${d.id}')">✓ Pagato</button> `:''}<button class="btn sm" onclick="acquisto('${d.id}')">Apri</button></td></tr>`;}),
+  ${tabella([['Data'],['Fornitore'],['Documento'],['Righe','n'],['Imponibile','n'],['Totale','n'],['Pagamento'],['']], rows.map(d=>{const x=totAcq(d); return `<tr><td>${dataIt(d.data)}</td><td><button class="link" onclick="fornitore('${d.fornitoreId}')">${esc(nome('fornitori',d.fornitoreId))}</button></td><td><button class="link" onclick="acquisto('${d.id}')">${esc(d.tipo)} ${esc(d.numero)}</button>${d.fotoId||d.fotoUrl?' 📎':''}</td><td class="n">${(d.righe||[]).length}</td><td class="n">${eur(x.imp)}</td><td class="n">${eur(x.tot)}</td><td>${statoPag(d)}</td><td class="act">${d.stato!=='Pagato'?`<button class="btn sm" onclick="pagato('${d.id}')">✓ Pagato</button> `:''}<button class="btn sm" onclick="acquisto('${d.id}')">Apri</button></td></tr>`;}),
     rows.length?`<tr><td colspan="4">Totale</td><td class="n">${eur(t.imp)}</td><td class="n">${eur(t.tot)}</td><td colspan="2"></td></tr>`:'')}`;
 },
 magazzino(){
@@ -1061,14 +1077,17 @@ personale(){
 spese(){
   const rows = recenti(cache.spese.filter(s=>inMese(s) && (!F.cliente||s.clienteId===F.cliente)));
   const tot = rows.reduce((t,s)=>t+num(s.importo),0), cat = {}; rows.forEach(s=>cat[s.categoria||'Altro']=(cat[s.categoria||'Altro']||0)+num(s.importo));
-  V._csv = () => csv('spese_'+(F.mese||'tutte'), ['Data','Categoria','Importo','Cliente','Descrizione','Foto'], rows.map(s=>[dataIt(s.data),s.categoria,qta(s.importo),s.clienteId?nome('clienti',s.clienteId):'',s.descrizione,s.fotoPath?s.fotoUrl:'']));
+  V._csv = () => csv('spese_'+(F.mese||'tutte'), ['Data','Categoria','Importo','Cliente','Descrizione','Foto'], rows.map(s=>[dataIt(s.data),s.categoria,qta(s.importo),s.clienteId?nome('clienti',s.clienteId):'',s.descrizione,s.fotoId||s.fotoUrl?'sì':'']));
   return `<div class="top"><h2>Note spese</h2><div class="tools">${filtroMese()}${filtroCliente()}<button class="btn" onclick="V._csv()">⬇ CSV</button><button class="btn pri" onclick="nuovo('spese')">📷 + Spesa</button></div></div>
   <div class="kpis"><div class="kpi"><small>Totale ${F.mese?'del mese':''}</small><b>${eur(tot)}</b></div>${Object.entries(cat).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c,v])=>`<div class="kpi"><small>${esc(c)}</small><b>${eur(v)}</b></div>`).join('')}</div>
-  ${tabella([['Scontrino'],['Data'],['Categoria'],['Descrizione'],['Cliente'],['Importo','n'],['']], rows.map(s=>`<tr><td>${s.fotoUrl?`<img class="thumb" src="${esc(s.fotoUrl)}" alt="Scontrino" onclick="foto('${s.id}')">`:'<span class="tag warn">manca</span>'}</td><td>${dataIt(s.data)}</td><td>${esc(s.categoria)}</td><td>${esc(s.descrizione)}</td><td>${s.clienteId?esc(nome('clienti',s.clienteId)):'—'}</td><td class="n">${eur(s.importo)}</td><td class="act"><button class="btn sm" onclick="modifica('spese','${s.id}')">Modifica</button></td></tr>`),
+  ${tabella([['Scontrino'],['Data'],['Categoria'],['Descrizione'],['Cliente'],['Importo','n'],['']], rows.map(s=>`<tr><td>${s.fotoId||s.fotoUrl?`<button class="btn sm" onclick="foto('${s.id}')">📷 Vedi</button>`:'<span class="tag warn">manca</span>'}</td><td>${dataIt(s.data)}</td><td>${esc(s.categoria)}</td><td>${esc(s.descrizione)}</td><td>${s.clienteId?esc(nome('clienti',s.clienteId)):'—'}</td><td class="n">${eur(s.importo)}</td><td class="act"><button class="btn sm" onclick="modifica('spese','${s.id}')">Modifica</button></td></tr>`),
     `<tr><td colspan="5">Totale</td><td class="n">${eur(tot)}</td><td></td></tr>`)}`;
 }
 };
-function foto(id){ const s = byId('spese',id); modale('Scontrino del '+dataIt(s.data), `<img src="${esc(s.fotoUrl)}" style="width:100%;border-radius:10px" alt="Scontrino"><a class="btn" href="${esc(s.fotoUrl)}" target="_blank" rel="noopener" download="scontrino_${s.data}.jpg">Apri / scarica</a>`, `<button class="btn pri" value="cancel">Chiudi</button>`); }
+async function foto(id){ const s = byId('spese',id);
+  modale('Scontrino del '+dataIt(s.data), `<div class="empty" id="fload">Carico la foto…</div>`, `<button class="btn pri" value="cancel">Chiudi</button>`);
+  const u = await Store.leggiFoto(s);
+  $('#dbody').innerHTML = u ? `<img src="${esc(u)}" style="width:100%;border-radius:10px" alt="Scontrino"><a class="btn" href="${esc(u)}" download="scontrino_${s.data}.jpg">Scarica</a>` : '<div class="empty">Foto non trovata</div>'; }
 
 Object.assign(window, {V, F, render:()=>render(), nuovo:c=>{ scheda(c); }, modifica:(c,id)=>{ scheda(c,id); }, cliente, foto, articolo, fornitore, preventivo, stampaPrev, acquisto, scarico, rettifica, attivita, fatto, pagato, ordine, spostaPrev, elimina, vai});
 
