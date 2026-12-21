@@ -2,11 +2,17 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05060c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="L.M Gestione">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Area riservata · L.M Impianti</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../img/favicon.png">
-<link rel="apple-touch-icon" href="../img/icona.png">
+<link rel="apple-touch-icon" href="../img/app-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -47,14 +53,11 @@ main{padding:24px 28px 80px;max-width:1200px;width:100%}
 .top h2{font-size:24px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .banner{background:rgba(255,181,71,.08);border:1px solid rgba(255,181,71,.25);color:var(--warn);font-size:13px;border-radius:10px;padding:8px 12px;margin-bottom:16px}
-@media(max-width:860px){
-  #app{grid-template-columns:1fr}
-  aside{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;overflow-x:auto;padding:6px;z-index:30;border-right:0;border-top:1px solid var(--line)}
-  aside .brand,aside .spacer{display:none}
-  .navb{flex-direction:column;gap:2px;font-size:11px;padding:6px 10px;width:auto;white-space:nowrap}
-  .navb .cnt{position:absolute;margin:0 0 0 22px}
-  main{padding:16px 14px 100px}
-}
+.mob,.fab,.sheet,.navb .sm{display:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:-4px}
+.chip{border:1px solid #2b3156;background:#151935;border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chip:active{background:#262c5c}
+
 
 /* ui */
 .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid #2b3156;background:#151935;cursor:pointer;font-weight:500;font-size:14px;text-decoration:none;color:var(--txt)}
@@ -104,6 +107,65 @@ dialog.wide{width:min(860px,96vw)}
 .prev{max-width:100%;max-height:260px;border-radius:10px;border:1px solid var(--line)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b2045;border:1px solid #333a70;padding:10px 16px;border-radius:12px;font-size:14px;z-index:99;transition:opacity .3s}
 #toast:empty{opacity:0;pointer-events:none}
+@media(max-width:860px){
+  #app{grid-template-columns:1fr}
+  aside{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:40;border-right:0;border-top:1px solid var(--line);background:rgba(12,14,26,.96);backdrop-filter:blur(10px)}
+  aside .brand,aside .spacer,.navb.sec{display:none}
+  .navb,.navb.mob{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;padding:6px 4px;width:auto;flex:1;position:relative;font-size:20px;line-height:1.1}
+  .navb span{font-size:11px}
+  .navb .lg{display:none}.navb .sm{display:inline}
+  .navb .cnt{position:absolute;top:2px;left:55%;margin:0;font-size:10px}
+  main{padding:calc(12px + env(safe-area-inset-top)) 14px calc(150px + env(safe-area-inset-bottom))}
+  .banner{font-size:12px;padding:7px 10px}
+  .top{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:14px}
+  .top h2{font-size:21px}
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tools>*{width:100%!important;justify-content:center}
+  .tools input:first-child:last-of-type{grid-column:1/-1}
+  input,select,textarea{font-size:16px;padding:11px 12px}
+  .btn{padding:11px 14px}
+  .kpis{gap:8px;margin-bottom:14px}
+  .kpi{padding:12px}
+  .kpi b{font-size:21px}
+  .panel{padding:12px}
+  /* tabelle come schede */
+  .tblw{background:none;border:0;overflow:visible}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tfoot{display:block;width:100%}
+  .tbl tbody tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;margin-bottom:8px}
+  .tbl td{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:2px 0;border:0!important;text-align:right;min-height:24px;font-size:14px}
+  .tbl td::before{content:attr(data-label);color:var(--muted);font-size:12px;text-align:left;flex-shrink:0}
+  .tbl td:empty{display:none}
+  .tbl td.act{justify-content:flex-end;padding-top:6px;gap:8px}
+  .tbl td.act .btn{padding:7px 14px}
+  .tbl td.act::before{display:none}
+  .tbl td:first-child{font-weight:600}
+  .dq{display:none!important}
+  .tbl td>*:not(.btn){min-width:0;overflow-wrap:anywhere}
+  .tbl tfoot tr{display:flex;justify-content:space-between;gap:12px;background:linear-gradient(100deg,rgba(76,143,224,.15),rgba(138,92,240,.15));border:1px solid #2a2f55;border-radius:14px;padding:12px 14px}
+  .tbl tfoot td{display:block;border:0;padding:0;min-height:0}
+  .tbl tfoot td::before{display:none}
+  .panel .tbl tbody tr{background:#0b0d1d}
+  .thumb{width:56px;height:56px}
+  /* azioni rapide */
+  .fab{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:0;background:var(--grad);color:#fff;font-size:32px;line-height:1;box-shadow:0 10px 28px rgba(106,90,216,.5);z-index:41;cursor:pointer;transition:transform .2s}
+  body.sq .fab{transform:rotate(45deg)}
+  .sheet{display:block;position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+  body.sq .sheet,body.sm .sheet{opacity:1;pointer-events:auto}
+  .sbox{position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:10px 14px calc(150px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .25s}
+  body.sq .sbox,body.sm .sbox{transform:none}
+  .sgrip{width:40px;height:4px;border-radius:4px;background:#2b3156;margin:0 auto 12px}
+  .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  body.sq #sheetm,body.sm #sheetq{display:none}
+  .sbtn{display:grid;justify-items:start;gap:2px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:22px;cursor:pointer;color:var(--txt)}
+  .sbtn b{font-size:15px}.sbtn small{font-size:12px;color:var(--muted)}
+  /* finestre come pannello dal basso */
+  dialog,dialog.wide{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:94vh;border-bottom:0}
+  dialog .mb{max-height:calc(94vh - 140px);padding:16px}
+  dialog .mf{padding:12px 16px calc(12px + env(safe-area-inset-bottom));flex-wrap:wrap}
+  dialog .mf .btn{flex:1;justify-content:center}
+  dialog .kpis{grid-template-columns:1fr 1fr}
+}
 @media print{aside,.top .tools,.mf,.mh .x,#toast{display:none!important}body{background:#fff;color:#000}dialog{position:static;border:0;width:100%;max-height:none;background:#fff;color:#000}.tbl td,.tbl th{color:#000;border-color:#ccc}}
 </style>
 <script src="firebase-config.js"></script>
@@ -132,13 +194,14 @@ dialog.wide{width:min(860px,96vw)}
     <div class="brand"><img src="../img/icona-trasparente.png" alt=""><span><b>L.M Impianti</b><small>Area riservata</small></span></div>
     <button class="navb" data-v="dash">📊 <span>Riepilogo</span></button>
     <button class="navb" data-v="ore">⏱️ <span>Ore</span></button>
-    <button class="navb" data-v="clienti">👥 <span>Clienti</span></button>
-    <button class="navb" data-v="personale">🦺 <span>Personale</span></button>
-    <button class="navb" data-v="materiale">🔌 <span>Materiale usato</span></button>
-    <button class="navb" data-v="magazzino">📦 <span>Magazzino</span><span class="cnt hidden" id="lowcnt"></span></button>
-    <button class="navb" data-v="spese">🧾 <span>Note spese</span></button>
+    <button class="navb sec" data-v="clienti">👥 <span>Clienti</span></button>
+    <button class="navb sec" data-v="personale">🦺 <span>Personale</span></button>
+    <button class="navb" data-v="materiale">🔌 <span class="lg">Materiale usato</span><span class="sm">Materiale</span></button>
+    <button class="navb sec" data-v="magazzino">📦 <span>Magazzino</span><span class="cnt hidden" id="lowcnt"></span></button>
+    <button class="navb" data-v="spese">🧾 <span class="lg">Note spese</span><span class="sm">Spese</span></button>
+    <button class="navb mob" id="more">☰ <span>Altro</span><span class="cnt hidden" id="lowcnt2"></span></button>
     <div class="spacer"></div>
-    <button class="navb" id="logout">🚪 <span>Esci</span></button>
+    <button class="navb sec" id="logout">🚪 <span>Esci</span></button>
   </aside>
   <main>
     <div class="banner hidden" id="demob">Modalità prova: i dati sono salvati solo in questo browser. Collega Firebase per salvarli online.</div>
@@ -146,6 +209,22 @@ dialog.wide{width:min(860px,96vw)}
   </main>
 </div>
 
+<button class="fab" id="fab" aria-label="Aggiungi">+</button>
+<div class="sheet" id="sheet"><div class="sbox">
+  <div class="sgrip"></div>
+  <div id="sheetq" class="sgrid">
+    <button class="sbtn" data-add="ore">⏱️<b>Ore</b><small>Registra ore lavorate</small></button>
+    <button class="sbtn" data-add="scarico">🔌<b>Materiale</b><small>Usato da un cliente</small></button>
+    <button class="sbtn" data-add="spese">📷<b>Scontrino</b><small>Nuova nota spese</small></button>
+    <button class="sbtn" data-add="carico">📦<b>Carico</b><small>Merce in magazzino</small></button>
+  </div>
+  <div id="sheetm" class="sgrid">
+    <button class="sbtn" data-v="clienti">👥<b>Clienti</b><small>Anagrafica e riepiloghi</small></button>
+    <button class="sbtn" data-v="personale">🦺<b>Personale</b><small>Dipendenti e costi</small></button>
+    <button class="sbtn" data-v="magazzino">📦<b>Magazzino</b><small id="lowtxt">Scorte e carichi</small></button>
+    <button class="sbtn" id="logout2">🚪<b>Esci</b><small>Chiudi la sessione</small></button>
+  </div>
+</div></div>
 <dialog id="dlg"><form method="dialog" id="dform"><div class="mh"><h3 id="dtitle"></h3><button class="x" value="cancel" formnovalidate>×</button></div><div class="mb" id="dbody"></div><div class="mf" id="dfoot"></div></form></dialog>
 <div id="toast"></div>
 
@@ -265,9 +344,9 @@ const opts = (col, sel, vuota) => (vuota?`<option value="">${vuota}</option>`:''
 const SCHEMI = {
   clienti:{t:'cliente', f:[['nome','Nome o ragione sociale','text',1],['telefono','Telefono','tel'],['email','Email','email'],['indirizzo','Indirizzo / cantiere','text'],['piva','P.IVA o codice fiscale','text'],['note','Note','textarea']]},
   personale:{t:'dipendente', f:[['nome','Nome e cognome','text',1],['ruolo','Ruolo','text'],['telefono','Telefono','tel'],['costoOrario','Costo orario (€)','number']]},
-  ore:{t:'registrazione ore', f:[['data','Data','date',1],['personaleId','Chi','sel:personale',1],['clienteId','Cliente','sel:clienti',1],['ore','Ore','number',1],['descrizione','Lavoro svolto','text']]},
+  ore:{t:'registrazione ore',f_:1, f:[['data','Data','date',1],['personaleId','Chi','sel:personale',1],['clienteId','Cliente','sel:clienti',1],['ore','Ore','number',1],['descrizione','Lavoro svolto','text']]},
   articoli:{t:'articolo', f:[['nome','Descrizione','text',1],['codice','Codice','text'],['unita','Unità','choice:pz,m,conf,rotolo,kg,l'],['quantita','Quantità in magazzino','number'],['scortaMin','Scorta minima (avviso)','number'],['prezzo','Costo unitario (€)','number'],['fornitore','Fornitore','text']]},
-  spese:{t:'spesa', f:[['data','Data','date',1],['importo','Importo (€)','number',1],['categoria','Categoria','choice:Carburante,Materiale,Pasti,Autostrada e parcheggi,Attrezzatura,Furgone,Altro'],['clienteId','Cliente (facoltativo)','sel:clienti:—'],['descrizione','Descrizione','text'],['foto','Foto scontrino','file']]}
+  spese:{t:'spesa',f_:1, f:[['data','Data','date',1],['importo','Importo (€)','number',1],['categoria','Categoria','choice:Carburante,Materiale,Pasti,Autostrada e parcheggi,Attrezzatura,Furgone,Altro'],['clienteId','Cliente (facoltativo)','sel:clienti:—'],['descrizione','Descrizione','text'],['foto','Foto scontrino','file']]}
 };
 function campo([k,lab,tipo,req], v){
   const r = req?'required':'';
@@ -276,11 +355,15 @@ function campo([k,lab,tipo,req], v){
   if(tipo==='textarea') return `<label>${lab}<textarea name="${k}" rows="3">${esc(v)}</textarea></label>`;
   if(tipo==='file') return `<label>${lab}<input name="${k}" type="file" accept="image/*" capture="environment"></label>${v?`<img class="prev" src="${esc(v)}" alt="Scontrino">`:''}<img class="prev hidden" id="fprev" alt="">`;
   const nm = tipo==='number';
-  return `<label>${lab}<input name="${k}" type="${nm?'text':tipo}" ${nm?'inputmode="decimal" pattern="-?[0-9]+([.,][0-9]+)?" title="Numero, es. 12,50"':''} value="${esc(nm&&v!==''&&v!=null?String(v).replace('.',','):v)}" ${r}></label>`;
+  const chips = tipo==='date' ? `<div class="chips"><button type="button" class="chip" data-set="${k}" data-val="${oggi()}">Oggi</button><button type="button" class="chip" data-set="${k}" data-val="${new Date(Date.now()-864e5).toISOString().slice(0,10)}">Ieri</button></div>` :
+    k==='ore' ? `<div class="chips">${[1,2,4,6,8].map(h=>`<button type="button" class="chip" data-set="ore" data-val="${h}">${h} h</button>`).join('')}</div>` : '';
+  return `<label>${lab}<input name="${k}" type="${nm?'text':tipo}" ${nm?'inputmode="decimal" pattern="-?[0-9]+([.,][0-9]+)?" title="Numero, es. 12,50"':''} value="${esc(nm&&v!==''&&v!=null?String(v).replace('.',','):v)}" ${r}></label>${chips}`;
 }
 function modale(titolo, html, bottoni, wide){
   const d = $('#dlg'); d.classList.toggle('wide',!!wide);
   $('#dtitle').textContent = titolo; $('#dbody').innerHTML = html; $('#dfoot').innerHTML = bottoni;
+  etichette($('#dbody'));
+  $('#dbody').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ const i=$('#dbody [name="'+c.dataset.set+'"]'); if(i){ i.value=c.dataset.val; i.dispatchEvent(new Event('input')); } });
   if(!d.open) d.showModal();
   return d;
 }
@@ -289,7 +372,7 @@ function scheda(col, id){
   const S = SCHEMI[col], rec = id ? byId(col,id) : {};
   const def = {data: oggi(), unita:'pz', categoria:'Carburante'};
   const val = k => k==='foto' ? rec.fotoUrl : (rec[k] ?? (id?'':def[k]??''));
-  modale((id?'Modifica ':'Nuovo ')+S.t, S.f.map(f=>campo(f,val(f[0]))).join(''),
+  modale((id?'Modifica ':(S.f_?'Nuova ':'Nuovo '))+S.t, S.f.map(f=>campo(f,val(f[0]))).join(''),
     (id?`<button class="btn bad" type="button" id="delb">Elimina</button>`:'')+`<button class="btn" value="cancel" formnovalidate>Annulla</button><button class="btn pri" type="submit" value="ok">Salva</button>`);
   const fi = $('#dbody input[type=file]');
   if(fi) fi.onchange = () => { const p=$('#fprev'); if(fi.files[0]){ p.src=URL.createObjectURL(fi.files[0]); p.classList.remove('hidden'); } };
@@ -342,7 +425,14 @@ function movimento(tipo, preCliente){
 /* ============ VISTE ============ */
 let VISTA = 'dash', F = {mese: mese(), cliente:'', persona:'', cerca:''};
 function vai(v){ VISTA = v; render(); window.scrollTo(0,0); }
-document.querySelectorAll('.navb[data-v]').forEach(b=>b.onclick=()=>vai(b.dataset.v));
+const sheet = m => { document.body.classList.toggle('sq', m==='q' && !document.body.classList.contains('sq')); document.body.classList.toggle('sm', m==='m' && !document.body.classList.contains('sm')); };
+const chiudiSheet = () => document.body.classList.remove('sq','sm');
+document.querySelectorAll('[data-v]').forEach(b=>{ if(b.closest('#dbody')) return; b.onclick=()=>{ chiudiSheet(); vai(b.dataset.v); }; });
+$('#more').onclick = () => sheet('m');
+$('#fab').onclick = () => sheet('q');
+$('#sheet').onclick = e => { if(e.target.id==='sheet') chiudiSheet(); };
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{ chiudiSheet(); const a=b.dataset.add; (a==='scarico'||a==='carico') ? movimento(a) : scheda(a); });
+$('#logout2').onclick = () => { chiudiSheet(); $('#logout').click(); };
 const filtroMese = () => `<input type="month" id="fmese" value="${F.mese}" title="Mese">`;
 const filtroCliente = () => `<select id="fcli"><option value="">Tutti i clienti</option>${opts('clienti',F.cliente)}</select>`;
 const inMese = r => !F.mese || (r.data||'').startsWith(F.mese);
@@ -359,7 +449,7 @@ dash(){
   const perCli = {}; oreM.forEach(o=>perCli[o.clienteId]=(perCli[o.clienteId]||0)+num(o.ore));
   const top = Object.entries(perCli).sort((a,b)=>b[1]-a[1]).slice(0,6);
   return `<div class="top"><h2>Riepilogo di ${new Date().toLocaleDateString('it-IT',{month:'long',year:'numeric'})}</h2>
-    <div class="tools"><button class="btn pri" onclick="nuovo('ore')">+ Ore</button><button class="btn" onclick="mov('scarico')">+ Materiale usato</button><button class="btn" onclick="nuovo('spese')">+ Spesa</button></div></div>
+    <div class="tools dq"><button class="btn pri" onclick="nuovo('ore')">+ Ore</button><button class="btn" onclick="mov('scarico')">+ Materiale usato</button><button class="btn" onclick="nuovo('spese')">+ Spesa</button></div></div>
   <div class="kpis">
     <div class="kpi"><small>Ore lavorate nel mese</small><b>${qta(oreM.reduce((t,o)=>t+num(o.ore),0))}</b></div>
     <div class="kpi"><small>Materiale usato nel mese</small><b>${eur(matM.reduce((t,x)=>t+num(x.quantita)*num(x.prezzo),0))}</b></div>
@@ -452,13 +542,23 @@ function foto(id){ const s = byId('spese',id); modale('Scontrino del '+dataIt(s.
 
 Object.assign(window, {V, nuovo:c=>scheda(c), modifica:(c,id)=>scheda(c,id), mov:(t,c)=>movimento(t,c), cliente, foto});
 
+function etichette(root){
+  root.querySelectorAll('table.tbl').forEach(t=>{
+    const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());
+    t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((td,i)=>td.dataset.label=h[i]||''));
+  });
+}
 function render(){
   if($('#app').classList.contains('hidden')) return;
   document.querySelectorAll('.navb[data-v]').forEach(b=>b.classList.toggle('on', b.dataset.v===VISTA));
-  const low = sottoScorta().length; $('#lowcnt').textContent = low; $('#lowcnt').classList.toggle('hidden', !low);
+  $('#more').classList.toggle('on', ['clienti','personale','magazzino'].includes(VISTA));
+  const low = sottoScorta().length;
+  ['#lowcnt','#lowcnt2'].forEach(id=>{ $(id).textContent = low; $(id).classList.toggle('hidden', !low); });
+  $('#lowtxt').textContent = low ? low+' articoli da riordinare' : 'Scorte e carichi';
   const foc = document.activeElement?.id, pos = document.activeElement?.selectionStart;
   $('#view').innerHTML = V[VISTA]();
   const bind = (sel, k, ev='change') => { const el = $(sel); if(el) el.addEventListener(ev, () => { F[k] = el.value; render(); }); };
+  etichette($('#view'));
   bind('#fmese','mese'); bind('#fcli','cliente'); bind('#fper','persona'); bind('#fcerca','cerca','input');
   if(foc && $('#'+foc)){ const el = $('#'+foc); el.focus(); try{ el.setSelectionRange(pos,pos); }catch(e){} }
 }
