@@ -16,3 +16,12 @@ window.FIREBASE_CONFIG = {
 // (es. "luca" diventa "luca@portale.lm"). L'utente si crea in
 // Console Firebase > Authentication > Utenti > Aggiungi utente.
 window.PORTALE_DOMINIO_UTENTI = "portale.lm";
+
+// Dati dell'azienda stampati sui preventivi: completali qui.
+window.AZIENDA = {
+  nome: "L.M Impianti Elettrici e Automazioni",
+  telefono: "331 817 2734",
+  email: "[email]",
+  indirizzo: "[indirizzo sede]",
+  piva: "[partita IVA]"
+};
